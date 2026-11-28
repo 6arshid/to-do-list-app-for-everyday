@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>To Do List App for Everyday: adaptive icon monochrome layer</title>
+  <desc>Single-colour layer for Android 13+ themed icons. Same safe zone as the foreground layer. The system recolours it.</desc>
+  <g transform="translate(512 512) scale(0.72) translate(-515 -504)">
+    <path d="M250 552 L414 710 L668 424" fill="none" stroke="#FFFFFF" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="770" cy="308" r="68" fill="#FFFFFF"/>
+  </g>
+</svg>

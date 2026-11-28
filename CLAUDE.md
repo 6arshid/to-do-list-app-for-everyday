@@ -1,0 +1,35 @@
+# To Do List App for Everyday
+
+Flutter app for Android and Windows in English, Persian (RTL, Jalali) and Danish. Offline-first, no account.
+
+- The full specification is `PROMPT.md`. Read it before changing behaviour.
+- Current state, what is next and how to resume: `docs/PROGRESS.md`. One-line decisions: `docs/DECISIONS.md`.
+- Work on branch `build/v1`. Commit per milestone as `M<n>: <summary>`. Do not push. Never commit keystores or `key.properties`.
+
+## Conventions
+
+- Feature-first: `lib/features/<feature>/{domain,data,application,presentation}`. Shared code in `lib/core/`, app wiring in `lib/app/`.
+- Dependency direction: `presentation` → `application` → `domain`. `data` implements `domain` interfaces. `domain` is plain Dart: no Flutter, Drift or plugin imports.
+- Only `lib/core/database/` and `lib/features/*/data/` import Drift.
+- Platform features live behind interfaces in `lib/core/platform/` with a no-op implementation for the platform that lacks them. Screens only branch on layout width, never on `Platform.isX`.
+- Time comes from `Clock` (`lib/core/time/clock.dart`). Never call `DateTime.now()` elsewhere.
+- Dates are wall-clock values: `Day` (Gregorian `YYYY-MM-DD`) plus minutes after midnight. Never convert them to UTC. Only true instants (`createdAt`, `completedAt`) are UTC.
+- No user-visible string in Dart code. Add it to all three ARB files in `lib/core/l10n/arb/` (English is the template and needs a `description`), then run `flutter gen-l10n`.
+- Every number, date and time shown goes through `Fmt` (`lib/core/l10n/fmt.dart`). No widget formats a date on its own.
+- Layout uses directional APIs only (`EdgeInsetsDirectional`, `AlignmentDirectional`, start/end). Use `AppIcon` for icons: Phosphor mirrors every glyph in RTL unless told otherwise.
+- Colours come from tokens (`context.colors`), text styles from `context.type`. No ad-hoc hex values or font sizes in screens.
+- No network calls, analytics, ads or crash reporting. The Android release manifest must not contain `INTERNET`.
+
+## Commands
+
+```
+flutter gen-l10n
+dart run build_runner build --delete-conflicting-outputs
+flutter analyze
+flutter test
+flutter test --update-goldens test/goldens     # then open the PNGs and look at them
+flutter build windows
+flutter build apk --debug
+```
+
+The repository path contains spaces. Quote every path.

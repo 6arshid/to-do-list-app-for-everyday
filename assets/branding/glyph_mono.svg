@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="178 161 680 680" width="680" height="680">
+  <title>To Do List App for Everyday: glyph</title>
+  <desc>Tightly cropped single-colour glyph for the Android notification small icon, in-app marks and anywhere the tile background is not wanted. Uses currentColor.</desc>
+  <path d="M250 552 L414 710 L668 424" fill="none" stroke="currentColor" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="770" cy="308" r="68" fill="currentColor"/>
+</svg>
