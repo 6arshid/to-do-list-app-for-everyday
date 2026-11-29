@@ -1473,6 +1473,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This list is no longer here.'**
   String get listNotFound;
+
+  /// Field label: a task's time of day.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get fieldTime;
+
+  /// Value shown when a task has a date but no time; also the choice that removes the time.
+  ///
+  /// In en, this message translates to:
+  /// **'No time'**
+  String get noTime;
+
+  /// Field label: how long a task takes.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get fieldDuration;
+
+  /// Choice that removes a task's duration.
+  ///
+  /// In en, this message translates to:
+  /// **'No duration'**
+  String get noDuration;
+
+  /// Field label: how a task repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get fieldRepeat;
+
+  /// Field label: a task's reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get fieldReminders;
+
+  /// Chip label in quick add for setting a reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get fieldReminder;
+
+  /// Field label: a hard limit date, separate from the planned date.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get fieldDeadline;
+
+  /// Button that removes the value being picked (the date, the time).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get actionClear;
+
+  /// Tooltip of the button that shows the month before.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// Tooltip of the button that shows the month after.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// Tooltip of the button that brings a calendar back to the current day.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to today'**
+  String get goToToday;
+
+  /// Tooltip of the switch between the Gregorian and Persian calendars. The placeholder is a calendar name.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the {calendar} calendar'**
+  String switchCalendarTo(String calendar);
+
+  /// Repeat choice: the task happens once.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get repeatNone;
+
+  /// Repeat description.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get repeatEveryDay;
+
+  /// Repeat description for an interval above one.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count} days'**
+  String repeatEveryNDays(int count);
+
+  /// Repeat description.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get repeatEveryWeek;
+
+  /// Repeat description for an interval above one.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count} weeks'**
+  String repeatEveryNWeeks(int count);
+
+  /// Repeat description.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get repeatEveryMonth;
+
+  /// Repeat description for an interval above one.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count} months'**
+  String repeatEveryNMonths(int count);
+
+  /// Repeat description.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get repeatEveryYear;
+
+  /// Repeat description for an interval above one.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count} years'**
+  String repeatEveryNYears(int count);
+
+  /// Repeat description: every working day.
+  ///
+  /// In en, this message translates to:
+  /// **'Every weekday'**
+  String get repeatWorkdays;
+
+  /// Weekly repeat with its weekdays, for example 'Every week on Mon, Wed'. 'every' is one of the repeatEvery strings.
+  ///
+  /// In en, this message translates to:
+  /// **'{every} on {days}'**
+  String repeatOnDays(String every, String days);
+
+  /// Monthly repeat with its day of the month, for example 'Every month on day 15'.
+  ///
+  /// In en, this message translates to:
+  /// **'{every} on day {day}'**
+  String repeatOnDayOfMonth(String every, int day);
+
+  /// Monthly repeat on the last day of the month.
+  ///
+  /// In en, this message translates to:
+  /// **'{every} on the last day'**
+  String repeatOnLastDay(String every);
+
+  /// Monthly repeat on a weekday counted within the month, for example 'Every month on the last Friday'. nth is n1 to n4, or last.
+  ///
+  /// In en, this message translates to:
+  /// **'{every} on the {nth, select, n1{first} n2{second} n3{third} n4{fourth} other{last}} {weekday}'**
+  String repeatOnNthWeekday(String every, String nth, String weekday);
+
+  /// Yearly repeat with its day and month, for example 'Every year on 5 January'.
+  ///
+  /// In en, this message translates to:
+  /// **'{every} on {date}'**
+  String repeatOnDate(String every, String date);
+
+  /// Added to a repeat description when the next date counts from when the task was completed.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, after completion'**
+  String repeatAfterCompletion(String rule);
+
+  /// Added to a repeat description that ends on a date.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, until {date}'**
+  String repeatUntil(String rule, String date);
+
+  /// Added to a repeat description that ends after a number of occurrences.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, {count, plural, one{{count} time} other{{count} times}}'**
+  String repeatTimes(String rule, int count);
+
+  /// Dialog title after pasting text with several lines into quick add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} tasks?'**
+  String pasteManyTitle(int count);
+
+  /// Dialog text after pasting several lines.
+  ///
+  /// In en, this message translates to:
+  /// **'The text you pasted has {count} lines.'**
+  String pasteManyBody(int count);
+
+  /// Dialog button: create one task per pasted line.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} tasks'**
+  String pasteManyAll(int count);
+
+  /// Dialog button: keep the pasted text as a single task.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as one task'**
+  String get pasteManyOne;
+
+  /// Screen reader hint for a highlighted fragment in quick add that the app recognised. kind is one of: day, clock, recurrence, length, priority, tag, list (date and time are reserved words in ICU, hence day and clock).
+  ///
+  /// In en, this message translates to:
+  /// **'Recognised as {kind, select, day{date} clock{time} recurrence{repeat} length{duration} priority{priority} tag{tag} other{list}}. Tap to keep it as text.'**
+  String recognisedHint(String kind);
+
+  /// Counter beside the Day Arc on Today: completed tasks out of today's total.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String dayArcCount(int done, int total);
+
+  /// Screen reader label of the Day Arc.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} tasks completed today'**
+  String dayArcSemantics(int done, int total);
+
+  /// Shown beside the Day Arc when the last task of the day is completed. The app's only celebration.
+  ///
+  /// In en, this message translates to:
+  /// **'Day done.'**
+  String get dayDone;
+
+  /// Button on the Overdue group that moves every overdue task to today.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule all'**
+  String get rescheduleAll;
+
+  /// Snackbar after rescheduling overdue tasks to today.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Moved to today} other{{count} tasks moved to today}}'**
+  String movedToToday(int count);
+
+  /// Title of the summary opened by tapping the Day Arc.
+  ///
+  /// In en, this message translates to:
+  /// **'Today so far'**
+  String get todaySummaryTitle;
+
+  /// Text of today's summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, one{{done} task completed} other{{done} tasks completed}}, {left} left.'**
+  String todaySummaryBody(int done, int left);
+
+  /// Shown on a day without tasks in Upcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get emptyUpcomingDay;
+
+  /// Tooltip of the add button on a day in Upcoming and Calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to this day'**
+  String get addToDay;
+
+  /// Task menu item for a repeating task: move it to its next date without marking this occurrence done.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this occurrence'**
+  String get actionSkipOccurrence;
+
+  /// Snackbar after skipping one occurrence of a repeating task. {date} is the next date, such as 'Tomorrow' or 'Mon 7 Dec'.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped. Next: {date}'**
+  String occurrenceSkipped(String date);
+
+  /// Tooltip of the button that shows the previous week in Upcoming's week strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get previousWeek;
+
+  /// Tooltip of the button that shows the next week in Upcoming's week strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get nextWeek;
 }
 
 class _AppLocalizationsDelegate

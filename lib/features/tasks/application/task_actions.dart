@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/calendar/calendar_system.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/providers.dart';
 import '../../../core/text/positions.dart';
@@ -7,6 +8,8 @@ import '../../../core/time/day.dart';
 import '../../../core/undo/undo_stack.dart';
 import '../../lists/domain/task_list.dart';
 import '../../tags/domain/tag.dart';
+import '../domain/recurrence.dart';
+import '../domain/schedule.dart';
 import '../domain/task.dart';
 import '../domain/task_repository.dart';
 import '../domain/task_view.dart';
@@ -119,26 +122,55 @@ class TaskActions {
   Future<void> markWontDo(List<String> ids) =>
       _close(ids, TaskStatus.wontDo, withSubtasks: false);
 
+  /// Closes tasks. A repeating task is not closed: its current occurrence is
+  /// recorded as a closed copy and the task moves to its next date with its
+  /// subtasks open again. When its series has ended it closes like any other.
   Future<void> _close(List<String> ids, TaskStatus status,
       {required bool withSubtasks}) async {
+    final today = _today;
+    final requested = <String, Task>{};
+    for (final task in await _tasks.getMany(ids)) {
+      if (task.isOpen && !task.isDeleted) requested[task.id] = task;
+    }
+    if (requested.isEmpty) return;
+
+    final series = <Task, RecurrenceStep>{
+      for (final task in requested.values) task: ?_nextStep(task, today),
+    };
+    final advancing = {for (final task in series.keys) task.id};
+
     final targets = <String, Task>{};
-    for (final id in ids) {
-      if (withSubtasks) {
-        for (final task in await _tasks.subtree(id)) {
-          if (task.isOpen) targets[task.id] = task;
-        }
-      } else {
-        final task = await _tasks.get(id);
-        if (task != null && task.isOpen) targets[task.id] = task;
+    for (final task in requested.values) {
+      if (advancing.contains(task.id)) continue;
+      if (!withSubtasks) {
+        targets[task.id] = task;
+        continue;
+      }
+      for (final t in await _tasks.subtree(task.id)) {
+        if (t.isOpen && !advancing.contains(t.id)) targets[t.id] = t;
       }
     }
-    if (targets.isEmpty) return;
-    final before = targets.values.toList();
-    final targetIds = targets.keys.toList();
-    await _tasks.updateMany(
-        targetIds, TaskPatch(status: status, completedAt: Opt(_now)));
-    _ref.read(lingeringProvider.notifier).hold(targetIds);
-    final count = ids.where(targets.containsKey).length;
+
+    final now = _now;
+    final before = <Task>[...targets.values];
+    final created = <String>[];
+    final standIns = <String, String>{};
+    await _tasks.transaction(() async {
+      if (targets.isNotEmpty) {
+        await _tasks.updateMany(targets.keys.toList(),
+            TaskPatch(status: status, completedAt: Opt(now)));
+      }
+      for (final MapEntry(key: task, value: step) in series.entries) {
+        final copy = await _recordOccurrence(task, status, now);
+        created.add(copy.id);
+        standIns[copy.id] = task.id;
+        before.addAll(await _advance(task, step));
+      }
+    });
+
+    final held = [...targets.keys, ...created];
+    _ref.read(lingeringProvider.notifier).hold(held, standIns: standIns);
+    final count = requested.length;
     _pushUndo(
       status == TaskStatus.done
           ? (count == 1
@@ -146,8 +178,93 @@ class TaskActions {
               : _digits(_l10n.tasksCompleted(count)))
           : _digits(_l10n.tasksMarkedWontDo(count)),
       before,
-      also: () async => _ref.read(lingeringProvider.notifier).release(targetIds),
+      created: created,
+      also: () async => _ref.read(lingeringProvider.notifier).release(held),
     );
+  }
+
+  Day get _today => _ref.read(todayProvider);
+
+  /// Where [task] goes next when its current occurrence is done or skipped
+  /// today; null when it does not repeat or its series has ended.
+  RecurrenceStep? _nextStep(Task task, Day today) {
+    if (task.isNote) return null;
+    final rule = RecurrenceRule.parse(task.rrule);
+    if (rule == null) return null;
+    final due = task.dueDate ?? today;
+    return advanceRecurrence(
+      rule: rule,
+      calendar: task.repeatCalendar ?? CalendarKind.gregorian,
+      fromCompletion: task.repeatBase == RepeatBase.completion,
+      anchor: task.seriesAnchor ?? due,
+      currentDue: due,
+      today: today,
+    );
+  }
+
+  /// Writes the closed copy that keeps a done occurrence in history. It
+  /// takes the task's place, tags and date, and points back at the series.
+  Future<Task> _recordOccurrence(
+      Task task, TaskStatus status, DateTime now) async {
+    final tagIds =
+        (await _tags.tagIdsForTasks([task.id]))[task.id] ?? const <String>[];
+    return _tasks.create(TaskDraft(
+      title: task.title,
+      notes: task.notes,
+      listId: task.listId,
+      sectionId: task.sectionId,
+      parentId: task.parentId,
+      kind: task.kind,
+      priority: task.priority,
+      dueDate: task.dueDate,
+      dueMinutes: task.dueMinutes,
+      durationMinutes: task.durationMinutes,
+      deadlineDate: task.deadlineDate,
+      tagIds: tagIds,
+      position: task.position,
+      estimatedRounds: task.estimatedRounds,
+      status: status,
+      completedAt: now,
+      seriesId: task.id,
+    ));
+  }
+
+  /// Moves a repeating task to its next occurrence and reopens its closed
+  /// subtasks. Returns the rows as they were, for undo.
+  Future<List<Task>> _advance(Task task, RecurrenceStep step) async {
+    final below = [
+      for (final t in await _tasks.subtree(task.id))
+        if (t.id != task.id && t.isClosed) t
+    ];
+    if (below.isNotEmpty) {
+      await _tasks.updateMany([for (final t in below) t.id],
+          const TaskPatch(
+              status: TaskStatus.open, completedAt: Opt<DateTime?>(null)));
+    }
+    await _tasks.update(
+        task.id,
+        TaskPatch(
+          dueDate: Opt(step.nextDue),
+          rrule: Opt(step.rule.toRRule()),
+          seriesAnchor: Opt(task.seriesAnchor ?? task.dueDate),
+        ));
+    return [task, ...below];
+  }
+
+  /// Moves a repeating task past its current occurrence without recording
+  /// it as done. Returns the new date, or null when nothing follows.
+  Future<Day?> skipOccurrence(String id) async {
+    final task = await _tasks.get(id);
+    if (task == null || !task.isOpen) return null;
+    final step = _nextStep(task, _today);
+    if (step == null) return null;
+    final before = await _tasks.transaction(() => _advance(task, step));
+    final fmt = _ref.read(fmtProvider);
+    _pushUndo(
+      _l10n.occurrenceSkipped(fmt.relativeDay(step.nextDue, today: _today)),
+      before,
+    );
+    return step.nextDue;
   }
 
   Future<void> reopen(List<String> ids) async {
@@ -179,19 +296,67 @@ class TaskActions {
     _pushUndo(_l10n.priorityChanged, before, silent: ids.length == 1);
   }
 
-  /// Sets or clears the planned date and time. Postponing a recurring task
-  /// moves only this occurrence; its pattern keeps its anchor.
-  Future<void> setDue(List<String> ids, Day? date, {Opt<int?>? minutes}) async {
+  /// Sets or clears the planned date, keeping the time unless [minutes]
+  /// says otherwise. Postponing a recurring task moves only this occurrence;
+  /// its pattern keeps its anchor. Clearing the date also ends the repeat,
+  /// which cannot exist without one.
+  Future<void> setDue(List<String> ids, Day? date,
+      {Opt<int?>? minutes, String? message}) async {
     final before = await _tasks.getMany(ids);
     if (before.isEmpty) return;
     await _tasks.updateMany(
         ids,
-        TaskPatch(
-          dueDate: Opt(date),
-          dueMinutes: date == null ? const Opt(null) : minutes,
-        ));
+        date == null
+            ? const TaskPatch(
+                dueDate: Opt(null),
+                dueMinutes: Opt(null),
+                durationMinutes: Opt(null),
+                rrule: Opt(null),
+                repeatBase: Opt(null),
+                repeatCalendar: Opt(null),
+                seriesAnchor: Opt(null),
+              )
+            : TaskPatch(dueDate: Opt(date), dueMinutes: minutes));
     _pushUndo(
-      date == null ? _l10n.dateCleared : _l10n.dateChanged,
+      message ?? (date == null ? _l10n.dateCleared : _l10n.dateChanged),
+      before,
+      silent: message == null && ids.length == 1,
+    );
+  }
+
+  /// Moves overdue tasks to today, keeping their times.
+  Future<void> rescheduleToToday(List<String> ids) => setDue(ids, _today,
+      message: _digits(_l10n.movedToToday(ids.length)));
+
+  /// Writes a whole schedule: date, time, duration and repeat. When only the
+  /// date of a repeating task changes, that occurrence moves and the pattern
+  /// keeps its anchor; a new or changed repeat starts from the new date.
+  Future<void> setSchedule(List<String> ids, Schedule schedule) async {
+    final before = await _tasks.getMany(ids);
+    if (before.isEmpty) return;
+    final wanted = schedule.normalised;
+    await _tasks.transaction(() async {
+      for (final task in before) {
+        final keepAnchor = wanted.repeats &&
+            task.seriesAnchor != null &&
+            Schedule.of(task).sameRepeat(wanted);
+        await _tasks.update(
+            task.id,
+            TaskPatch(
+              dueDate: Opt(wanted.date),
+              dueMinutes: Opt(wanted.minutes),
+              durationMinutes: Opt(wanted.durationMinutes),
+              rrule: Opt(wanted.rule?.toRRule()),
+              repeatBase: Opt(wanted.repeats ? wanted.base : null),
+              repeatCalendar: Opt(wanted.repeats ? wanted.calendar : null),
+              seriesAnchor: Opt(wanted.repeats
+                  ? (keepAnchor ? task.seriesAnchor : wanted.date)
+                  : null),
+            ));
+      }
+    });
+    _pushUndo(
+      wanted.date == null ? _l10n.dateCleared : _l10n.dateChanged,
       before,
       silent: ids.length == 1,
     );

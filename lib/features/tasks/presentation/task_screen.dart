@@ -14,8 +14,9 @@ import 'task_list_view.dart';
 
 /// The frame every task list shares: title and actions, the list itself,
 /// the way to add (a floating button on touch, an inline row with a
-/// pointer), and the bulk bar while tasks are selected.
-class TaskScreen extends ConsumerWidget {
+/// pointer, which the shell's Ctrl+N focuses), and the bulk bar while tasks
+/// are selected.
+class TaskScreen extends ConsumerStatefulWidget {
   const TaskScreen({
     super.key,
     required this.title,
@@ -34,6 +35,8 @@ class TaskScreen extends ConsumerWidget {
     this.showBack,
     this.belowHeader,
     this.addRowFocus,
+    this.scrollController,
+    this.listKey,
   });
 
   final String title;
@@ -57,14 +60,35 @@ class TaskScreen extends ConsumerWidget {
   final Widget? belowHeader;
   final FocusNode? addRowFocus;
 
+  /// For views that scroll the list themselves (Upcoming jumps to a day and
+  /// loads more days near the end).
+  final ScrollController? scrollController;
+  final GlobalKey<TaskListViewState>? listKey;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TaskScreen> createState() => _TaskScreenState();
+}
+
+class _TaskScreenState extends ConsumerState<TaskScreen> {
+  @override
+  Widget build(BuildContext context) {
     final idiom = ref.watch(inputIdiomProvider);
     final selecting = ref.watch(selectionProvider).isNotEmpty;
-    final context_ = addContext;
+    final context_ = widget.addContext;
+    final groups = widget.groups;
     final allIds = [
       for (final group in groups)
         for (final row in group.rows) row.id
+    ];
+    final pointer = idiom == InputIdiom.pointer;
+
+    final leading = [
+      ...widget.header,
+      if (pointer && context_ != null)
+        SliverToBoxAdapter(
+          child: InlineAddRow(
+              addContext: context_, focusNode: widget.addRowFocus),
+        ),
     ];
 
     return PopScope(
@@ -79,11 +103,11 @@ class TaskScreen extends ConsumerWidget {
                 ref.read(selectionProvider.notifier).clear(),
         },
         child: AppPage(
-          title: title,
-          titleWidget: titleWidget,
-          actions: actions,
-          showBack: showBack,
-          belowHeader: belowHeader,
+          title: widget.title,
+          titleWidget: widget.titleWidget,
+          actions: widget.actions,
+          showBack: widget.showBack,
+          belowHeader: widget.belowHeader,
           floatingActionButton:
               idiom == InputIdiom.touch && context_ != null && !selecting
                   ? AddTaskButton(addContext: context_)
@@ -91,28 +115,21 @@ class TaskScreen extends ConsumerWidget {
           body: Stack(
             children: [
               TaskListView(
-                viewKey: viewKey,
+                key: widget.listKey,
+                viewKey: widget.viewKey,
                 groups: groups,
-                showList: showList,
-                showDate: showDate,
-                reorderable: reorderable && !selecting,
-                trashed: trashed,
-                emptyMessage: emptyMessage,
-                groupOptions: groupOptions,
-                leading: [
-                  ...header,
-                  if (idiom == InputIdiom.pointer && context_ != null)
-                    SliverToBoxAdapter(
-                      child: InlineAddRow(
-                        addContext: context_,
-                        focusNode: addRowFocus,
-                      ),
-                    ),
-                ],
+                showList: widget.showList,
+                showDate: widget.showDate,
+                reorderable: widget.reorderable && !selecting,
+                trashed: widget.trashed,
+                emptyMessage: widget.emptyMessage,
+                groupOptions: widget.groupOptions,
+                leading: leading,
+                controller: widget.scrollController,
               ),
               Align(
                 alignment: Alignment.bottomCenter,
-                child: SelectionBar(trashed: trashed, allIds: allIds),
+                child: SelectionBar(trashed: widget.trashed, allIds: allIds),
               ),
             ],
           ),

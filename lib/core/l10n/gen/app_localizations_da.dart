@@ -823,4 +823,229 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get listNotFound => 'Listen findes ikke længere.';
+
+  @override
+  String get fieldTime => 'Tidspunkt';
+
+  @override
+  String get noTime => 'Intet tidspunkt';
+
+  @override
+  String get fieldDuration => 'Varighed';
+
+  @override
+  String get noDuration => 'Ingen varighed';
+
+  @override
+  String get fieldRepeat => 'Gentag';
+
+  @override
+  String get fieldReminders => 'Påmindelser';
+
+  @override
+  String get fieldReminder => 'Påmindelse';
+
+  @override
+  String get fieldDeadline => 'Frist';
+
+  @override
+  String get actionClear => 'Ryd';
+
+  @override
+  String get previousMonth => 'Forrige måned';
+
+  @override
+  String get nextMonth => 'Næste måned';
+
+  @override
+  String get goToToday => 'Gå til i dag';
+
+  @override
+  String switchCalendarTo(String calendar) {
+    return 'Skift kalender: $calendar';
+  }
+
+  @override
+  String get repeatNone => 'Gentages ikke';
+
+  @override
+  String get repeatEveryDay => 'Hver dag';
+
+  @override
+  String repeatEveryNDays(int count) {
+    return 'Hver $count. dag';
+  }
+
+  @override
+  String get repeatEveryWeek => 'Hver uge';
+
+  @override
+  String repeatEveryNWeeks(int count) {
+    return 'Hver $count. uge';
+  }
+
+  @override
+  String get repeatEveryMonth => 'Hver måned';
+
+  @override
+  String repeatEveryNMonths(int count) {
+    return 'Hver $count. måned';
+  }
+
+  @override
+  String get repeatEveryYear => 'Hvert år';
+
+  @override
+  String repeatEveryNYears(int count) {
+    return 'Hvert $count. år';
+  }
+
+  @override
+  String get repeatWorkdays => 'Alle hverdage';
+
+  @override
+  String repeatOnDays(String every, String days) {
+    return '$every, $days';
+  }
+
+  @override
+  String repeatOnDayOfMonth(String every, int day) {
+    return '$every, den $day.';
+  }
+
+  @override
+  String repeatOnLastDay(String every) {
+    return '$every, sidste dag';
+  }
+
+  @override
+  String repeatOnNthWeekday(String every, String nth, String weekday) {
+    String _temp0 = intl.Intl.selectLogic(nth, {
+      'n1': 'første',
+      'n2': 'anden',
+      'n3': 'tredje',
+      'n4': 'fjerde',
+      'other': 'sidste',
+    });
+    return '$every, $_temp0 $weekday';
+  }
+
+  @override
+  String repeatOnDate(String every, String date) {
+    return '$every, $date';
+  }
+
+  @override
+  String repeatAfterCompletion(String rule) {
+    return '$rule, efter fuldførelse';
+  }
+
+  @override
+  String repeatUntil(String rule, String date) {
+    return '$rule, indtil $date';
+  }
+
+  @override
+  String repeatTimes(String rule, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gange',
+      one: '$count gang',
+    );
+    return '$rule, $_temp0';
+  }
+
+  @override
+  String pasteManyTitle(int count) {
+    return 'Tilføj $count opgaver?';
+  }
+
+  @override
+  String pasteManyBody(int count) {
+    return 'Teksten, du indsatte, har $count linjer.';
+  }
+
+  @override
+  String pasteManyAll(int count) {
+    return 'Tilføj $count opgaver';
+  }
+
+  @override
+  String get pasteManyOne => 'Behold som én opgave';
+
+  @override
+  String recognisedHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'day': 'dato',
+      'clock': 'tidspunkt',
+      'recurrence': 'gentagelse',
+      'length': 'varighed',
+      'priority': 'prioritet',
+      'tag': 'mærke',
+      'other': 'liste',
+    });
+    return 'Genkendt som $_temp0. Tryk for at beholde det som tekst.';
+  }
+
+  @override
+  String dayArcCount(int done, int total) {
+    return '$done af $total';
+  }
+
+  @override
+  String dayArcSemantics(int done, int total) {
+    return '$done af $total opgaver fuldført i dag';
+  }
+
+  @override
+  String get dayDone => 'Dagen er klaret.';
+
+  @override
+  String get rescheduleAll => 'Flyt alle til i dag';
+
+  @override
+  String movedToToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opgaver flyttet til i dag',
+      one: 'Flyttet til i dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todaySummaryTitle => 'Dagen indtil nu';
+
+  @override
+  String todaySummaryBody(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done opgaver fuldført',
+      one: '$done opgave fuldført',
+    );
+    return '$_temp0, $left tilbage.';
+  }
+
+  @override
+  String get emptyUpcomingDay => 'Intet planlagt';
+
+  @override
+  String get addToDay => 'Tilføj til denne dag';
+
+  @override
+  String get actionSkipOccurrence => 'Spring over denne gang';
+
+  @override
+  String occurrenceSkipped(String date) {
+    return 'Sprunget over. Næste gang: $date';
+  }
+
+  @override
+  String get previousWeek => 'Forrige uge';
+
+  @override
+  String get nextWeek => 'Næste uge';
 }

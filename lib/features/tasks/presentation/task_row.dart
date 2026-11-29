@@ -40,6 +40,7 @@ class TaskRow extends ConsumerWidget {
   const TaskRow({
     super.key,
     required this.row,
+    this.identity,
     this.showList = false,
     this.showDate = true,
     this.timePlacement = TimePlacement.meta,
@@ -51,6 +52,10 @@ class TaskRow extends ConsumerWidget {
   });
 
   final TaskRowModel row;
+
+  /// The id the row keeps its state under: the task's own, or the task a
+  /// lingering completed copy stands in for. Defaults to the task's id.
+  final String? identity;
 
   /// Smart views name the list each task lives in.
   final bool showList;
@@ -206,11 +211,9 @@ class TaskRow extends ConsumerWidget {
       if (showDate && task.dueDate != null)
         Padding(
           padding: const EdgeInsetsDirectional.only(start: Space.x2),
-          child: Text(
-            fmt.rowDate(task.dueDate!, today: today),
-            style: type.bodyS.tabular.copyWith(
-              color: overdue ? colors.pomegranate : colors.inkMuted,
-            ),
+          child: _RowDate(
+            text: fmt.rowDate(task.dueDate!, today: today),
+            color: overdue ? colors.pomegranate : colors.inkMuted,
           ),
         ),
       if (row.hasChildren)
@@ -355,7 +358,8 @@ class TaskRow extends ConsumerWidget {
         !trashed &&
         !row.projected;
     if (swipeable) {
-      content = _Swipe(task: task, child: content);
+      content = _Swipe(
+          task: task, identity: identity ?? task.id, child: content);
     }
 
     return Column(
@@ -386,6 +390,20 @@ class TaskRow extends ConsumerWidget {
   }
 }
 
+/// The date at a row's end edge. Proportional, not tabular: it mixes words
+/// and numbers ("Tors.", "28. nov."), and the font widens a tabular full
+/// stop to the width of a digit.
+class _RowDate extends StatelessWidget {
+  const _RowDate({required this.text, required this.color});
+
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) =>
+      Text(text, style: context.type.bodyS.copyWith(color: color));
+}
+
 class _CollapseButton extends StatelessWidget {
   const _CollapseButton({required this.collapsed, required this.onPressed});
 
@@ -411,9 +429,11 @@ class _CollapseButton extends StatelessWidget {
 /// end-to-start reveals Schedule, Move and Delete, or runs the one action
 /// chosen in settings. Directions follow the text direction.
 class _Swipe extends ConsumerWidget {
-  const _Swipe({required this.task, required this.child});
+  const _Swipe(
+      {required this.task, required this.identity, required this.child});
 
   final Task task;
+  final String identity;
   final Widget child;
 
   @override
@@ -518,7 +538,7 @@ class _Swipe extends ConsumerWidget {
     return ClipRRect(
       borderRadius: Radii.buttonAll,
       child: Slidable(
-        key: ValueKey('swipe-${task.id}'),
+        key: ValueKey('swipe-$identity'),
         groupTag: 'tasks',
         startActionPane:
             startAction == SwipeAction.none || startAction == SwipeAction.menu

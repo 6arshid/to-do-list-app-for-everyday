@@ -10,6 +10,7 @@ import '../../core/design/widgets/app_icon.dart';
 import '../../core/l10n/gen/app_localizations.dart';
 import '../../core/providers.dart';
 import '../../core/undo/undo_stack.dart';
+import '../../features/quick_add/presentation/add_row_registry.dart';
 import '../../features/settings/application/settings_controller.dart';
 import '../../features/settings/domain/app_settings.dart';
 import '../../features/tasks/application/task_ui_state.dart';
@@ -248,6 +249,8 @@ class _AppShellState extends ConsumerState<AppShell> {
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.keyZ, control: true): _undo,
+        const SingleActivator(LogicalKeyboardKey.keyN, control: true): () =>
+            ref.read(addRowRegistryProvider).focusVisible(),
         if (openTask != null && !size.isCompact)
           const SingleActivator(LogicalKeyboardKey.escape): closeDetail,
       },

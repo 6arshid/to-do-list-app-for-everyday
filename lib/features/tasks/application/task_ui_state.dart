@@ -20,9 +20,14 @@ class LingeringTasks extends Notifier<Set<String>> {
     return const {};
   }
 
-  void hold(Iterable<String> ids) {
+  /// Keeps [ids] in place for [delay]. [standIns] maps the completed copy of
+  /// a recurring task to the task it was copied from (see [RowStandIns]).
+  void hold(Iterable<String> ids, {Map<String, String> standIns = const {}}) {
     final held = ids.toList();
     if (held.isEmpty) return;
+    if (standIns.isNotEmpty) {
+      ref.read(rowStandInsProvider.notifier).add(standIns);
+    }
     state = {...state, ...held};
     late final Timer timer;
     timer = Timer(delay, () {
@@ -33,6 +38,7 @@ class LingeringTasks extends Notifier<Set<String>> {
   }
 
   void release(Iterable<String> ids) {
+    ref.read(rowStandInsProvider.notifier).remove(ids);
     final next = {...state}..removeAll(ids);
     if (next.length != state.length) state = next;
   }
@@ -40,6 +46,26 @@ class LingeringTasks extends Notifier<Set<String>> {
 
 final lingeringProvider =
     NotifierProvider<LingeringTasks, Set<String>>(LingeringTasks.new);
+
+/// Completing a recurring task writes a completed copy and moves the task
+/// itself to its next date. While the copy lingers it stands in for the
+/// task: it takes over the task's row, so the tile animates in place
+/// instead of one row leaving and another arriving. Maps copy id to the id
+/// of the task it was copied from.
+class RowStandIns extends Notifier<Map<String, String>> {
+  @override
+  Map<String, String> build() => const {};
+
+  void add(Map<String, String> standIns) => state = {...state, ...standIns};
+
+  void remove(Iterable<String> copyIds) {
+    if (!copyIds.any(state.containsKey)) return;
+    state = {...state}..removeWhere((copy, _) => copyIds.contains(copy));
+  }
+}
+
+final rowStandInsProvider =
+    NotifierProvider<RowStandIns, Map<String, String>>(RowStandIns.new);
 
 /// The task shown in the detail pane or sheet, if any.
 class OpenTask extends Notifier<String?> {

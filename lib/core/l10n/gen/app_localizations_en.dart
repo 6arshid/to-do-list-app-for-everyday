@@ -826,4 +826,229 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listNotFound => 'This list is no longer here.';
+
+  @override
+  String get fieldTime => 'Time';
+
+  @override
+  String get noTime => 'No time';
+
+  @override
+  String get fieldDuration => 'Duration';
+
+  @override
+  String get noDuration => 'No duration';
+
+  @override
+  String get fieldRepeat => 'Repeat';
+
+  @override
+  String get fieldReminders => 'Reminders';
+
+  @override
+  String get fieldReminder => 'Reminder';
+
+  @override
+  String get fieldDeadline => 'Deadline';
+
+  @override
+  String get actionClear => 'Clear';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get goToToday => 'Go to today';
+
+  @override
+  String switchCalendarTo(String calendar) {
+    return 'Show the $calendar calendar';
+  }
+
+  @override
+  String get repeatNone => 'Does not repeat';
+
+  @override
+  String get repeatEveryDay => 'Every day';
+
+  @override
+  String repeatEveryNDays(int count) {
+    return 'Every $count days';
+  }
+
+  @override
+  String get repeatEveryWeek => 'Every week';
+
+  @override
+  String repeatEveryNWeeks(int count) {
+    return 'Every $count weeks';
+  }
+
+  @override
+  String get repeatEveryMonth => 'Every month';
+
+  @override
+  String repeatEveryNMonths(int count) {
+    return 'Every $count months';
+  }
+
+  @override
+  String get repeatEveryYear => 'Every year';
+
+  @override
+  String repeatEveryNYears(int count) {
+    return 'Every $count years';
+  }
+
+  @override
+  String get repeatWorkdays => 'Every weekday';
+
+  @override
+  String repeatOnDays(String every, String days) {
+    return '$every on $days';
+  }
+
+  @override
+  String repeatOnDayOfMonth(String every, int day) {
+    return '$every on day $day';
+  }
+
+  @override
+  String repeatOnLastDay(String every) {
+    return '$every on the last day';
+  }
+
+  @override
+  String repeatOnNthWeekday(String every, String nth, String weekday) {
+    String _temp0 = intl.Intl.selectLogic(nth, {
+      'n1': 'first',
+      'n2': 'second',
+      'n3': 'third',
+      'n4': 'fourth',
+      'other': 'last',
+    });
+    return '$every on the $_temp0 $weekday';
+  }
+
+  @override
+  String repeatOnDate(String every, String date) {
+    return '$every on $date';
+  }
+
+  @override
+  String repeatAfterCompletion(String rule) {
+    return '$rule, after completion';
+  }
+
+  @override
+  String repeatUntil(String rule, String date) {
+    return '$rule, until $date';
+  }
+
+  @override
+  String repeatTimes(String rule, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '$count time',
+    );
+    return '$rule, $_temp0';
+  }
+
+  @override
+  String pasteManyTitle(int count) {
+    return 'Add $count tasks?';
+  }
+
+  @override
+  String pasteManyBody(int count) {
+    return 'The text you pasted has $count lines.';
+  }
+
+  @override
+  String pasteManyAll(int count) {
+    return 'Add $count tasks';
+  }
+
+  @override
+  String get pasteManyOne => 'Keep as one task';
+
+  @override
+  String recognisedHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'day': 'date',
+      'clock': 'time',
+      'recurrence': 'repeat',
+      'length': 'duration',
+      'priority': 'priority',
+      'tag': 'tag',
+      'other': 'list',
+    });
+    return 'Recognised as $_temp0. Tap to keep it as text.';
+  }
+
+  @override
+  String dayArcCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String dayArcSemantics(int done, int total) {
+    return '$done of $total tasks completed today';
+  }
+
+  @override
+  String get dayDone => 'Day done.';
+
+  @override
+  String get rescheduleAll => 'Reschedule all';
+
+  @override
+  String movedToToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks moved to today',
+      one: 'Moved to today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todaySummaryTitle => 'Today so far';
+
+  @override
+  String todaySummaryBody(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done tasks completed',
+      one: '$done task completed',
+    );
+    return '$_temp0, $left left.';
+  }
+
+  @override
+  String get emptyUpcomingDay => 'Nothing planned';
+
+  @override
+  String get addToDay => 'Add to this day';
+
+  @override
+  String get actionSkipOccurrence => 'Skip this occurrence';
+
+  @override
+  String occurrenceSkipped(String date) {
+    return 'Skipped. Next: $date';
+  }
+
+  @override
+  String get previousWeek => 'Previous week';
+
+  @override
+  String get nextWeek => 'Next week';
 }

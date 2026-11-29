@@ -7,14 +7,22 @@ import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/providers.dart';
 import '../../../core/time/date_shortcuts.dart';
 import '../../../core/time/day.dart';
+import '../../dates/presentation/date_picker.dart';
 import '../application/task_actions.dart';
+import '../domain/schedule.dart';
+import 'task_commands.dart';
 
-/// A hook the date picker registers so the schedule menu can offer
-/// "Pick a date". Null until the picker exists.
-typedef DatePickerLauncher = Future<void> Function(
-    BuildContext context, WidgetRef ref, List<String> taskIds);
-
-DatePickerLauncher? scheduleWithPicker;
+/// Opens the full date picker for [taskIds], starting from the schedule of
+/// the first of them, and applies what is chosen to all of them.
+Future<void> scheduleWithPicker(
+    BuildContext context, WidgetRef ref, List<String> taskIds) async {
+  if (taskIds.isEmpty) return;
+  final first = await ref.taskById(taskIds.first);
+  if (first == null || !context.mounted) return;
+  final chosen = await pickSchedule(context, initial: Schedule.of(first));
+  if (chosen == null) return;
+  await ref.read(taskActionsProvider).setSchedule(taskIds, chosen);
+}
 
 enum _Quick { today, tomorrow, weekend, nextWeek, none, pick }
 
@@ -61,12 +69,11 @@ Future<void> showScheduleMenu(
           icon: Ph.calendarDots,
           shortcut: fmt.dayMonthShort(nextWeek)),
       MenuAction(value: _Quick.none, label: l10n.noDate, icon: Ph.prohibit),
-      if (scheduleWithPicker != null)
-        MenuAction(
-            value: _Quick.pick,
-            label: l10n.pickDate,
-            icon: Ph.calendarBlank,
-            dividerBefore: true),
+      MenuAction(
+          value: _Quick.pick,
+          label: l10n.pickDate,
+          icon: Ph.calendarBlank,
+          dividerBefore: true),
     ],
   );
   if (choice == null) return;
@@ -83,6 +90,6 @@ Future<void> showScheduleMenu(
     case _Quick.none:
       await actions.setDue(taskIds, null);
     case _Quick.pick:
-      if (context.mounted) await scheduleWithPicker!(context, ref, taskIds);
+      if (context.mounted) await scheduleWithPicker(context, ref, taskIds);
   }
 }

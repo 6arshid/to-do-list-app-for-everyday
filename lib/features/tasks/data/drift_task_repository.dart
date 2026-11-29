@@ -100,6 +100,19 @@ class DriftTaskRepository implements TaskRepository {
       where.add('t.series_id = ?');
       args.add(Variable.withString(q.seriesId!));
     }
+    if (q.closedDueFrom != null || q.closedSince != null) {
+      final either = <String>["t.status = 'open'"];
+      if (q.closedDueFrom != null) {
+        either.add('t.due_date >= ?');
+        args.add(Variable.withString(q.closedDueFrom!.toIso()));
+      }
+      if (q.closedSince != null) {
+        either.add('t.completed_at >= ?');
+        args.add(
+            Variable.withInt(q.closedSince!.toUtc().millisecondsSinceEpoch));
+      }
+      where.add('(${either.join(' OR ')})');
+    }
     final ids = q.ids;
     if (ids != null) {
       if (ids.isEmpty) {
@@ -143,6 +156,10 @@ class DriftTaskRepository implements TaskRepository {
       attachmentCount: row.read<int>('x_attachments'),
     );
   }
+
+  @override
+  Future<T> transaction<T>(Future<T> Function() action) =>
+      _db.transaction(action);
 
   @override
   Stream<List<TaskItem>> watch(TaskQuery query) => _select(query).watch();
@@ -247,6 +264,9 @@ class DriftTaskRepository implements TaskRepository {
         title: draft.title,
         notes: draft.notes,
         kind: draft.kind,
+        status: draft.status,
+        completedAt: draft.status == TaskStatus.open ? null : draft.completedAt,
+        seriesId: draft.seriesId,
         priority: draft.priority,
         dueDate: draft.dueDate,
         dueMinutes: draft.dueDate == null ? null : draft.dueMinutes,

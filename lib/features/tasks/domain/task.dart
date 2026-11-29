@@ -333,6 +333,9 @@ class TaskDraft {
     this.pinned = false,
     this.persistentReminder = false,
     this.estimatedRounds,
+    this.status = TaskStatus.open,
+    this.completedAt,
+    this.seriesId,
   });
 
   final String title;
@@ -342,6 +345,12 @@ class TaskDraft {
   final String notes;
   final TaskKind kind;
   final Priority priority;
+
+  /// Open for anything typed; a completed copy of a recurring task is
+  /// written already closed, with its [completedAt] and [seriesId].
+  final TaskStatus status;
+  final DateTime? completedAt;
+  final String? seriesId;
   final Day? dueDate;
   final int? dueMinutes;
   final int? durationMinutes;

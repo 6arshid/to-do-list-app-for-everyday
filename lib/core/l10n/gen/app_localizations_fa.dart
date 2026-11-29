@@ -821,4 +821,227 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get listNotFound => 'این فهرست دیگر وجود ندارد.';
+
+  @override
+  String get fieldTime => 'ساعت';
+
+  @override
+  String get noTime => 'بدون ساعت';
+
+  @override
+  String get fieldDuration => 'مدت';
+
+  @override
+  String get noDuration => 'بدون مدت';
+
+  @override
+  String get fieldRepeat => 'تکرار';
+
+  @override
+  String get fieldReminders => 'یادآورها';
+
+  @override
+  String get fieldReminder => 'یادآور';
+
+  @override
+  String get fieldDeadline => 'مهلت';
+
+  @override
+  String get actionClear => 'پاک کردن';
+
+  @override
+  String get previousMonth => 'ماه قبل';
+
+  @override
+  String get nextMonth => 'ماه بعد';
+
+  @override
+  String get goToToday => 'رفتن به امروز';
+
+  @override
+  String switchCalendarTo(String calendar) {
+    return 'نمایش تقویم $calendar';
+  }
+
+  @override
+  String get repeatNone => 'بدون تکرار';
+
+  @override
+  String get repeatEveryDay => 'هر روز';
+
+  @override
+  String repeatEveryNDays(int count) {
+    return 'هر $count روز';
+  }
+
+  @override
+  String get repeatEveryWeek => 'هر هفته';
+
+  @override
+  String repeatEveryNWeeks(int count) {
+    return 'هر $count هفته';
+  }
+
+  @override
+  String get repeatEveryMonth => 'هر ماه';
+
+  @override
+  String repeatEveryNMonths(int count) {
+    return 'هر $count ماه';
+  }
+
+  @override
+  String get repeatEveryYear => 'هر سال';
+
+  @override
+  String repeatEveryNYears(int count) {
+    return 'هر $count سال';
+  }
+
+  @override
+  String get repeatWorkdays => 'روزهای کاری';
+
+  @override
+  String repeatOnDays(String every, String days) {
+    return '$every، $days';
+  }
+
+  @override
+  String repeatOnDayOfMonth(String every, int day) {
+    return '$every، روز $day';
+  }
+
+  @override
+  String repeatOnLastDay(String every) {
+    return '$every، روز آخر ماه';
+  }
+
+  @override
+  String repeatOnNthWeekday(String every, String nth, String weekday) {
+    String _temp0 = intl.Intl.selectLogic(nth, {
+      'n1': 'اولین',
+      'n2': 'دومین',
+      'n3': 'سومین',
+      'n4': 'چهارمین',
+      'other': 'آخرین',
+    });
+    return '$every، $_temp0 $weekday';
+  }
+
+  @override
+  String repeatOnDate(String every, String date) {
+    return '$every، $date';
+  }
+
+  @override
+  String repeatAfterCompletion(String rule) {
+    return '$rule، پس از انجام';
+  }
+
+  @override
+  String repeatUntil(String rule, String date) {
+    return '$rule، تا $date';
+  }
+
+  @override
+  String repeatTimes(String rule, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بار',
+    );
+    return '$rule، $_temp0';
+  }
+
+  @override
+  String pasteManyTitle(int count) {
+    return '$count کار افزوده شود؟';
+  }
+
+  @override
+  String pasteManyBody(int count) {
+    return 'متنی که چسباندید $count خط دارد.';
+  }
+
+  @override
+  String pasteManyAll(int count) {
+    return 'افزودن $count کار';
+  }
+
+  @override
+  String get pasteManyOne => 'یک کار بماند';
+
+  @override
+  String recognisedHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'day': 'تاریخ',
+      'clock': 'ساعت',
+      'recurrence': 'تکرار',
+      'length': 'مدت',
+      'priority': 'اولویت',
+      'tag': 'برچسب',
+      'other': 'فهرست',
+    });
+    return 'به‌عنوان $_temp0 شناخته شد. برای ماندن به‌صورت متن، لمس کنید.';
+  }
+
+  @override
+  String dayArcCount(int done, int total) {
+    return '$done از $total';
+  }
+
+  @override
+  String dayArcSemantics(int done, int total) {
+    return '$done از $total کار امروز انجام شده';
+  }
+
+  @override
+  String get dayDone => 'روز تمام شد.';
+
+  @override
+  String get rescheduleAll => 'انتقال همه به امروز';
+
+  @override
+  String movedToToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کار به امروز منتقل شد',
+      one: 'به امروز منتقل شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todaySummaryTitle => 'امروز تا اینجا';
+
+  @override
+  String todaySummaryBody(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done کار انجام شده',
+    );
+    return '$_temp0، $left کار مانده.';
+  }
+
+  @override
+  String get emptyUpcomingDay => 'برنامه‌ای نیست';
+
+  @override
+  String get addToDay => 'افزودن به این روز';
+
+  @override
+  String get actionSkipOccurrence => 'رد کردن این نوبت';
+
+  @override
+  String occurrenceSkipped(String date) {
+    return 'این نوبت رد شد. نوبت بعد: $date';
+  }
+
+  @override
+  String get previousWeek => 'هفتهٔ قبل';
+
+  @override
+  String get nextWeek => 'هفتهٔ بعد';
 }

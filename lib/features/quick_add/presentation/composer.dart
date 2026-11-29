@@ -4,16 +4,32 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/design/app_colors.dart';
 import '../../../core/design/metrics.dart';
 import '../../../core/design/phosphor.dart';
-import '../../../core/design/typography.dart';
 import '../../../core/design/widgets/app_icon.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/providers.dart';
 import '../application/add_context.dart';
-import '../application/quick_add.dart';
+import 'quick_add_editor.dart';
 
-/// Opens the composer: the one floating surface with a shadow, sitting above
-/// the keyboard. After each task it stays open and empty for the next one;
-/// back or Escape closes it.
+/// Opens the composer: the one floating surface with a shadow. On touch it
+/// sits above the keyboard as a sheet; with a pointer it is a centred
+/// dialog. After each task it stays open and empty for the next one; back
+/// or Escape closes it.
 Future<void> showComposer(BuildContext context, AddContext addContext) {
+  final idiom = ProviderScope.containerOf(context).read(inputIdiomProvider);
+  if (idiom == InputIdiom.pointer) {
+    return showDialog<void>(
+      context: context,
+      barrierColor: const Color(0x33000000),
+      builder: (context) => Dialog(
+        alignment: const Alignment(0, -0.4),
+        insetPadding: const EdgeInsets.all(Space.x6),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Composer(addContext: addContext, inDialog: true),
+        ),
+      ),
+    );
+  }
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -24,84 +40,30 @@ Future<void> showComposer(BuildContext context, AddContext addContext) {
   );
 }
 
-class Composer extends ConsumerStatefulWidget {
-  const Composer({super.key, required this.addContext});
+class Composer extends StatelessWidget {
+  const Composer({super.key, required this.addContext, this.inDialog = false});
 
   final AddContext addContext;
-
-  @override
-  ConsumerState<Composer> createState() => _ComposerState();
-}
-
-class _ComposerState extends ConsumerState<Composer> {
-  final _controller = TextEditingController();
-  final _focus = FocusNode();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    _focus.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    final text = _controller.text;
-    if (text.trim().isEmpty) return;
-    _controller.clear();
-    _focus.requestFocus();
-    await ref.read(quickAddProvider).addPlain(text, widget.addContext);
-  }
+  final bool inDialog;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final l10n = AppLocalizations.of(context);
+    final editor = Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+          Space.x4, Space.x2, Space.x2, Space.x3),
+      child: QuickAddEditor(addContext: addContext, autofocus: true),
+    );
+    if (inDialog) return editor;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: Container(
+      child: DecoratedBox(
         decoration: BoxDecoration(
           color: colors.surface,
           borderRadius: Radii.sheetTop,
           boxShadow: colors.floatingShadow,
         ),
-        padding: const EdgeInsetsDirectional.fromSTEB(
-            Space.x4, Space.x4, Space.x2, Space.x3),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: TextField(
-                controller: _controller,
-                focusNode: _focus,
-                autofocus: true,
-                minLines: 1,
-                maxLines: 4,
-                style: context.type.body,
-                textInputAction: TextInputAction.done,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  hintText: l10n.addTaskHint,
-                  filled: false,
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                ),
-                onSubmitted: (_) => _submit(),
-              ),
-            ),
-            ListenableBuilder(
-              listenable: _controller,
-              builder: (context, _) {
-                final ready = _controller.text.trim().isNotEmpty;
-                return IconButton.filled(
-                  tooltip: l10n.actionAdd,
-                  onPressed: ready ? _submit : null,
-                  icon: const AppIcon(Ph.arrowUp, size: 20),
-                );
-              },
-            ),
-          ],
-        ),
+        child: SafeArea(top: false, child: editor),
       ),
     );
   }

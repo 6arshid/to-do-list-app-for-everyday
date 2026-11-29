@@ -10,18 +10,24 @@ import '../../../core/design/phosphor.dart';
 import '../../../core/design/typography.dart';
 import '../../../core/design/widgets/app_icon.dart';
 import '../../../core/design/widgets/dialogs.dart';
+import '../../../core/design/widgets/field_chip.dart';
 import '../../../core/design/widgets/tile_checkbox.dart';
+import '../../../core/l10n/calendar/calendar_system.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/platform/link_opener.dart';
 import '../../../core/providers.dart';
 import '../../../core/time/day.dart';
+import '../../dates/presentation/date_picker.dart';
 import '../../lists/presentation/list_badge.dart';
 import '../application/task_actions.dart';
 import '../application/task_providers.dart';
 import '../application/task_ui_state.dart';
+import '../domain/recurrence.dart';
+import '../domain/schedule.dart';
 import '../domain/task.dart';
 import '../domain/task_repository.dart';
 import 'pickers.dart';
+import 'recurrence_text.dart';
 import 'schedule_menu.dart';
 import 'task_commands.dart';
 import 'task_style.dart';
@@ -240,20 +246,33 @@ class _TaskDetailState extends ConsumerState<TaskDetail> {
           spacing: Space.x2,
           runSpacing: Space.x2,
           children: [
-            Builder(
-              builder: (context) => FieldChip(
-                icon: Ph.calendarBlank,
-                label: task.dueDate == null
-                    ? l10n.fieldDate
-                    : dueLabel(task, fmt, today, long: true),
-                active: task.dueDate != null,
-                color: overdue ? colors.pomegranate : null,
+            FieldChip(
+              key: const ValueKey('detail-date'),
+              icon: Ph.calendarBlank,
+              label: task.dueDate == null
+                  ? l10n.fieldDate
+                  : scheduleLabel(Schedule.of(task), fmt, today),
+              active: task.dueDate != null,
+              color: overdue ? colors.pomegranate : null,
+              onTap: trashed
+                  ? null
+                  : () => scheduleWithPicker(context, ref, [task.id]),
+            ),
+            if (task.isRecurring)
+              FieldChip(
+                icon: Ph.repeat,
+                label: describeRecurrence(
+                  RecurrenceRule.parse(task.rrule) ??
+                      const RecurrenceRule(frequency: Frequency.daily),
+                  fmt: fmt,
+                  calendar: task.repeatCalendar ?? CalendarKind.gregorian,
+                  fromCompletion: task.repeatBase == RepeatBase.completion,
+                ),
+                active: true,
                 onTap: trashed
                     ? null
-                    : () => showScheduleMenu(
-                        context, ref, [task.id], menuAnchorOf(context)),
+                    : () => scheduleWithPicker(context, ref, [task.id]),
               ),
-            ),
             Builder(
               builder: (context) => FieldChip(
                 icon: task.priority.icon,
@@ -464,76 +483,6 @@ class _SectionLabel extends StatelessWidget {
                     .copyWith(color: colors.inkFaint)),
           ],
         ],
-      ),
-    );
-  }
-}
-
-/// A tappable value in the detail view: icon, label, soft background.
-class FieldChip extends StatelessWidget {
-  const FieldChip({
-    super.key,
-    required this.label,
-    this.icon,
-    this.leading,
-    this.iconColor,
-    this.color,
-    this.active = false,
-    this.onTap,
-  });
-
-  final String label;
-  final IconData? icon;
-  final Widget? leading;
-  final Color? iconColor;
-
-  /// Overrides the text colour (overdue dates).
-  final Color? color;
-
-  /// Whether the field has a value; an empty one reads muted.
-  final bool active;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final foreground = color ?? (active ? colors.ink : colors.inkMuted);
-    return Semantics(
-      button: onTap != null,
-      child: Material(
-        color: colors.surfaceAlt,
-        borderRadius: Radii.chipAll,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: Radii.chipAll,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 36, maxWidth: 280),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: Space.x3, vertical: 6),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (leading != null) ...[
-                    leading!,
-                    const SizedBox(width: Space.x2),
-                  ] else if (icon != null) ...[
-                    AppIcon(icon!, size: 16, color: iconColor ?? foreground),
-                    const SizedBox(width: Space.x2),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.type.label.copyWith(color: foreground),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }

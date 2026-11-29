@@ -43,3 +43,29 @@ One line each, newest last. These settle what `PROMPT.md` leaves open.
 - The quick schedule menu (Today, Tomorrow, This weekend, Next week, No date) is the menu alternative to rescheduling by drag and the action behind the Date button; the full date picker joins it in M2.
 - The seeder is an alternative entry point, `tool/seed_main.dart`, so demo data never ships in a normal start. Golden images and widget tests reuse it on an in-memory database.
 - Widget tests dispose the provider container before closing the database on both the passing and the failing path; otherwise one failing test hangs the tests after it.
+
+## M2
+
+- Completing a repeating task writes a closed copy (`seriesId` = the task's id, its tags, its date) and moves the task itself to the next date, so the task keeps its id, reminders and subtasks. Everything happens in one transaction; undo deletes the copy.
+- While the copy lingers it stands in for the task's row (`rowStandInsProvider`), so the tile animates in place instead of one row leaving and another arriving.
+- "Won't do" on a repeating task records a won't-do copy and advances, like completing. "Skip this occurrence" advances without a copy.
+- Clearing the date of a repeating task ends the repeat and drops the time and duration. A duration needs a time.
+- Changing only the date of a repeating task (picker, menu or drag) postpones that occurrence and keeps the anchor; a new or changed repeat is anchored at the new date.
+- The date picker's quick choices select a date and Done applies it, so date, time, duration and repeat are confirmed together. When two quick choices land on the same day (Today and This weekend on a Saturday), only the first is marked.
+- The picker's Jalali/Gregorian switch is offered where both calendars are in daily use (Persian, or Jalali as primary), the same rule as the secondary date.
+- Time is picked with Material's time picker (dial on touch, typed entry with a pointer) set to the profile's 12- or 24-hour clock; its digits follow the Material localisation.
+- Repeat in the picker and the composer offers presets for the chosen date (daily, every workday, weekly on that weekday, monthly on that day, yearly on that date), monthly and yearly in the calendar shown. The custom editor and the Reminders row come with M3.
+- The composer and the desktop add row are one editor. Its field is multi-line with a text keyboard, so pasted line breaks survive to be offered as several tasks, and a line break typed with Enter submits.
+- Picking a value with a composer chip wins over the typed word, and that word goes back to plain text in the title; it is not deleted.
+- A bare typed time ("5pm") added to a particular day (an empty day in Upcoming) lands on that day; added from Today, the parser's today-or-tomorrow stands.
+- Autocomplete after `#` offers only tags without spaces, since a tag typed after `#` cannot contain one; a name typed out in full is not suggested again.
+- The composer is a sheet on touch and a centred dialog with a pointer.
+- Default reminders for timed tasks arrive with the reminder engine in M3, so no bell shows before reminders can fire.
+- Ctrl+N is handled by the shell, which holds the keyboard focus; the add rows register themselves and the one in the visible branch, on the top page, takes the focus.
+- Day Arc progress counts the tasks planned for today: done out of done plus open. Overdue tasks count once moved to today; won't-do tasks and note items do not count.
+- Today's Completed group holds what was planned for today and closed, plus overdue tasks closed today. One live query (`closedDueFrom`, `closedSince`) feeds Today so completions and moves arrive in a single update.
+- The Day Arc celebration plays when the last task is done while Today is showing, at most once a day (`dayDoneCelebrated`); opening the app on a finished day shows the finished arc without the travel. The finished arc is `saffronStrong`, because light saffron fails contrast as a line.
+- Today's header: on phones the weekday is the title, then the large date, the other calendar's date and the arc; on wide windows one row with the arc at the end edge.
+- Upcoming starts today (overdue lives on Today), loads 35 days at a time and keeps the last result on screen while a longer range loads. Day headers read "Today · 28 November"; empty days are thin, read "Wed 2 Dec · Nothing planned" and carry an add button. The week strip follows the scroll; past days in it are disabled.
+- In Upcoming, rows keep time order within a day and a drag only changes the day, keeping the time. "Date" in the task menu is the menu alternative.
+- Dates at a row's end edge use proportional figures: the font widens a tabular full stop ("Tors.", "28. nov.").

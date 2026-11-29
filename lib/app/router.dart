@@ -10,6 +10,8 @@ import '../features/lists/presentation/lists_hub_screen.dart';
 import '../features/lists/presentation/smart_list_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/tags/presentation/tag_screen.dart';
+import '../features/today/presentation/today_screen.dart';
+import '../features/upcoming/presentation/upcoming_screen.dart';
 import 'placeholder_screen.dart';
 import 'shell/app_shell.dart';
 import 'shell/destinations.dart';
@@ -43,15 +45,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.today,
-              builder: (context, state) => PlaceholderScreen(
-                  title: AppLocalizations.of(context).navToday),
+              builder: (context, state) => const TodayScreen(),
             ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.upcoming,
-              builder: (context, state) => PlaceholderScreen(
-                  title: AppLocalizations.of(context).navUpcoming),
+              builder: (context, state) => const UpcomingScreen(),
             ),
           ]),
           StatefulShellBranch(routes: [

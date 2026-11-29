@@ -1059,5 +1059,341 @@
   "listNotFound": "This list is no longer here.",
   "@listNotFound": {
     "description": "Shown when a list page is opened for a list that was deleted."
+  },
+  "fieldTime": "Time",
+  "@fieldTime": {
+    "description": "Field label: a task's time of day."
+  },
+  "noTime": "No time",
+  "@noTime": {
+    "description": "Value shown when a task has a date but no time; also the choice that removes the time."
+  },
+  "fieldDuration": "Duration",
+  "@fieldDuration": {
+    "description": "Field label: how long a task takes."
+  },
+  "noDuration": "No duration",
+  "@noDuration": {
+    "description": "Choice that removes a task's duration."
+  },
+  "fieldRepeat": "Repeat",
+  "@fieldRepeat": {
+    "description": "Field label: how a task repeats."
+  },
+  "fieldReminders": "Reminders",
+  "@fieldReminders": {
+    "description": "Field label: a task's reminders."
+  },
+  "fieldReminder": "Reminder",
+  "@fieldReminder": {
+    "description": "Chip label in quick add for setting a reminder."
+  },
+  "fieldDeadline": "Deadline",
+  "@fieldDeadline": {
+    "description": "Field label: a hard limit date, separate from the planned date."
+  },
+  "actionClear": "Clear",
+  "@actionClear": {
+    "description": "Button that removes the value being picked (the date, the time)."
+  },
+  "previousMonth": "Previous month",
+  "@previousMonth": {
+    "description": "Tooltip of the button that shows the month before."
+  },
+  "nextMonth": "Next month",
+  "@nextMonth": {
+    "description": "Tooltip of the button that shows the month after."
+  },
+  "goToToday": "Go to today",
+  "@goToToday": {
+    "description": "Tooltip of the button that brings a calendar back to the current day."
+  },
+  "switchCalendarTo": "Show the {calendar} calendar",
+  "@switchCalendarTo": {
+    "description": "Tooltip of the switch between the Gregorian and Persian calendars. The placeholder is a calendar name.",
+    "placeholders": {
+      "calendar": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatNone": "Does not repeat",
+  "@repeatNone": {
+    "description": "Repeat choice: the task happens once."
+  },
+  "repeatEveryDay": "Every day",
+  "@repeatEveryDay": {
+    "description": "Repeat description."
+  },
+  "repeatEveryNDays": "Every {count} days",
+  "@repeatEveryNDays": {
+    "description": "Repeat description for an interval above one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatEveryWeek": "Every week",
+  "@repeatEveryWeek": {
+    "description": "Repeat description."
+  },
+  "repeatEveryNWeeks": "Every {count} weeks",
+  "@repeatEveryNWeeks": {
+    "description": "Repeat description for an interval above one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatEveryMonth": "Every month",
+  "@repeatEveryMonth": {
+    "description": "Repeat description."
+  },
+  "repeatEveryNMonths": "Every {count} months",
+  "@repeatEveryNMonths": {
+    "description": "Repeat description for an interval above one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatEveryYear": "Every year",
+  "@repeatEveryYear": {
+    "description": "Repeat description."
+  },
+  "repeatEveryNYears": "Every {count} years",
+  "@repeatEveryNYears": {
+    "description": "Repeat description for an interval above one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatWorkdays": "Every weekday",
+  "@repeatWorkdays": {
+    "description": "Repeat description: every working day."
+  },
+  "repeatOnDays": "{every} on {days}",
+  "@repeatOnDays": {
+    "description": "Weekly repeat with its weekdays, for example 'Every week on Mon, Wed'. 'every' is one of the repeatEvery strings.",
+    "placeholders": {
+      "every": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatOnDayOfMonth": "{every} on day {day}",
+  "@repeatOnDayOfMonth": {
+    "description": "Monthly repeat with its day of the month, for example 'Every month on day 15'.",
+    "placeholders": {
+      "every": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatOnLastDay": "{every} on the last day",
+  "@repeatOnLastDay": {
+    "description": "Monthly repeat on the last day of the month.",
+    "placeholders": {
+      "every": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatOnNthWeekday": "{every} on the {nth, select, n1{first} n2{second} n3{third} n4{fourth} other{last}} {weekday}",
+  "@repeatOnNthWeekday": {
+    "description": "Monthly repeat on a weekday counted within the month, for example 'Every month on the last Friday'. nth is n1 to n4, or last.",
+    "placeholders": {
+      "every": {
+        "type": "String"
+      },
+      "nth": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatOnDate": "{every} on {date}",
+  "@repeatOnDate": {
+    "description": "Yearly repeat with its day and month, for example 'Every year on 5 January'.",
+    "placeholders": {
+      "every": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatAfterCompletion": "{rule}, after completion",
+  "@repeatAfterCompletion": {
+    "description": "Added to a repeat description when the next date counts from when the task was completed.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatUntil": "{rule}, until {date}",
+  "@repeatUntil": {
+    "description": "Added to a repeat description that ends on a date.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatTimes": "{rule}, {count, plural, one{{count} time} other{{count} times}}",
+  "@repeatTimes": {
+    "description": "Added to a repeat description that ends after a number of occurrences.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteManyTitle": "Add {count} tasks?",
+  "@pasteManyTitle": {
+    "description": "Dialog title after pasting text with several lines into quick add.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteManyBody": "The text you pasted has {count} lines.",
+  "@pasteManyBody": {
+    "description": "Dialog text after pasting several lines.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteManyAll": "Add {count} tasks",
+  "@pasteManyAll": {
+    "description": "Dialog button: create one task per pasted line.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteManyOne": "Keep as one task",
+  "@pasteManyOne": {
+    "description": "Dialog button: keep the pasted text as a single task."
+  },
+  "recognisedHint": "Recognised as {kind, select, day{date} clock{time} recurrence{repeat} length{duration} priority{priority} tag{tag} other{list}}. Tap to keep it as text.",
+  "@recognisedHint": {
+    "description": "Screen reader hint for a highlighted fragment in quick add that the app recognised. kind is one of: day, clock, recurrence, length, priority, tag, list (date and time are reserved words in ICU, hence day and clock).",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "dayArcCount": "{done} of {total}",
+  "@dayArcCount": {
+    "description": "Counter beside the Day Arc on Today: completed tasks out of today's total.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dayArcSemantics": "{done} of {total} tasks completed today",
+  "@dayArcSemantics": {
+    "description": "Screen reader label of the Day Arc.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dayDone": "Day done.",
+  "@dayDone": {
+    "description": "Shown beside the Day Arc when the last task of the day is completed. The app's only celebration."
+  },
+  "rescheduleAll": "Reschedule all",
+  "@rescheduleAll": {
+    "description": "Button on the Overdue group that moves every overdue task to today."
+  },
+  "movedToToday": "{count, plural, one{Moved to today} other{{count} tasks moved to today}}",
+  "@movedToToday": {
+    "description": "Snackbar after rescheduling overdue tasks to today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todaySummaryTitle": "Today so far",
+  "@todaySummaryTitle": {
+    "description": "Title of the summary opened by tapping the Day Arc."
+  },
+  "todaySummaryBody": "{done, plural, one{{done} task completed} other{{done} tasks completed}}, {left} left.",
+  "@todaySummaryBody": {
+    "description": "Text of today's summary.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyUpcomingDay": "Nothing planned",
+  "@emptyUpcomingDay": {
+    "description": "Shown on a day without tasks in Upcoming."
+  },
+  "addToDay": "Add to this day",
+  "@addToDay": {
+    "description": "Tooltip of the add button on a day in Upcoming and Calendar."
+  },
+  "actionSkipOccurrence": "Skip this occurrence",
+  "@actionSkipOccurrence": {
+    "description": "Task menu item for a repeating task: move it to its next date without marking this occurrence done."
+  },
+  "occurrenceSkipped": "Skipped. Next: {date}",
+  "@occurrenceSkipped": {
+    "description": "Snackbar after skipping one occurrence of a repeating task. {date} is the next date, such as 'Tomorrow' or 'Mon 7 Dec'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "previousWeek": "Previous week",
+  "@previousWeek": {
+    "description": "Tooltip of the button that shows the previous week in Upcoming's week strip."
+  },
+  "nextWeek": "Next week",
+  "@nextWeek": {
+    "description": "Tooltip of the button that shows the next week in Upcoming's week strip."
   }
 }

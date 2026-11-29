@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart' show dateTimeSymbolMap;
 import 'package:intl/date_symbols.dart';
+import 'package:intl/date_time_patterns.dart' show dateTimePatternMap;
 
 import '../features/settings/application/settings_controller.dart';
 import 'l10n/fmt.dart';
@@ -54,6 +55,30 @@ final deviceUses24HourProvider = Provider<bool>((ref) {
   final DateSymbols? match = byRegion ?? symbols[locale.languageCode];
   if (match == null) return true;
   return !match.TIMEFORMATS.last.contains('a');
+});
+
+/// Whether a numeric date such as `10/15` reads month first: the order the
+/// device region writes short dates in (CLDR), used for English only. Danish
+/// and Persian fix their own order.
+final monthFirstProvider = Provider<bool>((ref) {
+  final locale = ref.watch(deviceLocaleProvider);
+  final language =
+      ref.watch(localeProfileProvider.select((profile) => profile.language));
+  if (language != AppLanguage.en) return false;
+  final patterns = dateTimePatternMap();
+  final country = locale.countryCode;
+  final candidates = [
+    if (country != null) 'en_$country',
+    if (country != null) '${locale.languageCode}_$country',
+    locale.languageCode,
+    'en',
+  ];
+  final pattern = candidates
+      .map((name) => patterns[name]?['yMd'])
+      .firstWhere((p) => p != null, orElse: () => 'd/M/y')!;
+  final month = pattern.indexOf('M');
+  final day = pattern.indexOf('d');
+  return month >= 0 && day >= 0 && month < day;
 });
 
 /// Language, calendar, digits, clock and week conventions in effect.

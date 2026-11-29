@@ -168,6 +168,16 @@ class Fmt {
   String weekdayDate(Day day, {CalendarKind? calendar}) =>
       '${weekday(day.weekday)} ${dayMonth(day, calendar: calendar)}';
 
+  /// The large date on Today as its two parts, in the primary calendar:
+  /// ("28", "November"), ("28.", "November"), ("۷", "آذر").
+  ({String number, String month}) dateParts(Day day) {
+    final c = _cal(day, null);
+    return (
+      number: digits(_lang == AppLanguage.da ? '${c.day}.' : '${c.day}'),
+      month: capitalise(monthName(c.month)),
+    );
+  }
+
   /// "November 2026", "آذر ۱۴۰۵". Capitalised because it stands alone.
   String monthYear(int year, int month, {CalendarKind? calendar}) =>
       digits('${capitalise(monthName(month, calendar: calendar))} $year');
@@ -210,6 +220,15 @@ class Fmt {
   }
 
   String weekNumber(Day day) => digits(l10n.weekNumber(isoWeekOf(day).week));
+
+  /// A day and month that are not tied to a year, in [calendar]: the date
+  /// of a yearly repeat or a birthday. "5 January", "5. januar", "۱۵ دی".
+  String dayAndMonth(int day, int month, {CalendarKind? calendar}) =>
+      digits(_joinDayMonth(day, monthName(month, calendar: calendar)));
+
+  /// Joins short items into one phrase with the language's comma.
+  String list(Iterable<String> items) =>
+      items.join(_lang == AppLanguage.fa ? '، ' : ', ');
 
   bool _sameYear(Day a, Day b) => _cal(a, null).year == _cal(b, null).year;
 

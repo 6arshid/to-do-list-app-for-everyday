@@ -58,15 +58,31 @@ class GroupOptions {
     this.showDate,
     this.timePlacement = TimePlacement.meta,
     this.titleColor,
+    this.title,
+    this.subtitle,
+    this.dense = false,
+    this.collapsible = true,
+    this.showCount = true,
   });
 
   final Widget? trailing;
+
+  /// Replaces the group's own title.
+  final String? title;
+  final bool showCount;
 
   /// Overrides the view's default for this group (a dated group implies
   /// the date).
   final bool? showDate;
   final TimePlacement timePlacement;
   final Color? titleColor;
+
+  /// Muted text after the title ("Today", "Nothing planned").
+  final String? subtitle;
+
+  /// A thin header, for an empty day in the agenda.
+  final bool dense;
+  final bool collapsible;
 }
 
 /// A scrolling, grouped list of tasks: the body of list pages, smart lists,
@@ -108,26 +124,31 @@ class TaskListView extends ConsumerStatefulWidget {
   final ScrollController? controller;
 
   @override
-  ConsumerState<TaskListView> createState() => _TaskListViewState();
+  ConsumerState<TaskListView> createState() => TaskListViewState();
 }
 
 /// One line of the flattened list: a group header or a task row.
 class _Entry {
   _Entry.header(this.group)
       : row = null,
+        identity = '',
         key = 'h:${group.key}';
 
-  _Entry.row(this.group, TaskRowModel this.row)
-      : key = 'r:${group.key}:${row.id}';
+  /// [identity] is the id the row is keyed by: its own, or the id of the
+  /// task it stands in for (see [RowStandIns]).
+  _Entry.row(this.group, TaskRowModel this.row, {String? identity})
+      : identity = identity ?? row.id,
+        key = 'r:${group.key}:${identity ?? row.id}';
 
   final TaskGroupModel group;
   final TaskRowModel? row;
   final String key;
+  final String identity;
 
   bool get isHeader => row == null;
 }
 
-class _TaskListViewState extends ConsumerState<TaskListView> {
+class TaskListViewState extends ConsumerState<TaskListView> {
   List<_Entry> _previous = const [];
   bool _first = true;
 
@@ -145,14 +166,24 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
   List<_Entry> _flatten() {
     final collapsed = ref.watch(collapsedGroupsProvider.notifier);
     ref.watch(collapsedGroupsProvider);
+    final standIns = ref.watch(rowStandInsProvider);
     final entries = <_Entry>[];
     for (final group in widget.groups) {
       if (group.hasHeader) entries.add(_Entry.header(group));
       if (group.hasHeader && collapsed.isCollapsed(widget.viewKey, group.key)) {
         continue;
       }
+      // A lingering copy takes over its task's row, unless the task itself
+      // is still shown in this group (a list that does not group by date).
+      final ids = standIns.isEmpty
+          ? const <String>{}
+          : {for (final row in group.rows) row.id};
       for (final row in group.rows) {
-        entries.add(_Entry.row(group, row));
+        final original = standIns[row.id];
+        entries.add(_Entry.row(group, row,
+            identity: original != null && !ids.contains(original)
+                ? original
+                : null));
       }
     }
     return entries;
@@ -240,6 +271,7 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
       Widget child;
       if (entry.isHeader) {
         child = _GroupHeader(
+          key: _headerKeys.putIfAbsent(entry.group.key, GlobalKey.new),
           viewKey: widget.viewKey,
           group: entry.group,
           options: widget.groupOptions?.call(entry.group),
@@ -248,6 +280,7 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
         final options = widget.groupOptions?.call(entry.group);
         child = TaskRow(
           row: entry.row!,
+          identity: entry.identity,
           showList: widget.showList,
           showDate: options?.showDate ?? widget.showDate,
           timePlacement: options?.timePlacement ?? TimePlacement.meta,
@@ -347,10 +380,79 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
       next: at(index + 1),
       beforePrevious: at(index - 2),
       afterNext: at(index + 2),
-      canReorder:
-          widget.reorderable && entry.group.kind != GroupKind.completed,
+      // Rows grouped by day keep time order; dragging them reschedules.
+      canReorder: widget.reorderable &&
+          entry.group.kind != GroupKind.completed &&
+          entry.group.kind != GroupKind.day,
     );
   }
+
+  /// Scrolls until the header of the group [groupKey] is at the top. Needs
+  /// [TaskListView.controller]. Headers far away are not built yet, so this
+  /// steps a screen at a time towards it first.
+  Future<void> revealGroup(String groupKey) async {
+    final controller = widget.controller;
+    if (controller == null || !controller.hasClients) return;
+    final entries = _previous;
+    final target =
+        entries.indexWhere((e) => e.isHeader && e.group.key == groupKey);
+    if (target < 0) return;
+    final duration = Motion.of(context, Motion.pane);
+    for (var step = 0; step < 80; step++) {
+      final header = _headerKeys[groupKey]?.currentContext;
+      if (header != null && header.mounted) {
+        await Scrollable.ensureVisible(
+          header,
+          duration: duration,
+          curve: Motion.enterCurve,
+        );
+        return;
+      }
+      final built = [
+        for (final (index, entry) in entries.indexed)
+          if (entry.isHeader &&
+              _headerKeys[entry.group.key]?.currentContext != null)
+            index
+      ];
+      final down = built.isEmpty || built.last < target;
+      final position = controller.position;
+      final next = (position.pixels +
+              position.viewportDimension * 0.9 * (down ? 1 : -1))
+          .clamp(position.minScrollExtent, position.maxScrollExtent);
+      if (next == position.pixels) return;
+      controller.jumpTo(next);
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+    }
+  }
+
+  /// The group whose header is at or just above the top of the viewport:
+  /// the day the agenda is showing.
+  String? topGroupKey() {
+    final controller = widget.controller;
+    if (controller == null || !controller.hasClients) return null;
+    final scrollable =
+        controller.position.context.notificationContext?.findRenderObject();
+    if (scrollable == null) return null;
+    String? current;
+    String? firstBelow;
+    for (final entry in _previous) {
+      if (!entry.isHeader) continue;
+      final box = _headerKeys[entry.group.key]
+          ?.currentContext
+          ?.findRenderObject() as RenderBox?;
+      if (box == null || !box.attached || !box.hasSize) continue;
+      final dy = box.localToGlobal(Offset.zero, ancestor: scrollable).dy;
+      if (dy <= box.size.height / 2) {
+        current = entry.group.key;
+      } else {
+        firstBelow ??= entry.group.key;
+      }
+    }
+    return current ?? firstBelow;
+  }
+
+  final _headerKeys = <String, GlobalKey>{};
 
   Future<void> _onReorder(List<_Entry> entries, int from, int to) async {
     final moved = entries[from];
@@ -370,6 +472,17 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
     // Which group the slot belongs to.
     final target = above?.group ?? widget.groups.first;
     if (target.kind == GroupKind.completed) return;
+    if (target.kind == GroupKind.day) {
+      // Dropping a row on another day reschedules it, keeping its time;
+      // within a day the rows keep time order.
+      final day = target.day;
+      if (day == null || day == movedRow.task.dueDate) return;
+      await ref.read(taskActionsProvider).setDue([movedRow.id], day);
+      if (ref.read(inputIdiomProvider) == InputIdiom.touch) {
+        await HapticFeedback.lightImpact();
+      }
+      return;
+    }
     final sameGroup = target.key == moved.group.key;
     final sectional = target.kind == GroupKind.section ||
         (target.kind == GroupKind.plain && target.key.startsWith('section:'));
@@ -553,6 +666,7 @@ class _DragProxy extends StatelessWidget {
 
 class _GroupHeader extends ConsumerWidget {
   const _GroupHeader({
+    super.key,
     required this.viewKey,
     required this.group,
     this.options,
@@ -568,32 +682,36 @@ class _GroupHeader extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final Fmt fmt = ref.watch(fmtProvider);
     ref.watch(collapsedGroupsProvider);
-    final collapsed = ref
-        .read(collapsedGroupsProvider.notifier)
-        .isCollapsed(viewKey, group.key);
+    final collapsible = options?.collapsible ?? true;
+    final collapsed = collapsible &&
+        ref
+            .read(collapsedGroupsProvider.notifier)
+            .isCollapsed(viewKey, group.key);
+    final dense = options?.dense ?? false;
     final gutter = LayoutSize.of(context).gutter;
-    final title = groupTitle(group, ref);
-    final count = group.rootCount;
+    final title = options?.title ?? groupTitle(group, ref);
+    final count = (options?.showCount ?? true) ? group.rootCount : 0;
+    final subtitle = options?.subtitle;
 
     void toggle() =>
         ref.read(collapsedGroupsProvider.notifier).toggle(viewKey, group.key);
 
     return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-          gutter - Space.x2, Space.x4, gutter - Space.x2, Space.x1),
+      padding: EdgeInsetsDirectional.fromSTEB(gutter - Space.x2,
+          dense ? Space.x1 : Space.x4, gutter - Space.x2, dense ? 0 : Space.x1),
       child: Row(
         children: [
           Expanded(
             child: Semantics(
               header: true,
-              button: true,
-              expanded: !collapsed,
+              button: collapsible,
+              expanded: collapsible ? !collapsed : null,
               child: InkWell(
-                onTap: toggle,
+                onTap: collapsible ? toggle : null,
                 borderRadius: Radii.buttonAll,
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: Space.x2, vertical: Space.x2),
+                  padding: EdgeInsetsDirectional.symmetric(
+                      horizontal: Space.x2, vertical: dense ? 6 : Space.x2),
                   child: Row(
                     children: [
                       Flexible(
@@ -607,8 +725,10 @@ class _GroupHeader extends ConsumerWidget {
                               ? contentDirection(
                                   title, Directionality.of(context))
                               : null,
-                          style: context.type.titleM.copyWith(
-                              color: options?.titleColor ?? colors.ink),
+                          style: (dense ? context.type.body : context.type.titleM)
+                              .copyWith(
+                                  color: options?.titleColor ??
+                                      (dense ? colors.inkMuted : colors.ink)),
                         ),
                       ),
                       if (count > 0) ...[
@@ -621,14 +741,29 @@ class _GroupHeader extends ConsumerWidget {
                           ),
                         ),
                       ],
-                      const SizedBox(width: Space.x1),
-                      AppIcon(
-                        collapsed ? Ph.caretRight : Ph.caretDown,
-                        size: 14,
-                        color: colors.inkFaint,
-                        semanticLabel:
-                            collapsed ? l10n.actionExpand : l10n.actionCollapse,
-                      ),
+                      if (subtitle != null) ...[
+                        const SizedBox(width: Space.x2),
+                        Flexible(
+                          child: Text(
+                            subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.type.bodyS
+                                .copyWith(color: colors.inkMuted),
+                          ),
+                        ),
+                      ],
+                      if (collapsible) ...[
+                        const SizedBox(width: Space.x1),
+                        AppIcon(
+                          collapsed ? Ph.caretRight : Ph.caretDown,
+                          size: 14,
+                          color: colors.inkFaint,
+                          semanticLabel: collapsed
+                              ? l10n.actionExpand
+                              : l10n.actionCollapse,
+                        ),
+                      ],
                     ],
                   ),
                 ),

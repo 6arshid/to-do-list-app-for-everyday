@@ -252,6 +252,10 @@ class AppSettings {
       decimal(SettingKeys.detailWidth, orElse: 400).clamp(320, 640);
 
   // Views
+  /// The day (`YYYY-MM-DD`) the Day Arc last celebrated a finished day; it
+  /// celebrates at most once a day.
+  String? get dayDoneCelebrated => string(SettingKeys.dayDoneCelebrated);
+
   int get urgentWindowDays => integer(SettingKeys.urgentWindowDays, orElse: 2);
 
   bool get showHabitsOnToday =>

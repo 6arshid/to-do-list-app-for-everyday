@@ -13,6 +13,7 @@ import '../application/task_providers.dart';
 import '../application/task_ui_state.dart';
 import '../domain/task.dart';
 import 'pickers.dart';
+import 'schedule_menu.dart';
 
 /// The rows around a task among its siblings, which is what "move up",
 /// "move down" and "make subtask" need.
@@ -142,6 +143,8 @@ enum _TaskMenu {
   complete,
   reopen,
   wontDo,
+  skip,
+  schedule,
   priority,
   tags,
   move,
@@ -196,16 +199,23 @@ Future<void> showTaskMenu(
       if (!task.isNote && task.isOpen)
         MenuAction(
             value: _TaskMenu.wontDo, label: l10n.actionWontDo, icon: Ph.prohibit),
+      if (!task.isNote && task.isOpen && task.isRecurring)
+        MenuAction(
+            value: _TaskMenu.skip,
+            label: l10n.actionSkipOccurrence,
+            icon: Ph.skipForward),
       if (task.isClosed)
         MenuAction(
             value: _TaskMenu.reopen,
             label: l10n.actionReopen,
             icon: Ph.arrowCounterClockwise),
       MenuAction(
-          value: _TaskMenu.priority,
-          label: l10n.priorityLabel,
-          icon: Ph.flag,
+          value: _TaskMenu.schedule,
+          label: l10n.fieldDate,
+          icon: Ph.calendarBlank,
           dividerBefore: true),
+      MenuAction(
+          value: _TaskMenu.priority, label: l10n.priorityLabel, icon: Ph.flag),
       MenuAction(value: _TaskMenu.tags, label: l10n.fieldTags, icon: Ph.hash),
       MenuAction(
           value: _TaskMenu.move, label: l10n.actionMoveTo, icon: Ph.folderSimple),
@@ -265,6 +275,10 @@ Future<void> showTaskMenu(
       await actions.reopen([task.id]);
     case _TaskMenu.wontDo:
       await actions.markWontDo([task.id]);
+    case _TaskMenu.skip:
+      await actions.skipOccurrence(task.id);
+    case _TaskMenu.schedule:
+      await showScheduleMenu(context, ref, [task.id], position);
     case _TaskMenu.priority:
       final priority =
           await pickPriority(context, position: position, current: task.priority);

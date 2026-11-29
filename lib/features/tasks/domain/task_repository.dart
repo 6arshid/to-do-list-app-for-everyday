@@ -22,7 +22,10 @@ class TaskQuery {
     this.ids,
     this.seriesId,
     this.limit,
-  });
+    this.closedDueFrom,
+    this.closedSince,
+  }) : assert(statuses == null || (closedDueFrom == null && closedSince == null),
+            'closedDueFrom and closedSince choose the closed tasks themselves');
 
   final String? listId;
   final String? sectionId;
@@ -58,6 +61,13 @@ class TaskQuery {
   final String? seriesId;
   final int? limit;
 
+  /// With either of these set, every open task matches but a closed task
+  /// only when it is planned on or after [closedDueFrom] or was closed at or
+  /// after [closedSince] (UTC). Today uses this to show what is left plus
+  /// what was done today in one live query.
+  final Day? closedDueFrom;
+  final DateTime? closedSince;
+
   @override
   bool operator ==(Object other) =>
       other is TaskQuery &&
@@ -77,6 +87,8 @@ class TaskQuery {
       other.text == text &&
       other.seriesId == seriesId &&
       other.limit == limit &&
+      other.closedDueFrom == closedDueFrom &&
+      other.closedSince == closedSince &&
       _sameList(other.ids, ids);
 
   @override
@@ -97,7 +109,9 @@ class TaskQuery {
       text,
       seriesId,
       limit,
-      ids == null ? null : Object.hashAll(ids!));
+      ids == null ? null : Object.hashAll(ids!),
+      closedDueFrom,
+      closedSince);
 
   static bool _sameSet(Set<TaskStatus>? a, Set<TaskStatus>? b) {
     if (a == null || b == null) return a == b;
@@ -132,6 +146,10 @@ class TaskCounts {
 }
 
 abstract class TaskRepository {
+  /// Runs [action] so that all of its writes land together or not at all,
+  /// and watchers see them in one update.
+  Future<T> transaction<T>(Future<T> Function() action);
+
   Stream<List<TaskItem>> watch(TaskQuery query);
 
   Future<List<TaskItem>> find(TaskQuery query);
