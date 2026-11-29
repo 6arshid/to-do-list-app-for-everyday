@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Listing</title>
+<meta name="description" content="Google Play and Microsoft Store listing for To Do List App for Everyday, in English and Persian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Vazirmatn:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F4F8F7; --surface:#FFFFFF; --surface-alt:#E9F0EF; --outline:#D2DEDC;
+  --ink:#0F2229; --muted:#4D6269; --faint:#6E8288;
+  --primary:#087F7A; --on-primary:#FFFFFF; --primary-c:#D3F1EC; --on-primary-c:#053F3C;
+  --saffron:#F2A413; --warn:#8A5A00; --warn-c:#FFF1D6; --bad:#C8283C; --bad-c:#FBE3E6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C161B; --surface:#132128; --surface-alt:#1B2D35; --outline:#2D444C;
+    --ink:#E6F0EE; --muted:#A3B8B9; --faint:#7C9397;
+    --primary:#4FD1C1; --on-primary:#00201D; --primary-c:#0E4A46; --on-primary-c:#B4F0E7;
+    --warn:#FFC14D; --warn-c:#3A2A08; --bad:#FF7A88; --bad-c:#4A1620;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C161B; --surface:#132128; --surface-alt:#1B2D35; --outline:#2D444C;
+  --ink:#E6F0EE; --muted:#A3B8B9; --faint:#7C9397;
+  --primary:#4FD1C1; --on-primary:#00201D; --primary-c:#0E4A46; --on-primary-c:#B4F0E7;
+  --warn:#FFC14D; --warn-c:#3A2A08; --bad:#FF7A88; --bad-c:#4A1620;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+[lang="fa"],.fa{font-family:"Vazirmatn",Tahoma,sans-serif}
+a{color:var(--primary)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 80px}
+header.hero{display:flex;gap:20px;align-items:center;padding:40px 0 24px}
+header.hero img{width:84px;height:84px;flex:none}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0}
+.sub{color:var(--muted);margin:6px 0 0}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 28px}
+nav.toc a{background:var(--surface);border:1px solid var(--outline);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.toc a:hover{background:var(--surface-alt)}
+h2{font-size:26px;margin:48px 0 6px;display:flex;align-items:center;gap:10px}
+h2 .pill{font-size:12px;font-weight:500;background:var(--primary-c);color:var(--on-primary-c);border-radius:999px;padding:2px 10px}
+h3{font-size:18px;margin:28px 0 10px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:780px}
+.card{background:var(--surface);border:1px solid var(--outline);border-radius:14px;padding:18px;margin:14px 0}
+.field-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:12px}
+.field-head strong{font-size:16px}
+.field-head .limit{color:var(--faint);font-size:13px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:820px){.pair{grid-template-columns:1fr}}
+.copybox{position:relative;background:var(--surface-alt);border-radius:10px;padding:12px 12px 36px}
+.copybox .lang{font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.copybox pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font:inherit;font-size:15px}
+.copybox[dir="rtl"] pre{font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.85}
+.copybox .bar{position:absolute;inset-inline:12px;bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--faint);font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.copybox .count.over{color:var(--bad);font-weight:700}
+button.copy{font:inherit;font-size:12px;border:1px solid var(--outline);background:var(--surface);color:var(--ink);border-radius:8px;padding:3px 10px;cursor:pointer}
+button.copy:hover{border-color:var(--primary)}
+button.copy.done{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.scroll{max-height:420px;overflow:auto}
+table.kv{width:100%;border-collapse:collapse;font-size:15px}
+table.kv th,table.kv td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--outline);vertical-align:top}
+table.kv th{width:34%;color:var(--muted);font-weight:500}
+.tablewrap{overflow-x:auto}
+code{overflow-wrap:anywhere}
+@media (max-width:640px){
+  table.kv,table.kv tbody,table.kv tr,table.kv th,table.kv td{display:block;width:auto}
+  table.kv th{border-bottom:0;padding-bottom:0;font-size:13px}
+  table.kv td{padding-top:2px}
+}
+.note{border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--warn-c);color:var(--ink);border-inline-start:4px solid var(--saffron)}
+.note strong{color:var(--warn)}
+.status{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.status li{display:flex;gap:8px;align-items:flex-start}
+.tag{flex:none;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:2px}
+.tag.ok{background:var(--primary-c);color:var(--on-primary-c)}
+.tag.todo{background:var(--bad-c);color:var(--bad)}
+.gallery{display:grid;gap:12px}
+.gallery.phone{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gallery.desk{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.gallery figure{margin:0;background:var(--surface);border:1px solid var(--outline);border-radius:10px;overflow:hidden}
+.gallery img{display:block;width:100%;height:auto}
+.gallery figcaption{font-size:12px;color:var(--muted);padding:6px 8px}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.asset{background:var(--surface);border:1px solid var(--outline);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.asset .thumb{background:var(--surface-alt);border-radius:8px;display:flex;align-items:center;justify-content:center;min-height:140px;padding:10px}
+.asset .thumb img{max-width:100%;max-height:180px}
+.asset b{font-size:14px}
+.asset span{font-size:12px;color:var(--muted);word-break:break-all}
+.theme-toggle{position:fixed;inset-inline-end:16px;top:16px;font:inherit;font-size:13px;border:1px solid var(--outline);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+footer{margin-top:56px;color:var(--muted);font-size:14px;border-top:1px solid var(--outline);padding-top:18px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--surface-alt);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<button class="theme-toggle" type="button" id="themeToggle">Theme</button>
+<div class="wrap">
+
+<header class="hero">
+  <img src="icons/microsoft_store_icon_300x300.png" alt="App icon">
+  <div>
+    <h1>To Do List App for Everyday</h1>
+    <p class="sub">Store listing for Google Play and Microsoft Store · English and Persian · by 6arshid</p>
+    <p class="sub fa" lang="fa" dir="rtl">متن فروشگاه برای گوگل‌پلی و مایکروسافت استور · انگلیسی و فارسی · از 6arshid</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#before">Before you publish</a>
+  <a href="#common">Common details</a>
+  <a href="#play">Google Play</a>
+  <a href="#msstore">Microsoft Store</a>
+  <a href="#graphics">Icons and graphics</a>
+  <a href="#shots-android">Android screenshots</a>
+  <a href="#shots-windows">Windows screenshots</a>
+</nav>
+
+<!-- ============================================================ -->
+<section id="before">
+<h2>Before you publish</h2>
+<div class="note">
+  <strong>The descriptions cover the whole v1 feature set.</strong> On 29 November 2026 the build is at milestone M2, so some features in the text are not built yet. Publish after M8, or delete the lines for anything that does not ship.
+  <br><span class="fa" lang="fa" dir="rtl" style="display:block;margin-top:8px"><strong>متن‌ها همهٔ امکانات نسخهٔ ۱ را شرح می‌دهند.</strong> در تاریخ ۸ آذر ۱۴۰۵ برنامه در مرحلهٔ M2 است و بعضی از امکانات هنوز ساخته نشده‌اند. بعد از M8 منتشر کنید، یا سطرهای مربوط به امکاناتی را که منتشر نمی‌شوند حذف کنید.</span>
+</div>
+<div class="card">
+  <strong>Feature status at M2</strong>
+  <ul class="status">
+    <li><span class="tag ok">BUILT</span>Quick add in plain sentences (EN, FA, DA)</li>
+    <li><span class="tag ok">BUILT</span>Paste many lines, one task each</li>
+    <li><span class="tag ok">BUILT</span>Today view and the Day Arc</li>
+    <li><span class="tag ok">BUILT</span>Upcoming agenda, drag to reschedule</li>
+    <li><span class="tag ok">BUILT</span>Lists, folders, sections, tags</li>
+    <li><span class="tag ok">BUILT</span>Subtasks (4 levels), priorities, Markdown notes</li>
+    <li><span class="tag ok">BUILT</span>Smart lists, multi-select, swipe actions</li>
+    <li><span class="tag ok">BUILT</span>Undo, 30-day Trash</li>
+    <li><span class="tag ok">BUILT</span>Repeating tasks, Jalali and Gregorian</li>
+    <li><span class="tag ok">BUILT</span>Date picker in both calendars</li>
+    <li><span class="tag ok">BUILT</span>Three languages, RTL, Persian digits</li>
+    <li><span class="tag ok">BUILT</span>Light/dark themes, accent colours</li>
+    <li><span class="tag ok">BUILT</span>Windows three-pane layout</li>
+    <li><span class="tag todo">M3</span>Reminders, snooze/complete in notification, daily summary</li>
+    <li><span class="tag todo">M4</span>Calendar view, search, backup and restore</li>
+    <li><span class="tag todo">M5</span>Android widget, share, voice; Windows tray, hotkey, command palette</li>
+    <li><span class="tag todo">M6</span>Habits, focus timer, countdowns, statistics</li>
+  </ul>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="common">
+<h2>Common details <span class="pill">both stores</span></h2>
+<div class="card tablewrap">
+<table class="kv">
+  <tr><th>App name</th><td>To Do List App for Everyday <span style="color:var(--faint)">(the name is the same in every language)</span></td></tr>
+  <tr><th>Developer / publisher</th><td>6arshid</td></tr>
+  <tr><th>Support email</th><td><a href="mailto:info@6arshid.com">info@6arshid.com</a></td></tr>
+  <tr><th>Website</th><td><a href="https://www.6arshid.com">https://www.6arshid.com</a></td></tr>
+  <tr><th>Privacy policy URL</th><td>Upload <code>privacy_policy.html</code> to your site, for example <code>https://www.6arshid.com/privacy_policy.html</code>, and enter that URL in both stores.</td></tr>
+  <tr><th>Android package</th><td><code>com.sixarshid.everyday_todo</code></td></tr>
+  <tr><th>Category</th><td>Productivity</td></tr>
+  <tr><th>Languages</th><td>English, Persian (فارسی), Danish (Dansk)</td></tr>
+  <tr><th>Copyright</th><td>© 2026 6arshid. All rights reserved.</td></tr>
+  <tr><th>Price / ads / purchases</th><td>No ads. No in-app purchases (the app has no network access, so it cannot sell anything inside the app). Set the price yourself.</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="play">
+<h2>Google Play <span class="pill">Play Console → Main store listing</span></h2>
+<p class="lead">Add English (en-US) as the default language and Persian (fa) as a translation. Paste each column into its language.</p>
+
+<div class="card">
+  <div class="field-head"><strong>App name</strong><span class="limit">max 30 characters</span></div>
+  <div class="pair">
+    <div class="copybox" data-limit="30"><div class="lang">English</div><pre>To Do List App for Everyday</pre></div>
+    <div class="copybox" data-limit="30" dir="rtl" lang="fa"><div class="lang">فارسی</div><pre>To Do List App for Everyday</pre></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="field-head"><strong>Short description</strong><span class="limit">max 80 characters</span></div>
+  <div class="pair">
+    <div class="copybox" data-limit="80"><div class="lang">English</div><pre>Plan one day at a time. A private, offline to-do list with smart quick add.</pre></div>
+    <div class="copybox" data-limit="80" dir="rtl" lang="fa"><div class="lang">فارسی</div><pre>فهرست کارهای روزانه، خصوصی و آفلاین؛ با تقویم جلالی و افزودن سریع هوشمند</pre></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="field-head"><strong>Full description</strong><span class="limit">max 4,000 characters</span></div>
+  <div class="pair">
+<div class="copybox" data-limit="4000"><div class="lang">English</div><div class="scroll"><pre>To Do List App for Everyday is a personal to-do list built around one day at a time. Capture a task in two seconds, see today clearly, and get reminded when it matters. Everything stays on your phone: no account, no ads, no tracking, and the app does not even ask for internet access.
+
+TYPE IT THE WAY YOU SAY IT
+Write "Pay rent every month on the 1st 9am #home !1" and the app sets the date, time, repeat, tag and priority for you. Recognised words light up as you type; tap one to keep it as plain text. Quick add understands English, Persian and Danish. Paste several lines and get one task per line.
+
+TODAY, AT A GLANCE
+• The app opens on Today: overdue tasks with "Reschedule all", timed tasks in order, then the rest of your day
+• The Day Arc fills as you finish tasks, with one small celebration when the day is done
+• Upcoming: a continuous agenda with a week strip; drag a task to another day to move it
+• Calendar with month view and agenda
+
+ORGANISE WITHOUT EFFORT
+• Inbox, lists with colours and icons, folders and sections
+• Subtasks up to four levels deep, with progress on the parent
+• Four priority levels, coloured tags and Markdown notes
+• Smart lists: Tomorrow, Next 7 days, All, Completed, Won't do, Trash
+• Swipe to complete or reschedule, long-press to select many and edit them at once
+• Undo for every change; deleted tasks wait 30 days in Trash
+
+DATES THAT FIT YOUR LIFE
+• Repeat daily, weekly, monthly, yearly or on your own rule, from the due date or from when you finish
+• Several reminders per task, before the time or at an exact moment
+• Complete or snooze right from the notification
+• A daily summary of what is ahead
+
+MADE FOR PERSIAN, TOO
+Persian is not an afterthought. The app reads right to left, counts in Persian digits, uses the Jalali (Solar Hijri) calendar and starts the week on Saturday. "Every month on the 1st" follows Jalali months. Show the Gregorian date beside it if you like. Danish gets week numbers, the 24-hour clock and Monday as the first day.
+
+FIND YOUR RHYTHM
+• Habit tracker with check-ins, goals and streaks
+• Focus timer with Pomodoro and stopwatch
+• Countdowns for birthdays, anniversaries and deadlines
+• Statistics and daily goals
+
+MADE FOR ANDROID
+• Home-screen widget with today's tasks and an add button
+• Share text from any app to create a task
+• Voice input in quick add
+• Themed icon, light and dark themes, accent colours and a true-black mode
+• Works on phones, tablets and foldables
+
+PRIVATE BY DESIGN
+Your tasks never leave your device. No account, no cloud, no analytics, no ads. Back up everything to one file and restore it whenever you want.
+
+Also available for Windows.
+
+Questions or ideas? Write to info@6arshid.com
+www.6arshid.com</pre></div></div>
+<div class="copybox" data-limit="4000" dir="rtl" lang="fa"><div class="lang">فارسی</div><div class="scroll"><pre>To Do List App for Everyday یک فهرست کارهای شخصی است که روی «یک روز در هر زمان» ساخته شده. هر کار را در دو ثانیه ثبت کنید، امروزتان را واضح ببینید و درست سر وقت یادآوری بگیرید. همه‌چیز روی گوشی خودتان می‌ماند: بدون حساب کاربری، بدون تبلیغ، بدون ردیابی؛ برنامه حتی اجازهٔ دسترسی به اینترنت هم نمی‌خواهد.
+
+همان‌طور که می‌گویید، بنویسید
+بنویسید «خرید نان فردا ساعت ۸ صبح #خانه» تا برنامه تاریخ، ساعت، برچسب و اولویت را خودش تنظیم کند. واژه‌های شناخته‌شده هنگام تایپ رنگی می‌شوند؛ اگر نخواستید، رویشان بزنید تا متن عادی بمانند. افزودن سریع فارسی، انگلیسی و دانمارکی را می‌فهمد. چند خط را با هم بچسبانید تا هر خط یک کار شود.
+
+امروز، در یک نگاه
+• برنامه با «امروز» باز می‌شود: کارهای عقب‌افتاده با دکمهٔ «انتقال همه به امروز»، کارهای ساعت‌دار به ترتیب، و بقیهٔ روز
+• «کمان روز» با انجام هر کار پر می‌شود و وقتی روز تمام شد، یک جشن کوچک دارد
+• «پیش‌رو»: برنامهٔ روزهای آینده با نوار هفته؛ کار را به روز دیگری بکشید تا جابه‌جا شود
+• تقویم با نمای ماه و فهرست روز
+
+نظم، بی‌زحمت
+• صندوق ورودی، فهرست‌های رنگی با نماد، پوشه‌ها و بخش‌ها
+• زیرکار تا چهار سطح، با نمایش پیشرفت روی کار اصلی
+• چهار سطح اولویت، برچسب‌های رنگی و یادداشت با Markdown
+• فهرست‌های هوشمند: فردا، ۷ روز آینده، همه، انجام‌شده، انجام‌نمی‌شود، سطل زباله
+• با کشیدن انگشت کار را انجام یا جابه‌جا کنید؛ با نگه‌داشتن چند کار را با هم انتخاب و ویرایش کنید
+• هر تغییری قابل بازگشت است؛ کارهای حذف‌شده ۳۰ روز در سطل زباله می‌مانند
+
+تاریخ‌هایی که با زندگی شما جورند
+• تکرار روزانه، هفتگی، ماهانه، سالانه یا با قاعدهٔ دلخواه؛ از تاریخ سررسید یا از زمان انجام
+• چند یادآور برای هر کار؛ پیش از زمان کار یا در لحظه‌ای مشخص
+• انجام دادن یا به‌تعویق‌انداختن، مستقیم از خود اعلان
+• خلاصهٔ روزانه از کارهای پیش رو
+
+ساخته‌شده برای فارسی‌زبان‌ها
+فارسی در این برنامه ترجمهٔ سرسری نیست. صفحه راست‌به‌چپ است، عددها فارسی‌اند، تقویم هجری خورشیدی (جلالی) است و هفته از شنبه شروع می‌شود. «هر ماه روز ۱» با ماه‌های جلالی جلو می‌رود. اگر بخواهید، تاریخ میلادی هم کنارش نمایش داده می‌شود.
+
+ریتم خودتان را پیدا کنید
+• ردیاب عادت با ثبت روزانه، هدف و زنجیرهٔ روزها
+• زمان‌سنج تمرکز با پومودورو و کرونومتر
+• شمارش معکوس برای تولد، سالگرد و مهلت‌ها
+• آمار و هدف روزانه
+
+ساخته‌شده برای اندروید
+• ویجت صفحهٔ اصلی با کارهای امروز و دکمهٔ افزودن
+• از هر برنامه‌ای متن را «اشتراک» بگذارید تا کار ساخته شود
+• ورود صوتی در افزودن سریع
+• آیکون هماهنگ با تم، پوستهٔ روشن و تیره، رنگ تأکید و حالت سیاه خالص
+• مناسب گوشی، تبلت و گوشی‌های تاشو
+
+حریم خصوصی از پایه
+کارهای شما هرگز از دستگاهتان خارج نمی‌شوند. بدون حساب کاربری، بدون فضای ابری، بدون آمارگیری، بدون تبلیغ. از همه‌چیز در یک فایل پشتیبان بگیرید و هر وقت خواستید بازگردانید.
+
+نسخهٔ ویندوز هم موجود است.
+
+سؤال یا پیشنهادی دارید؟ به info@6arshid.com بنویسید
+www.6arshid.com</pre></div></div>
+  </div>
+</div>
+
+<h3>Graphics for Play</h3>
+<div class="card tablewrap">
+<table class="kv">
+  <tr><th>App icon (512 × 512, 32-bit PNG)</th><td><code>icons/google_play_icon_512x512.png</code>, full square. Google Play rounds the corners itself.</td></tr>
+  <tr><th>Feature graphic (1024 × 500)</th><td><code>graphics/google_play_feature_graphic_1024x500_en.png</code> for English, <code>…_fa.png</code> for Persian</td></tr>
+  <tr><th>Phone screenshots (1080 × 1920)</th><td><code>screenshots/android/en/</code> and <code>screenshots/android/fa/</code>, 8 each, in upload order</td></tr>
+</table>
+</div>
+
+<h3>Play Console forms</h3>
+<div class="card tablewrap">
+<table class="kv">
+  <tr><th>App or game / Free or paid</th><td>App · your choice</td></tr>
+  <tr><th>Category · Tags</th><td>Productivity · To-do list, Planner, Task management, Calendar</td></tr>
+  <tr><th>Contains ads</th><td>No</td></tr>
+  <tr><th>Data safety</th><td>Does your app collect or share any of the required user data types? <b>No.</b> All data is stored only on the device. The release build has no <code>INTERNET</code> permission, so nothing is transmitted. Leave "Data is encrypted in transit" unanswered or "not applicable", since no data is sent. Users can delete everything by clearing the app data or uninstalling.</td></tr>
+  <tr><th>Content rating (IARC)</th><td>Category "All other app types"; answer No to violence, sexuality, language, controlled substances, gambling, user interaction, sharing location, and digital purchases. Expected result: Everyone / PEGI 3.</td></tr>
+  <tr><th>Target audience</th><td>13 and over (not designed for children, so the Families policy does not apply).</td></tr>
+  <tr><th>News app · COVID-19 · Government</th><td>No · No · No</td></tr>
+  <tr><th>Permissions to declare</th><td>Notifications and exact alarms (for reminders the user sets). If Play asks about <code>USE_EXACT_ALARM</code> or <code>SCHEDULE_EXACT_ALARM</code>: the core function is user-set reminders at a chosen time.</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="msstore">
+<h2>Microsoft Store <span class="pill">Partner Center → Store listings</span></h2>
+<p class="lead">Add English (en-us) and Persian (fa-ir) listing languages. The product name is reserved once and is the same in both.</p>
+
+<div class="card">
+  <div class="field-head"><strong>Product name</strong><span class="limit">reserved name</span></div>
+  <div class="pair">
+    <div class="copybox" data-limit="256"><div class="lang">English</div><pre>To Do List App for Everyday</pre></div>
+    <div class="copybox" data-limit="256" dir="rtl" lang="fa"><div class="lang">فارسی</div><pre>To Do List App for Everyday</pre></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="field-head"><strong>Short description</strong><span class="limit">max 1,000 characters · shown at the top of the listing on Windows 10 and 11</span></div>
+  <div class="pair">
+    <div class="copybox" data-limit="1000"><div class="lang">English</div><pre>A calm, private to-do list built around one day at a time. Type a sentence and it becomes a scheduled task. Three panes, keyboard shortcuts and a tray icon on Windows. Works fully offline with no account, in English, Persian (with the Jalali calendar) and Danish.</pre></div>
+    <div class="copybox" data-limit="1000" dir="rtl" lang="fa"><div class="lang">فارسی</div><pre>فهرست کارهایی آرام و خصوصی که روی «یک روز در هر زمان» ساخته شده. یک جمله بنویسید تا به کاری زمان‌بندی‌شده تبدیل شود. در ویندوز: سه ستون، میان‌برهای صفحه‌کلید و آیکون کنار ساعت. کاملاً آفلاین و بدون حساب کاربری؛ به فارسی (با تقویم جلالی)، انگلیسی و دانمارکی.</pre></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="field-head"><strong>Description</strong><span class="limit">max 10,000 characters</span></div>
+  <div class="pair">
+<div class="copybox" data-limit="10000"><div class="lang">English</div><div class="scroll"><pre>To Do List App for Everyday is a personal to-do list built around one day at a time. Capture a task in two seconds, see today clearly, and get reminded when it matters. Everything stays on your PC: no account, no ads, no tracking, no internet connection needed.
+
+TYPE IT THE WAY YOU SAY IT
+Press Ctrl+N anywhere in the app, or the global hotkey from any other program, and write "Pay rent every month on the 1st 9am #home !1". The app sets the date, time, repeat, tag and priority for you. Recognised words light up as you type; click one to keep it as plain text. Quick add understands English, Persian and Danish. Paste several lines and get one task per line.
+
+BUILT FOR KEYBOARD AND MOUSE
+• Three panes on wide windows: navigation, task list and task detail, with resizable dividers
+• Keyboard shortcuts for everything: Ctrl+N new task, Ctrl+K search and command palette, Ctrl+Enter complete, Tab and Shift+Tab to indent, Ctrl+Z undo, and more
+• Right-click menus on tasks, lists, tags and sections
+• Drag tasks to reorder, onto a list to move them, or onto a day to reschedule
+• Tray icon with today's count, close to tray, and start with Windows
+
+TODAY, AT A GLANCE
+• The app opens on Today: overdue tasks with "Reschedule all", timed tasks in order, then the rest of your day
+• The Day Arc fills as you finish tasks, with one small celebration when the day is done
+• Upcoming: a continuous agenda with a week strip; drag a task to another day to move it
+• Calendar with month view and agenda
+
+ORGANISE WITHOUT EFFORT
+• Inbox, lists with colours and icons, folders and sections
+• Subtasks up to four levels deep, with progress on the parent
+• Four priority levels, coloured tags and Markdown notes
+• Smart lists: Tomorrow, Next 7 days, All, Completed, Won't do, Trash
+• Select many tasks with Ctrl-click or Shift-click and edit them at once
+• Undo for every change; deleted tasks wait 30 days in Trash
+
+DATES THAT FIT YOUR LIFE
+• Repeat daily, weekly, monthly, yearly or on your own rule, from the due date or from when you finish
+• Several reminders per task, before the time or at an exact moment, as Windows notifications with Complete and Snooze buttons
+• A daily summary of what is ahead
+
+MADE FOR PERSIAN, TOO
+Persian is not an afterthought. The app reads right to left, counts in Persian digits, uses the Jalali (Solar Hijri) calendar and starts the week on Saturday. "Every month on the 1st" follows Jalali months. Show the Gregorian date beside it if you like. Danish gets week numbers, the 24-hour clock and Monday as the first day.
+
+FIND YOUR RHYTHM
+• Habit tracker with check-ins, goals and streaks
+• Focus timer with Pomodoro and stopwatch
+• Countdowns for birthdays, anniversaries and deadlines
+• Statistics and daily goals
+
+PRIVATE BY DESIGN
+Your tasks never leave your computer. No account, no cloud, no analytics, no ads. Back up everything to one file and restore it whenever you want. Point automatic backups at a synced folder if you want a copy elsewhere.
+
+Light and dark themes, six accent colours, a true-black mode and adjustable text size.
+
+Also available for Android.
+
+Questions or ideas? Write to info@6arshid.com
+www.6arshid.com</pre></div></div>
+<div class="copybox" data-limit="10000" dir="rtl" lang="fa"><div class="lang">فارسی</div><div class="scroll"><pre>To Do List App for Everyday یک فهرست کارهای شخصی است که روی «یک روز در هر زمان» ساخته شده. هر کار را در دو ثانیه ثبت کنید، امروزتان را واضح ببینید و درست سر وقت یادآوری بگیرید. همه‌چیز روی رایانهٔ خودتان می‌ماند: بدون حساب کاربری، بدون تبلیغ، بدون ردیابی و بدون نیاز به اینترنت.
+
+همان‌طور که می‌گویید، بنویسید
+هر جای برنامه Ctrl+N را بزنید، یا از هر برنامهٔ دیگری کلید میان‌بر سراسری را، و بنویسید «خرید نان فردا ساعت ۸ صبح #خانه». برنامه تاریخ، ساعت، برچسب و اولویت را خودش تنظیم می‌کند. واژه‌های شناخته‌شده هنگام تایپ رنگی می‌شوند؛ اگر نخواستید، رویشان کلیک کنید تا متن عادی بمانند. افزودن سریع فارسی، انگلیسی و دانمارکی را می‌فهمد. چند خط را با هم بچسبانید تا هر خط یک کار شود.
+
+ساخته‌شده برای صفحه‌کلید و ماوس
+• سه ستون در پنجره‌های پهن: منو، فهرست کارها و جزئیات کار، با مرزهای قابل تغییر اندازه
+• میان‌بر برای همه‌چیز: Ctrl+N کار تازه، Ctrl+K جست‌وجو و فهرست فرمان‌ها، Ctrl+Enter انجام، Tab و Shift+Tab برای زیرکار، Ctrl+Z بازگشت و بیشتر
+• منوی کلیک راست روی کارها، فهرست‌ها، برچسب‌ها و بخش‌ها
+• کارها را بکشید تا ترتیبشان عوض شود، روی فهرست دیگری ببرید یا به روز دیگری منتقل کنید
+• آیکون کنار ساعت با تعداد کارهای امروز، بستن به کنار ساعت و اجرا همراه ویندوز
+
+امروز، در یک نگاه
+• برنامه با «امروز» باز می‌شود: کارهای عقب‌افتاده با دکمهٔ «انتقال همه به امروز»، کارهای ساعت‌دار به ترتیب، و بقیهٔ روز
+• «کمان روز» با انجام هر کار پر می‌شود و وقتی روز تمام شد، یک جشن کوچک دارد
+• «پیش‌رو»: برنامهٔ روزهای آینده با نوار هفته؛ کار را به روز دیگری بکشید تا جابه‌جا شود
+• تقویم با نمای ماه و فهرست روز
+
+نظم، بی‌زحمت
+• صندوق ورودی، فهرست‌های رنگی با نماد، پوشه‌ها و بخش‌ها
+• زیرکار تا چهار سطح، با نمایش پیشرفت روی کار اصلی
+• چهار سطح اولویت، برچسب‌های رنگی و یادداشت با Markdown
+• فهرست‌های هوشمند: فردا، ۷ روز آینده، همه، انجام‌شده، انجام‌نمی‌شود، سطل زباله
+• با Ctrl+کلیک یا Shift+کلیک چند کار را انتخاب و با هم ویرایش کنید
+• هر تغییری قابل بازگشت است؛ کارهای حذف‌شده ۳۰ روز در سطل زباله می‌مانند
+
+تاریخ‌هایی که با زندگی شما جورند
+• تکرار روزانه، هفتگی، ماهانه، سالانه یا با قاعدهٔ دلخواه؛ از تاریخ سررسید یا از زمان انجام
+• چند یادآور برای هر کار، پیش از زمان کار یا در لحظه‌ای مشخص، به‌صورت اعلان ویندوز با دکمه‌های «انجام شد» و «تعویق»
+• خلاصهٔ روزانه از کارهای پیش رو
+
+ساخته‌شده برای فارسی‌زبان‌ها
+فارسی در این برنامه ترجمهٔ سرسری نیست. صفحه راست‌به‌چپ است، عددها فارسی‌اند، تقویم هجری خورشیدی (جلالی) است و هفته از شنبه شروع می‌شود. «هر ماه روز ۱» با ماه‌های جلالی جلو می‌رود. اگر بخواهید، تاریخ میلادی هم کنارش نمایش داده می‌شود.
+
+ریتم خودتان را پیدا کنید
+• ردیاب عادت با ثبت روزانه، هدف و زنجیرهٔ روزها
+• زمان‌سنج تمرکز با پومودورو و کرونومتر
+• شمارش معکوس برای تولد، سالگرد و مهلت‌ها
+• آمار و هدف روزانه
+
+حریم خصوصی از پایه
+کارهای شما هرگز از رایانه‌تان خارج نمی‌شوند. بدون حساب کاربری، بدون فضای ابری، بدون آمارگیری، بدون تبلیغ. از همه‌چیز در یک فایل پشتیبان بگیرید و هر وقت خواستید بازگردانید. اگر نسخه‌ای جای دیگر می‌خواهید، پشتیبان خودکار را در یک پوشهٔ همگام‌شده ذخیره کنید.
+
+پوستهٔ روشن و تیره، شش رنگ تأکید، حالت سیاه خالص و اندازهٔ متن قابل تنظیم.
+
+نسخهٔ اندروید هم موجود است.
+
+سؤال یا پیشنهادی دارید؟ به info@6arshid.com بنویسید
+www.6arshid.com</pre></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="field-head"><strong>What's new in this version</strong><span class="limit">max 1,500 characters</span></div>
+  <div class="pair">
+    <div class="copybox" data-limit="1500"><div class="lang">English</div><pre>First release. Quick add in plain sentences, Today and Upcoming, lists, tags and subtasks, repeating tasks and reminders, in English, Persian and Danish.</pre></div>
+    <div class="copybox" data-limit="1500" dir="rtl" lang="fa"><div class="lang">فارسی</div><pre>نخستین نسخه. افزودن سریع با جملهٔ ساده، «امروز» و «پیش‌رو»، فهرست‌ها، برچسب‌ها و زیرکارها، کارهای تکرارشونده و یادآورها؛ به فارسی، انگلیسی و دانمارکی.</pre></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="field-head"><strong>Product features</strong><span class="limit">up to 20 lines · max 200 characters each · one line per box in Partner Center</span></div>
+  <div class="pair">
+    <div class="copybox" data-limit="200" data-perline="1"><div class="lang">English</div><pre>Quick add that understands dates, times, repeats, tags and priority in a plain sentence
+Today view with overdue tasks and the Day Arc that fills as you finish
+Upcoming agenda with a week strip and drag to reschedule
+Lists, folders, sections, coloured tags and subtasks up to four levels
+Three panes, keyboard shortcuts, right-click menus and a command palette
+Reminders as Windows notifications with Complete and Snooze
+Repeating tasks: daily, weekly, monthly, yearly or a custom rule
+English, Persian (right to left, Jalali calendar) and Danish
+Light and dark themes, accent colours and a true-black mode
+Undo for every change and a 30-day Trash
+Tray icon and a global hotkey for quick add
+Habits, focus timer, countdowns and statistics
+Works fully offline: no account, no ads, no tracking
+Back up and restore everything in one file</pre></div>
+    <div class="copybox" data-limit="200" data-perline="1" dir="rtl" lang="fa"><div class="lang">فارسی</div><pre>افزودن سریعی که تاریخ، ساعت، تکرار، برچسب و اولویت را از یک جملهٔ ساده می‌فهمد
+نمای «امروز» با کارهای عقب‌افتاده و «کمان روز» که با انجام کارها پر می‌شود
+برنامهٔ «پیش‌رو» با نوار هفته و جابه‌جایی کار با کشیدن
+فهرست، پوشه، بخش، برچسب رنگی و زیرکار تا چهار سطح
+سه ستون، میان‌برهای صفحه‌کلید، منوی کلیک راست و فهرست فرمان‌ها
+یادآور به‌صورت اعلان ویندوز با دکمه‌های «انجام شد» و «تعویق»
+کارهای تکرارشونده: روزانه، هفتگی، ماهانه، سالانه یا قاعدهٔ دلخواه
+فارسی (راست‌به‌چپ، تقویم جلالی)، انگلیسی و دانمارکی
+پوستهٔ روشن و تیره، رنگ تأکید و حالت سیاه خالص
+امکان بازگشت هر تغییر و سطل زبالهٔ ۳۰روزه
+آیکون کنار ساعت و کلید میان‌بر سراسری برای افزودن سریع
+عادت‌ها، زمان‌سنج تمرکز، شمارش معکوس و آمار
+کاملاً آفلاین: بدون حساب کاربری، بدون تبلیغ، بدون ردیابی
+پشتیبان‌گیری و بازگردانی همه‌چیز در یک فایل</pre></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="field-head"><strong>Search terms</strong><span class="limit">up to 7 terms · max 30 characters each · 21 words in total</span></div>
+  <div class="pair">
+    <div class="copybox" data-limit="30" data-perline="1"><div class="lang">English</div><pre>to do list
+task manager
+daily planner
+reminders
+Jalali calendar
+checklist
+offline tasks</pre></div>
+    <div class="copybox" data-limit="30" data-perline="1" dir="rtl" lang="fa"><div class="lang">فارسی</div><pre>فهرست کارها
+برنامه‌ریزی روزانه
+تقویم جلالی
+یادآور
+مدیریت کارها
+چک‌لیست
+کارهای روزانه</pre></div>
+  </div>
+</div>
+
+<div class="card tablewrap">
+<table class="kv">
+  <tr><th>Copyright and trademark info</th><td>© 2026 6arshid. All rights reserved.</td></tr>
+  <tr><th>Developed by</th><td>6arshid</td></tr>
+  <tr><th>Website · Support contact</th><td>https://www.6arshid.com · info@6arshid.com</td></tr>
+  <tr><th>Privacy policy</th><td>URL of the uploaded <code>privacy_policy.html</code></td></tr>
+  <tr><th>Category</th><td>Productivity</td></tr>
+  <tr><th>Age rating (IARC)</th><td>Answer No to every content question. Expected: 3+ / Everyone.</td></tr>
+  <tr><th>System requirements</th><td>Windows 10 or 11, 64-bit (x64). Internet: not required.</td></tr>
+  <tr><th>Product declarations</th><td>Does not access, collect or transmit personal information: tick. Has its own accessibility: tick (keyboard navigation, screen-reader labels, text scaling).</td></tr>
+  <tr><th>Store logos</th><td><code>icons/microsoft_store_icon_300x300.png</code> (1:1 app tile icon), <code>graphics/microsoft_store_box_art_1080x1080.png</code> (1:1 box art), <code>graphics/microsoft_store_poster_art_720x1080.png</code> (2:3 poster art)</td></tr>
+  <tr><th>Package tile logos</th><td><code>icons/microsoft_store_icon_150x150.png</code> (Square150x150Logo), <code>icons/microsoft_store_icon_71x71.png</code> (Square71x71Logo, small tile)</td></tr>
+  <tr><th>Desktop screenshots (1920 × 1080)</th><td><code>screenshots/windows/en/</code> and <code>screenshots/windows/fa/</code>, 8 each</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="graphics">
+<h2>Icons and graphics</h2>
+<div class="assets">
+  <div class="asset"><div class="thumb"><img src="icons/google_play_icon_512x512.png" alt="Google Play icon"></div><b>Google Play icon · 512 × 512</b><span>icons/google_play_icon_512x512.png</span></div>
+  <div class="asset"><div class="thumb"><img src="icons/microsoft_store_icon_300x300.png" alt="Microsoft Store icon 300"></div><b>Microsoft Store · 300 × 300</b><span>icons/microsoft_store_icon_300x300.png</span></div>
+  <div class="asset"><div class="thumb"><img src="icons/microsoft_store_icon_150x150.png" alt="Icon 150"></div><b>Tile · 150 × 150</b><span>icons/microsoft_store_icon_150x150.png</span></div>
+  <div class="asset"><div class="thumb"><img src="icons/microsoft_store_icon_71x71.png" alt="Icon 71"></div><b>Small tile · 71 × 71</b><span>icons/microsoft_store_icon_71x71.png</span></div>
+  <div class="asset" style="grid-column:span 2"><div class="thumb"><img src="graphics/google_play_feature_graphic_1024x500_en.png" alt="Feature graphic, English"></div><b>Play feature graphic · English · 1024 × 500</b><span>graphics/google_play_feature_graphic_1024x500_en.png</span></div>
+  <div class="asset" style="grid-column:span 2"><div class="thumb"><img src="graphics/google_play_feature_graphic_1024x500_fa.png" alt="Feature graphic, Persian"></div><b>Play feature graphic · Persian · 1024 × 500</b><span>graphics/google_play_feature_graphic_1024x500_fa.png</span></div>
+  <div class="asset"><div class="thumb"><img src="graphics/microsoft_store_box_art_1080x1080.png" alt="Box art"></div><b>Box art · 1080 × 1080</b><span>graphics/microsoft_store_box_art_1080x1080.png</span></div>
+  <div class="asset"><div class="thumb"><img src="graphics/microsoft_store_poster_art_720x1080.png" alt="Poster art"></div><b>Poster art · 720 × 1080</b><span>graphics/microsoft_store_poster_art_720x1080.png</span></div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="shots-android">
+<h2>Android screenshots <span class="pill">1080 × 1920</span></h2>
+<h3>English</h3>
+<div class="gallery phone" data-dir="screenshots/android/en" data-names="01_today,02_quick_add,03_upcoming,04_subtasks,05_task_detail,06_date_picker,07_lists,08_dark_theme"></div>
+<h3>فارسی</h3>
+<div class="gallery phone" data-dir="screenshots/android/fa" data-names="01_today,02_quick_add,03_upcoming,04_subtasks,05_task_detail,06_date_picker,07_lists,08_dark_theme"></div>
+</section>
+
+<section id="shots-windows">
+<h2>Windows screenshots <span class="pill">1920 × 1080</span></h2>
+<h3>English</h3>
+<div class="gallery desk" data-dir="screenshots/windows/en" data-names="01_today,02_quick_add,03_upcoming,04_task_detail,05_date_picker,06_sections,07_dark_theme,08_settings"></div>
+<h3>فارسی</h3>
+<div class="gallery desk" data-dir="screenshots/windows/fa" data-names="01_today,02_quick_add,03_upcoming,04_task_detail,05_date_picker,06_sections,07_dark_theme,08_settings"></div>
+<p class="lead" style="margin-top:14px">Screenshots are rendered from the real app with demo data by <code>flutter test --update-goldens "tool/store/store_assets_test.dart"</code>. Run it again after the UI changes.</p>
+</section>
+
+<footer>
+  To Do List App for Everyday · © 2026 6arshid · <a href="mailto:info@6arshid.com">info@6arshid.com</a> · <a href="https://www.6arshid.com">www.6arshid.com</a> · <a href="privacy_policy.html">Privacy policy</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  // Character counters. Counts code points, as the stores do.
+  var len = function(s){ return Array.from(s).length; };
+  document.querySelectorAll('.copybox').forEach(function(box){
+    var pre = box.querySelector('pre');
+    var limit = +box.dataset.limit;
+    var perLine = box.dataset.perline === '1';
+    var text = pre.textContent.trim();
+    var count, over;
+    if (perLine) {
+      var lines = text.split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+      var longest = Math.max.apply(null, lines.map(len));
+      over = longest > limit;
+      count = lines.length + ' lines · longest ' + longest + ' / ' + limit;
+    } else {
+      var n = len(text);
+      over = n > limit;
+      count = n.toLocaleString('en') + ' / ' + limit.toLocaleString('en');
+    }
+    var bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.innerHTML = '<span class="count' + (over ? ' over' : '') + '"></span><button type="button" class="copy">Copy</button>';
+    bar.querySelector('.count').textContent = count;
+    bar.setAttribute('dir', 'ltr');
+    box.appendChild(bar);
+    var btn = bar.querySelector('button');
+    btn.addEventListener('click', function(){
+      var done = function(){ btn.textContent = 'Copied'; btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+  });
+  function fallback(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  // Screenshot galleries.
+  document.querySelectorAll('.gallery').forEach(function(g){
+    g.dataset.names.split(',').forEach(function(name){
+      var src = g.dataset.dir + '/' + name + '.png';
+      var fig = document.createElement('figure');
+      var a = document.createElement('a'); a.href = src; a.target = '_blank';
+      var img = document.createElement('img'); img.src = src; img.loading = 'lazy'; img.alt = name.replace(/^\d+_/, '').replace(/_/g, ' ');
+      a.appendChild(img); fig.appendChild(a);
+      var cap = document.createElement('figcaption'); cap.textContent = name + '.png';
+      fig.appendChild(cap); g.appendChild(fig);
+    });
+  });
+
+  // Theme toggle (remembered per browser, if storage is available).
+  var root = document.documentElement, key = 'store-listing-theme';
+  try { var saved = localStorage.getItem(key); if (saved) root.dataset.theme = saved; } catch (e) {}
+  document.getElementById('themeToggle').addEventListener('click', function(){
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem(key, root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
