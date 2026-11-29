@@ -39,6 +39,7 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   flutter_native_splash: ^2.4.8
   image: ^4.13.1
+  msix: ^3.18.0
 
 flutter:
   uses-material-design: true
@@ -94,6 +95,24 @@ flutter_launcher_icons:
     generate: true
     image_path: "assets/branding/app_icon.png"
     icon_size: 256
+
+# Windows MSIX. Identity and publisher are the Microsoft Store (Partner Center) values.
+# Store package (unsigned; the Store signs it):
+#   dart run msix:create --store --output-name everyday_todo-1.0.0-store
+# Local, self-signed package (the publisher must match the certificate subject):
+#   dart run msix:create --publisher "CN=6arshid" --certificate-path "<pfx>" --certificate-password "<password>"
+msix_config:
+  display_name: To Do List App for Everyday
+  publisher_display_name: 6arshid
+  identity_name: 6arshid.ToDoListAppforEveryday
+  publisher: CN=44315FA5-4878-44FB-9167-723357EE983C
+  msix_version: 1.0.0.0
+  logo_path: assets/branding/app_icon.png
+  languages: en-us, fa-ir, da-dk
+  architecture: x64
+  install_certificate: false
+  output_path: build/release
+  output_name: everyday_todo-1.0.0
 
 # Android splash: dart run flutter_native_splash:create
 flutter_native_splash:
