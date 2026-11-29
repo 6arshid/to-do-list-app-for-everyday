@@ -8,6 +8,7 @@ PROMPT.md
 .DS_Store
 .atom/
 .build/
+.store/
 .buildlog/
 .history
 .svn/
@@ -28,6 +29,7 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+/store/
 /coverage/
 
 # Symbolication related

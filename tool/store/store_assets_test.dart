@@ -5,7 +5,7 @@
 // The app runs exactly as in the golden tests (demo data, fixed clock on
 // Saturday 28 November 2026), at store resolutions:
 //   Android phone  1080 x 1920  (432 x 768 logical at 2.5x)
-//   Windows        1920 x 1080  (1440 x 810 logical at 4/3x)
+//   Windows        1920 x 1080  (1280 x 720 logical at 1.5x)
 // Without --update-goldens it compares against the files already there.
 import 'dart:math' as math;
 
@@ -25,7 +25,10 @@ import '../../test/support/fonts.dart';
 import '../../test/support/harness.dart';
 
 typedef Step = Future<void> Function(
-    WidgetTester tester, AppConfig config, TestApp app);
+  WidgetTester tester,
+  AppConfig config,
+  TestApp app,
+);
 
 class Shot {
   const Shot(this.name, this.step, {this.dark = false});
@@ -36,8 +39,8 @@ class Shot {
 }
 
 Step go(String location) => (tester, config, app) async {
-      app.container.read(routerProvider).go(location);
-    };
+  app.container.read(routerProvider).go(location);
+};
 
 Future<String> parcelId(WidgetTester tester, TestApp app, String homeId) async {
   late String id;
@@ -48,7 +51,11 @@ Future<String> parcelId(WidgetTester tester, TestApp app, String homeId) async {
   return id;
 }
 
-Future<void> quickAdd(WidgetTester tester, AppConfig config, TestApp app) async {
+Future<void> quickAdd(
+  WidgetTester tester,
+  AppConfig config,
+  TestApp app,
+) async {
   app.container.read(routerProvider).go(Routes.today);
   await settle(tester);
   if (config.isDesktop) {
@@ -58,10 +65,16 @@ Future<void> quickAdd(WidgetTester tester, AppConfig config, TestApp app) async 
   }
   await settle(tester);
   await tester.enterText(
-      find.byKey(const ValueKey('quick-add-field')), sentenceFor(config.language));
+    find.byKey(const ValueKey('quick-add-field')),
+    sentenceFor(config.language),
+  );
 }
 
-Future<void> taskDetail(WidgetTester tester, AppConfig config, TestApp app) async {
+Future<void> taskDetail(
+  WidgetTester tester,
+  AppConfig config,
+  TestApp app,
+) async {
   final homeId = await homeListId(tester, app);
   final id = await parcelId(tester, app, homeId);
   app.container.read(routerProvider).go(Routes.list(homeId));
@@ -69,18 +82,30 @@ Future<void> taskDetail(WidgetTester tester, AppConfig config, TestApp app) asyn
   app.container.read(openTaskProvider.notifier).open(id);
 }
 
-Future<void> datePicker(WidgetTester tester, AppConfig config, TestApp app) async {
+Future<void> datePicker(
+  WidgetTester tester,
+  AppConfig config,
+  TestApp app,
+) async {
   await taskDetail(tester, config, app);
   await settle(tester);
   await tester.tap(find.byKey(const ValueKey('detail-date')));
 }
 
-Future<void> homeList(WidgetTester tester, AppConfig config, TestApp app) async {
+Future<void> homeList(
+  WidgetTester tester,
+  AppConfig config,
+  TestApp app,
+) async {
   final id = await homeListId(tester, app);
   app.container.read(routerProvider).go(Routes.list(id));
 }
 
-Future<void> workList(WidgetTester tester, AppConfig config, TestApp app) async {
+Future<void> workList(
+  WidgetTester tester,
+  AppConfig config,
+  TestApp app,
+) async {
   final id = await workListId(tester, app);
   app.container.read(routerProvider).go(Routes.list(id));
 }
@@ -134,7 +159,8 @@ void screenshots({
             await expectLater(
               find.byType(EverydayApp),
               matchesGoldenFile(
-                  '../../store/screenshots/$platform/${language.code}/${shot.name}.png'),
+                '../../store/screenshots/$platform/${language.code}/${shot.name}.png',
+              ),
             );
           } finally {
             debugDisableShadows = true;
@@ -193,23 +219,59 @@ class LogoPainter extends CustomPainter {
 }
 
 Widget logo(double size, {double radius = 232}) => SizedBox.square(
-      dimension: size,
-      child: CustomPaint(painter: LogoPainter(radius: radius)),
-    );
+  dimension: size,
+  child: CustomPaint(painter: LogoPainter(radius: radius)),
+);
 
+// Darker than the icon tile, so the tile stands out against it.
 const _bgGradient = LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
-  colors: [Color(0xFF0F9A92), Color(0xFF05504D)],
+  colors: [Color(0xFF0A4F4E), Color(0xFF0C161B)],
 );
 
-TextStyle _latin(double size, FontWeight weight, [Color color = Colors.white]) =>
-    TextStyle(fontFamily: 'SchibstedGrotesk', fontSize: size, fontWeight: weight, color: color, height: 1.15);
+TextStyle _latin(
+  double size,
+  FontWeight weight, [
+  Color color = Colors.white,
+]) => TextStyle(
+  fontFamily: 'SchibstedGrotesk',
+  fontSize: size,
+  fontWeight: weight,
+  color: color,
+  height: 1.15,
+);
 
-TextStyle _persian(double size, FontWeight weight, [Color color = Colors.white]) =>
-    TextStyle(fontFamily: 'Vazirmatn', fontSize: size, fontWeight: weight, color: color, height: 1.5);
+TextStyle _persian(
+  double size,
+  FontWeight weight, [
+  Color color = Colors.white,
+]) => TextStyle(
+  fontFamily: 'Vazirmatn',
+  fontSize: size,
+  fontWeight: weight,
+  color: color,
+  height: 1.6,
+);
 
-/// The Day Arc motif: a thin arc with the saffron sun on it.
+final _soft = Colors.white.withValues(alpha: 0.86);
+
+/// The icon with the soft shadow of a floating layer.
+Widget shadowedLogo(double size) => DecoratedBox(
+  decoration: BoxDecoration(
+    borderRadius: BorderRadius.circular(size * 232 / 1024),
+    boxShadow: const [
+      BoxShadow(
+        color: Color(0x66000000),
+        blurRadius: 48,
+        offset: Offset(0, 16),
+      ),
+    ],
+  ),
+  child: logo(size),
+);
+
+/// The Day Arc motif: a flat arc with the saffron sun on it.
 class ArcPainter extends CustomPainter {
   const ArcPainter({this.progress = 0.62, this.mirror = false});
 
@@ -223,27 +285,43 @@ class ArcPainter extends CustomPainter {
       canvas.scale(-1, 1);
     }
     final rect = Rect.fromLTWH(0, 0, size.width, size.height * 2);
-    canvas.drawArc(rect, math.pi, math.pi, false,
-        Paint()
-          ..color = Colors.white.withValues(alpha: 0.22)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 6
-          ..strokeCap = StrokeCap.round);
-    canvas.drawArc(rect, math.pi, math.pi * progress, false,
-        Paint()
-          ..color = Colors.white
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 6
-          ..strokeCap = StrokeCap.round);
+    Paint line(double alpha) => Paint()
+      ..color = Colors.white.withValues(alpha: alpha)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(rect, math.pi, math.pi, false, line(0.18));
+    canvas.drawArc(rect, math.pi, math.pi * progress, false, line(0.7));
     final angle = math.pi + math.pi * progress;
-    final centre = rect.center +
-        Offset(rect.width / 2 * math.cos(angle), rect.height / 2 * math.sin(angle));
-    canvas.drawCircle(centre, 16, Paint()..color = _saffron);
+    final centre =
+        rect.center +
+        Offset(
+          rect.width / 2 * math.cos(angle),
+          rect.height / 2 * math.sin(angle),
+        );
+    canvas.drawCircle(centre, 13, Paint()..color = _saffron);
   }
 
   @override
   bool shouldRepaint(ArcPainter oldDelegate) => false;
 }
+
+Widget _arc({
+  required double left,
+  required double right,
+  required double top,
+  required double height,
+  double progress = 0.62,
+  bool mirror = false,
+}) => Positioned(
+  left: left,
+  right: right,
+  top: top,
+  height: height,
+  child: CustomPaint(
+    painter: ArcPainter(progress: progress, mirror: mirror),
+  ),
+);
 
 Widget featureGraphic(AppLanguage language) {
   final fa = language == AppLanguage.fa;
@@ -258,41 +336,37 @@ Widget featureGraphic(AppLanguage language) {
       decoration: const BoxDecoration(gradient: _bgGradient),
       child: Stack(
         children: [
-          PositionedDirectional(
-            end: -60,
-            bottom: -10,
-            child: SizedBox(
-              width: 520,
-              height: 260,
-              child: CustomPaint(painter: ArcPainter(mirror: fa)),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(72, 0, 72, 0),
-            child: Row(
-              children: [
-                logo(220),
-                const SizedBox(width: 56),
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('To Do List App\nfor Everyday',
+          _arc(left: -80, right: -80, top: 360, height: 150, mirror: fa),
+          Positioned.fill(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(80, 0, 64, 40),
+              child: Row(
+                children: [
+                  shadowedLogo(210),
+                  const SizedBox(width: 56),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'To Do List App\nfor Everyday',
                           textDirection: TextDirection.ltr,
                           textAlign: fa ? TextAlign.right : TextAlign.left,
-                          style: _latin(58, FontWeight.w700)),
-                      const SizedBox(height: 22),
-                      Text(tagline,
+                          style: _latin(60, FontWeight.w700),
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          tagline,
                           style: fa
-                              ? _persian(26, FontWeight.w500,
-                                  Colors.white.withValues(alpha: 0.9))
-                              : _latin(28, FontWeight.w500,
-                                  Colors.white.withValues(alpha: 0.9))),
-                    ],
+                              ? _persian(25, FontWeight.w500, _soft)
+                              : _latin(28, FontWeight.w500, _soft),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
@@ -302,76 +376,69 @@ Widget featureGraphic(AppLanguage language) {
 }
 
 Widget boxArt() => Directionality(
-      textDirection: TextDirection.ltr,
-      child: Container(
-        width: 1080,
-        height: 1080,
-        decoration: const BoxDecoration(gradient: _bgGradient),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            const Positioned(
-              bottom: 120,
-              child: SizedBox(
-                width: 760,
-                height: 380,
-                child: CustomPaint(painter: ArcPainter(progress: 0.5)),
-              ),
-            ),
-            Positioned(top: 250, child: logo(460)),
-          ],
-        ),
-      ),
-    );
+  textDirection: TextDirection.ltr,
+  child: Container(
+    width: 1080,
+    height: 1080,
+    decoration: const BoxDecoration(gradient: _bgGradient),
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        _arc(left: 90, right: 90, top: 760, height: 200, progress: 0.5),
+        Positioned(top: 270, child: shadowedLogo(460)),
+      ],
+    ),
+  ),
+);
 
 Widget posterArt() => Directionality(
-      textDirection: TextDirection.ltr,
-      child: Container(
-        width: 720,
-        height: 1080,
-        decoration: const BoxDecoration(gradient: _bgGradient),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            const Positioned(
-              top: 120,
-              child: SizedBox(
-                width: 600,
-                height: 300,
-                child: CustomPaint(painter: ArcPainter(progress: 0.5)),
-              ),
-            ),
-            Positioned(top: 230, child: logo(300)),
-            Positioned(
-              top: 620,
-              left: 40,
-              right: 40,
-              child: Text('To Do List App\nfor Everyday',
-                  textAlign: TextAlign.center,
-                  style: _latin(64, FontWeight.w700)),
-            ),
-            Positioned(
-              bottom: 90,
-              child: Text('One day at a time.',
-                  style: _latin(32, FontWeight.w500,
-                      Colors.white.withValues(alpha: 0.88))),
-            ),
-          ],
+  textDirection: TextDirection.ltr,
+  child: Container(
+    width: 720,
+    height: 1080,
+    decoration: const BoxDecoration(gradient: _bgGradient),
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned(top: 200, child: shadowedLogo(300)),
+        Positioned(
+          top: 590,
+          left: 40,
+          right: 40,
+          child: Text(
+            'To Do List App\nfor Everyday',
+            textAlign: TextAlign.center,
+            style: _latin(64, FontWeight.w700),
+          ),
         ),
-      ),
-    );
+        Positioned(
+          top: 780,
+          child: Text(
+            'One day at a time.',
+            style: _latin(34, FontWeight.w500, _soft),
+          ),
+        ),
+        _arc(left: 60, right: 60, top: 900, height: 140, progress: 0.5),
+      ],
+    ),
+  ),
+);
 
 void graphic(String name, Size size, Widget Function() build) {
   testWidgets('graphic $name', (tester) async {
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = size;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(RepaintBoundary(
-      key: const ValueKey('graphic'),
-      child: Align(alignment: Alignment.topLeft, child: build()),
-    ));
-    await expectLater(find.byKey(const ValueKey('graphic')),
-        matchesGoldenFile('../../store/graphics/$name.png'));
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: const ValueKey('graphic'),
+        child: Align(alignment: Alignment.topLeft, child: build()),
+      ),
+    );
+    await expectLater(
+      find.byKey(const ValueKey('graphic')),
+      matchesGoldenFile('../../store/$name.png'),
+    );
   });
 }
 
@@ -389,16 +456,34 @@ void main() {
   );
   screenshots(
     platform: 'windows',
-    logical: const Size(1440, 810),
-    ratio: 4 / 3,
+    logical: const Size(1280, 720),
+    ratio: 1.5,
     shots: desktopShots,
   );
 
-  graphic('google_play_feature_graphic_1024x500_en', const Size(1024, 500),
-      () => featureGraphic(AppLanguage.en));
-  graphic('google_play_feature_graphic_1024x500_fa', const Size(1024, 500),
-      () => featureGraphic(AppLanguage.fa));
-  graphic('microsoft_store_box_art_1080x1080', const Size(1080, 1080), boxArt);
-  graphic('microsoft_store_poster_art_720x1080', const Size(720, 1080), posterArt);
-  graphic('google_play_icon_512', const Size(512, 512), () => logo(512, radius: 0));
+  graphic(
+    'graphics/google_play_feature_graphic_1024x500_en',
+    const Size(1024, 500),
+    () => featureGraphic(AppLanguage.en),
+  );
+  graphic(
+    'graphics/google_play_feature_graphic_1024x500_fa',
+    const Size(1024, 500),
+    () => featureGraphic(AppLanguage.fa),
+  );
+  graphic(
+    'graphics/microsoft_store_box_art_1080x1080',
+    const Size(1080, 1080),
+    boxArt,
+  );
+  graphic(
+    'graphics/microsoft_store_poster_art_720x1080',
+    const Size(720, 1080),
+    posterArt,
+  );
+  graphic(
+    'icons/google_play_icon_512x512',
+    const Size(512, 512),
+    () => logo(512, radius: 0),
+  );
 }

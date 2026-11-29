@@ -668,6 +668,10 @@ class _QuickAddEditorState extends ConsumerState<QuickAddEditor> {
                 key: const ValueKey('quick-add-send'),
                 tooltip: l10n.actionAdd,
                 onPressed: _controller.text.trim().isEmpty ? null : _submit,
+                // The app-wide icon button theme sets a muted foreground,
+                // which would put a grey arrow on the accent fill.
+                style: IconButton.styleFrom(
+                    foregroundColor: context.colors.onPrimary),
                 icon: const AppIcon(Ph.arrowUp, size: 20),
               ),
             ),
