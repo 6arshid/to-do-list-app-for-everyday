@@ -50,3 +50,4 @@ key.properties
 
 # Golden test failures
 **/failures/
+docs/PROGRESS.md
