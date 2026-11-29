@@ -79,6 +79,39 @@ final fmtProvider = Provider<Fmt>((ref) {
   return Fmt(ref.watch(localeProfileProvider), ref.watch(l10nProvider));
 });
 
+/// Minutes after local midnight, refreshed on the minute, so "overdue since
+/// 14:30" turns red without anyone touching the screen.
+final minutesNowProvider =
+    NotifierProvider<MinutesNowNotifier, int>(MinutesNowNotifier.new);
+
+class MinutesNowNotifier extends Notifier<int> {
+  Timer? _timer;
+
+  @override
+  int build() {
+    final clock = ref.watch(clockProvider);
+    ref.onDispose(() => _timer?.cancel());
+    _schedule(clock);
+    return clock.minutesNow();
+  }
+
+  void refresh() {
+    final clock = ref.read(clockProvider);
+    final minutes = clock.minutesNow();
+    if (minutes != state) state = minutes;
+    _schedule(clock);
+  }
+
+  void _schedule(Clock clock) {
+    _timer?.cancel();
+    final now = clock.now();
+    _timer = Timer(
+      Duration(seconds: 60 - now.second, milliseconds: 50),
+      refresh,
+    );
+  }
+}
+
 /// Today's date. Rolls over at local midnight and when the app resumes.
 final todayProvider = NotifierProvider<TodayNotifier, Day>(TodayNotifier.new);
 

@@ -1,0 +1,11 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        generate_for:
+          - lib/core/database/**
+        options:
+          # Instants and dates are stored through explicit converters; this
+          # only affects drift's own DateTime columns, which the schema avoids.
+          store_date_time_values_as_text: false
+          named_parameters: true

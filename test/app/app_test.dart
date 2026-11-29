@@ -31,9 +31,9 @@ void main() {
   });
 
   testWidgets('language, direction and theme switch live', (tester) async {
-    final container = await pumpApp(
+    final app = await pumpApp(
         tester, const AppConfig(location: Routes.settings));
-    final controller = container.read(settingsProvider.notifier);
+    final controller = app.container.read(settingsProvider.notifier);
 
     BuildContext context() => tester.element(find.byType(Scaffold).last);
 

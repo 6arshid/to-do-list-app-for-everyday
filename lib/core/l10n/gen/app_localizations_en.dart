@@ -306,4 +306,524 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get linkCopiedInstead =>
       'No app could open this, so the address was copied.';
+
+  @override
+  String get taskAdded => 'Task added';
+
+  @override
+  String tasksAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks added',
+      one: '$count task added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks completed',
+      one: '$count task completed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksMarkedWontDo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks marked as won\'t do',
+      one: 'Marked as won\'t do',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksReopened(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks reopened',
+      one: 'Task reopened',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksDeleted(int count) {
+    return '$count tasks deleted. You can restore them from Trash for 30 days.';
+  }
+
+  @override
+  String tasksRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks restored',
+      one: 'Task restored',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get priorityChanged => 'Priority changed';
+
+  @override
+  String get dateChanged => 'Date changed';
+
+  @override
+  String get dateCleared => 'Date removed';
+
+  @override
+  String get taskPinned => 'Pinned to top';
+
+  @override
+  String get taskUnpinned => 'Unpinned';
+
+  @override
+  String get taskChanged => 'Task changed';
+
+  @override
+  String get tagsChanged => 'Tags changed';
+
+  @override
+  String movedToList(String list) {
+    return 'Moved to $list';
+  }
+
+  @override
+  String get taskMoved => 'Task moved';
+
+  @override
+  String get nothingToUndo => 'Nothing to undo.';
+
+  @override
+  String get actionAdd => 'Add';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionRestore => 'Restore';
+
+  @override
+  String get actionDeleteForever => 'Delete forever';
+
+  @override
+  String get actionEmptyTrash => 'Empty Trash';
+
+  @override
+  String get actionComplete => 'Complete';
+
+  @override
+  String get actionReopen => 'Reopen';
+
+  @override
+  String get actionWontDo => 'Won\'t do';
+
+  @override
+  String get actionRename => 'Rename';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionDuplicate => 'Duplicate';
+
+  @override
+  String get actionArchive => 'Archive';
+
+  @override
+  String get actionUnarchive => 'Unarchive';
+
+  @override
+  String get actionMove => 'Move';
+
+  @override
+  String get actionMoveTo => 'Move to';
+
+  @override
+  String get actionMoveUp => 'Move up';
+
+  @override
+  String get actionMoveDown => 'Move down';
+
+  @override
+  String get actionIndent => 'Make subtask';
+
+  @override
+  String get actionOutdent => 'Move out one level';
+
+  @override
+  String get actionPin => 'Pin to top';
+
+  @override
+  String get actionUnpin => 'Unpin';
+
+  @override
+  String get actionSelect => 'Select';
+
+  @override
+  String get actionSelectAll => 'Select all';
+
+  @override
+  String get actionOpen => 'Open';
+
+  @override
+  String get actionCollapse => 'Collapse';
+
+  @override
+  String get actionExpand => 'Expand';
+
+  @override
+  String selectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get priorityLabel => 'Priority';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityNone => 'None';
+
+  @override
+  String a11yPriority(String priority) {
+    String _temp0 = intl.Intl.selectLogic(priority, {
+      'high': 'high priority',
+      'medium': 'medium priority',
+      'low': 'low priority',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String a11yStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'done': 'completed',
+      'wontDo': 'won\'t do',
+      'other': 'not completed',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String a11ySubtasks(int done, int total) {
+    return '$done of $total subtasks completed';
+  }
+
+  @override
+  String get a11yPinned => 'pinned';
+
+  @override
+  String get a11yRepeats => 'repeats';
+
+  @override
+  String get a11yHasReminder => 'has a reminder';
+
+  @override
+  String get a11yHasNotes => 'has notes';
+
+  @override
+  String get a11yOverdue => 'overdue';
+
+  @override
+  String get a11yNote => 'note';
+
+  @override
+  String get taskTitleHint => 'Task name';
+
+  @override
+  String get notesLabel => 'Notes';
+
+  @override
+  String get notesHint => 'Add notes';
+
+  @override
+  String get subtasksLabel => 'Subtasks';
+
+  @override
+  String get addSubtaskHint => 'Add a subtask';
+
+  @override
+  String get fieldList => 'List';
+
+  @override
+  String get fieldDate => 'Date';
+
+  @override
+  String get fieldTags => 'Tags';
+
+  @override
+  String get fieldSection => 'Section';
+
+  @override
+  String get noDate => 'No date';
+
+  @override
+  String get noSection => 'No section';
+
+  @override
+  String get noTags => 'No tags';
+
+  @override
+  String get taskNotFound => 'This task is no longer here.';
+
+  @override
+  String get maxDepthReached =>
+      'Subtasks can nest four levels deep, no further.';
+
+  @override
+  String createdOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String completedOn(String date) {
+    return 'Completed $date';
+  }
+
+  @override
+  String deletedOn(String date) {
+    return 'Deleted $date';
+  }
+
+  @override
+  String get convertToNote => 'Turn into a note';
+
+  @override
+  String get convertToTask => 'Turn into a task';
+
+  @override
+  String get completeSubtasksTitle => 'Complete the open subtasks too?';
+
+  @override
+  String completeSubtasksBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtasks are still open.',
+      one: '$count subtask is still open.',
+    );
+    return '$_temp0 Your answer is remembered; you can change it in Settings.';
+  }
+
+  @override
+  String get completeSubtasksAll => 'Complete all';
+
+  @override
+  String get completeSubtasksOnlyThis => 'Only this task';
+
+  @override
+  String get groupCompleted => 'Completed';
+
+  @override
+  String get groupNextDays => 'Next 7 days';
+
+  @override
+  String get groupLater => 'Later';
+
+  @override
+  String get smartAll => 'All';
+
+  @override
+  String get smartWontDo => 'Won\'t do';
+
+  @override
+  String get smartTrash => 'Trash';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get sortManual => 'My order';
+
+  @override
+  String get sortDueDate => 'Date';
+
+  @override
+  String get sortPriority => 'Priority';
+
+  @override
+  String get sortTitle => 'Name';
+
+  @override
+  String get sortCreated => 'Date added';
+
+  @override
+  String get groupBy => 'Group by';
+
+  @override
+  String get groupNone => 'Nothing';
+
+  @override
+  String get groupSection => 'Section';
+
+  @override
+  String get groupTag => 'Tag';
+
+  @override
+  String get groupList => 'List';
+
+  @override
+  String get showCompleted => 'Show completed';
+
+  @override
+  String get viewOptions => 'View options';
+
+  @override
+  String get newList => 'New list';
+
+  @override
+  String get editList => 'Edit list';
+
+  @override
+  String get listNameHint => 'List name';
+
+  @override
+  String get newFolder => 'New folder';
+
+  @override
+  String get folderNameHint => 'Folder name';
+
+  @override
+  String get fieldFolder => 'Folder';
+
+  @override
+  String get noFolder => 'No folder';
+
+  @override
+  String get newSection => 'Add section';
+
+  @override
+  String get sectionNameHint => 'Section name';
+
+  @override
+  String get newTag => 'New tag';
+
+  @override
+  String get editTag => 'Edit tag';
+
+  @override
+  String get tagNameHint => 'Tag name';
+
+  @override
+  String get fieldColor => 'Colour';
+
+  @override
+  String get fieldIcon => 'Icon';
+
+  @override
+  String get noIcon => 'No icon';
+
+  @override
+  String get archivedLists => 'Archived';
+
+  @override
+  String copyOfName(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String deleteListTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteListBody =>
+      'Its tasks move to Trash, where they stay for 30 days.';
+
+  @override
+  String get listDeleted => 'List deleted';
+
+  @override
+  String get deleteFolderBody =>
+      'The lists inside stay; they just leave the folder.';
+
+  @override
+  String get deleteSectionBody =>
+      'Its tasks stay in the list without a section.';
+
+  @override
+  String get deleteTagBody =>
+      'The tag is removed from every task. The tasks stay.';
+
+  @override
+  String get emptyTrashTitle => 'Empty the Trash?';
+
+  @override
+  String emptyTrashBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks are deleted for good.',
+      one: '$count task is deleted for good.',
+    );
+    return '$_temp0 This cannot be undone.';
+  }
+
+  @override
+  String get deleteForeverBody => 'This cannot be undone.';
+
+  @override
+  String get trashInfo => 'Deleted tasks stay here for 30 days.';
+
+  @override
+  String get emptyList => 'No tasks here yet.';
+
+  @override
+  String get emptyTrash => 'Trash is empty.';
+
+  @override
+  String get emptyCompleted => 'Nothing completed yet.';
+
+  @override
+  String get emptyWontDo => 'Nothing here.';
+
+  @override
+  String get emptyTag => 'No tasks with this tag.';
+
+  @override
+  String get emptyAll => 'No open tasks.';
+
+  @override
+  String get emptyNoLists =>
+      'Make a list for anything you want to keep together.';
+
+  @override
+  String get emptyNoTags => 'Type # in a task to tag it.';
+
+  @override
+  String get quickThisWeekend => 'This weekend';
+
+  @override
+  String get quickNextWeek => 'Next week';
+
+  @override
+  String get pickDate => 'Pick a date';
+
+  @override
+  String createTagNamed(String name) {
+    return 'Create tag “$name”';
+  }
+
+  @override
+  String get listNotFound => 'This list is no longer here.';
 }

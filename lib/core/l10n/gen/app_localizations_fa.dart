@@ -306,4 +306,519 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get linkCopiedInstead =>
       'برنامه‌ای برای باز کردن این نشانی پیدا نشد؛ نشانی کپی شد.';
+
+  @override
+  String get taskAdded => 'کار افزوده شد';
+
+  @override
+  String tasksAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کار افزوده شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کار انجام شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksMarkedWontDo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کار کنار گذاشته شد',
+      one: 'کنار گذاشته شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksReopened(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کار دوباره باز شد',
+      one: 'کار دوباره باز شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksDeleted(int count) {
+    return '$count کار حذف شد. تا ۳۰ روز می‌توانید آن‌ها را از زباله‌دان برگردانید.';
+  }
+
+  @override
+  String tasksRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کار بازگردانده شد',
+      one: 'کار بازگردانده شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get priorityChanged => 'اولویت تغییر کرد';
+
+  @override
+  String get dateChanged => 'تاریخ تغییر کرد';
+
+  @override
+  String get dateCleared => 'تاریخ برداشته شد';
+
+  @override
+  String get taskPinned => 'سنجاق شد';
+
+  @override
+  String get taskUnpinned => 'سنجاق برداشته شد';
+
+  @override
+  String get taskChanged => 'کار تغییر کرد';
+
+  @override
+  String get tagsChanged => 'برچسب‌ها تغییر کرد';
+
+  @override
+  String movedToList(String list) {
+    return 'به «$list» منتقل شد';
+  }
+
+  @override
+  String get taskMoved => 'کار جابه‌جا شد';
+
+  @override
+  String get nothingToUndo => 'چیزی برای واگرد نیست.';
+
+  @override
+  String get actionAdd => 'افزودن';
+
+  @override
+  String get actionSave => 'ذخیره';
+
+  @override
+  String get actionDelete => 'حذف';
+
+  @override
+  String get actionRestore => 'بازگردانی';
+
+  @override
+  String get actionDeleteForever => 'حذف برای همیشه';
+
+  @override
+  String get actionEmptyTrash => 'خالی کردن زباله‌دان';
+
+  @override
+  String get actionComplete => 'انجام شد';
+
+  @override
+  String get actionReopen => 'باز کردن دوباره';
+
+  @override
+  String get actionWontDo => 'کنار گذاشتن';
+
+  @override
+  String get actionRename => 'تغییر نام';
+
+  @override
+  String get actionEdit => 'ویرایش';
+
+  @override
+  String get actionDuplicate => 'تکثیر';
+
+  @override
+  String get actionArchive => 'بایگانی';
+
+  @override
+  String get actionUnarchive => 'خروج از بایگانی';
+
+  @override
+  String get actionMove => 'انتقال';
+
+  @override
+  String get actionMoveTo => 'انتقال به';
+
+  @override
+  String get actionMoveUp => 'یکی بالاتر';
+
+  @override
+  String get actionMoveDown => 'یکی پایین‌تر';
+
+  @override
+  String get actionIndent => 'تبدیل به زیرکار';
+
+  @override
+  String get actionOutdent => 'یک سطح بیرون';
+
+  @override
+  String get actionPin => 'سنجاق کردن';
+
+  @override
+  String get actionUnpin => 'برداشتن سنجاق';
+
+  @override
+  String get actionSelect => 'انتخاب';
+
+  @override
+  String get actionSelectAll => 'انتخاب همه';
+
+  @override
+  String get actionOpen => 'باز کردن';
+
+  @override
+  String get actionCollapse => 'جمع کردن';
+
+  @override
+  String get actionExpand => 'باز کردن';
+
+  @override
+  String selectedCount(int count) {
+    return '$count مورد انتخاب شد';
+  }
+
+  @override
+  String get priorityLabel => 'اولویت';
+
+  @override
+  String get priorityHigh => 'زیاد';
+
+  @override
+  String get priorityMedium => 'متوسط';
+
+  @override
+  String get priorityLow => 'کم';
+
+  @override
+  String get priorityNone => 'بدون اولویت';
+
+  @override
+  String a11yPriority(String priority) {
+    String _temp0 = intl.Intl.selectLogic(priority, {
+      'high': 'اولویت زیاد',
+      'medium': 'اولویت متوسط',
+      'low': 'اولویت کم',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String a11yStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'done': 'انجام‌شده',
+      'wontDo': 'کنارگذاشته',
+      'other': 'انجام‌نشده',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String a11ySubtasks(int done, int total) {
+    return '$done از $total زیرکار انجام شده';
+  }
+
+  @override
+  String get a11yPinned => 'سنجاق‌شده';
+
+  @override
+  String get a11yRepeats => 'تکرارشونده';
+
+  @override
+  String get a11yHasReminder => 'یادآور دارد';
+
+  @override
+  String get a11yHasNotes => 'یادداشت دارد';
+
+  @override
+  String get a11yOverdue => 'عقب‌افتاده';
+
+  @override
+  String get a11yNote => 'یادداشت';
+
+  @override
+  String get taskTitleHint => 'نام کار';
+
+  @override
+  String get notesLabel => 'یادداشت';
+
+  @override
+  String get notesHint => 'افزودن یادداشت';
+
+  @override
+  String get subtasksLabel => 'زیرکارها';
+
+  @override
+  String get addSubtaskHint => 'افزودن زیرکار';
+
+  @override
+  String get fieldList => 'فهرست';
+
+  @override
+  String get fieldDate => 'تاریخ';
+
+  @override
+  String get fieldTags => 'برچسب‌ها';
+
+  @override
+  String get fieldSection => 'بخش';
+
+  @override
+  String get noDate => 'بدون تاریخ';
+
+  @override
+  String get noSection => 'بدون بخش';
+
+  @override
+  String get noTags => 'بدون برچسب';
+
+  @override
+  String get taskNotFound => 'این کار دیگر وجود ندارد.';
+
+  @override
+  String get maxDepthReached => 'زیرکارها حداکثر تا چهار سطح تو در تو می‌شوند.';
+
+  @override
+  String createdOn(String date) {
+    return 'ساخته‌شده در $date';
+  }
+
+  @override
+  String completedOn(String date) {
+    return 'انجام‌شده در $date';
+  }
+
+  @override
+  String deletedOn(String date) {
+    return 'حذف‌شده در $date';
+  }
+
+  @override
+  String get convertToNote => 'تبدیل به یادداشت';
+
+  @override
+  String get convertToTask => 'تبدیل به کار';
+
+  @override
+  String get completeSubtasksTitle =>
+      'زیرکارهای باز هم انجام‌شده علامت بخورند؟';
+
+  @override
+  String completeSubtasksBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count زیرکار هنوز باز است.',
+    );
+    return '$_temp0 پاسخ شما به خاطر سپرده می‌شود و در تنظیمات قابل تغییر است.';
+  }
+
+  @override
+  String get completeSubtasksAll => 'همه انجام شد';
+
+  @override
+  String get completeSubtasksOnlyThis => 'فقط همین کار';
+
+  @override
+  String get groupCompleted => 'انجام‌شده';
+
+  @override
+  String get groupNextDays => '۷ روز آینده';
+
+  @override
+  String get groupLater => 'بعدتر';
+
+  @override
+  String get smartAll => 'همه';
+
+  @override
+  String get smartWontDo => 'کنارگذاشته‌ها';
+
+  @override
+  String get smartTrash => 'زباله‌دان';
+
+  @override
+  String get sortBy => 'مرتب‌سازی';
+
+  @override
+  String get sortManual => 'ترتیب دلخواه';
+
+  @override
+  String get sortDueDate => 'تاریخ';
+
+  @override
+  String get sortPriority => 'اولویت';
+
+  @override
+  String get sortTitle => 'نام';
+
+  @override
+  String get sortCreated => 'تاریخ افزودن';
+
+  @override
+  String get groupBy => 'گروه‌بندی';
+
+  @override
+  String get groupNone => 'هیچ';
+
+  @override
+  String get groupSection => 'بخش';
+
+  @override
+  String get groupTag => 'برچسب';
+
+  @override
+  String get groupList => 'فهرست';
+
+  @override
+  String get showCompleted => 'نمایش انجام‌شده‌ها';
+
+  @override
+  String get viewOptions => 'گزینه‌های نمایش';
+
+  @override
+  String get newList => 'فهرست تازه';
+
+  @override
+  String get editList => 'ویرایش فهرست';
+
+  @override
+  String get listNameHint => 'نام فهرست';
+
+  @override
+  String get newFolder => 'پوشهٔ تازه';
+
+  @override
+  String get folderNameHint => 'نام پوشه';
+
+  @override
+  String get fieldFolder => 'پوشه';
+
+  @override
+  String get noFolder => 'بدون پوشه';
+
+  @override
+  String get newSection => 'افزودن بخش';
+
+  @override
+  String get sectionNameHint => 'نام بخش';
+
+  @override
+  String get newTag => 'برچسب تازه';
+
+  @override
+  String get editTag => 'ویرایش برچسب';
+
+  @override
+  String get tagNameHint => 'نام برچسب';
+
+  @override
+  String get fieldColor => 'رنگ';
+
+  @override
+  String get fieldIcon => 'نماد';
+
+  @override
+  String get noIcon => 'بدون نماد';
+
+  @override
+  String get archivedLists => 'بایگانی';
+
+  @override
+  String copyOfName(String name) {
+    return '$name (رونوشت)';
+  }
+
+  @override
+  String deleteListTitle(String name) {
+    return '«$name» حذف شود؟';
+  }
+
+  @override
+  String get deleteListBody =>
+      'کارهای آن به زباله‌دان می‌روند و ۳۰ روز آنجا می‌مانند.';
+
+  @override
+  String get listDeleted => 'فهرست حذف شد';
+
+  @override
+  String get deleteFolderBody =>
+      'فهرست‌های داخل آن باقی می‌مانند و فقط از پوشه بیرون می‌آیند.';
+
+  @override
+  String get deleteSectionBody => 'کارهای آن بدون بخش در همین فهرست می‌مانند.';
+
+  @override
+  String get deleteTagBody =>
+      'برچسب از همهٔ کارها برداشته می‌شود. خود کارها می‌مانند.';
+
+  @override
+  String get emptyTrashTitle => 'زباله‌دان خالی شود؟';
+
+  @override
+  String emptyTrashBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کار برای همیشه حذف می‌شود.',
+    );
+    return '$_temp0 این کار قابل بازگشت نیست.';
+  }
+
+  @override
+  String get deleteForeverBody => 'این کار قابل بازگشت نیست.';
+
+  @override
+  String get trashInfo => 'کارهای حذف‌شده ۳۰ روز اینجا می‌مانند.';
+
+  @override
+  String get emptyList => 'هنوز کاری اینجا نیست.';
+
+  @override
+  String get emptyTrash => 'زباله‌دان خالی است.';
+
+  @override
+  String get emptyCompleted => 'هنوز کاری انجام نشده است.';
+
+  @override
+  String get emptyWontDo => 'چیزی اینجا نیست.';
+
+  @override
+  String get emptyTag => 'کاری با این برچسب نیست.';
+
+  @override
+  String get emptyAll => 'کار بازی نمانده است.';
+
+  @override
+  String get emptyNoLists =>
+      'برای هر چه می‌خواهید کنار هم بماند یک فهرست بسازید.';
+
+  @override
+  String get emptyNoTags => 'در نام کار # بنویسید تا برچسب بخورد.';
+
+  @override
+  String get quickThisWeekend => 'آخر این هفته';
+
+  @override
+  String get quickNextWeek => 'هفتهٔ آینده';
+
+  @override
+  String get pickDate => 'انتخاب تاریخ';
+
+  @override
+  String createTagNamed(String name) {
+    return 'ساختن برچسب «$name»';
+  }
+
+  @override
+  String get listNotFound => 'این فهرست دیگر وجود ندارد.';
 }

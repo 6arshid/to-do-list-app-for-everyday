@@ -20,7 +20,9 @@ enum DefaultDateSetting { none, today, tomorrow }
 /// Where a task goes once it is completed.
 enum CompletedPlacement { group, hidden }
 
-enum SwipeAction { none, complete, schedule, move, delete }
+/// What a swipe on a task row does. [menu] reveals Schedule, Move and Delete
+/// instead of running one action.
+enum SwipeAction { none, complete, schedule, move, delete, menu }
 
 /// Storage keys. Values are strings so one table holds every setting and
 /// backups carry them without a schema change.
@@ -169,7 +171,7 @@ class AppSettings {
       SettingKeys.swipeStartToEnd, SwipeAction.values, SwipeAction.complete);
 
   SwipeAction get swipeEndToStart => _enum(
-      SettingKeys.swipeEndToStart, SwipeAction.values, SwipeAction.schedule);
+      SettingKeys.swipeEndToStart, SwipeAction.values, SwipeAction.menu);
 
   bool get onboardingDone => boolean(SettingKeys.onboardingDone, orElse: false);
 

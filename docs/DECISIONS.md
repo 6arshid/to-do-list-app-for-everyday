@@ -20,3 +20,26 @@ One line each, newest last. These settle what `PROMPT.md` leaves open.
 - Golden images are rendered at 1x with the bundled fonts: 390 by 844 (touch idiom) and 1280 by 800 (pointer idiom), three languages, Day and Night.
 - `PROMPT.md` is listed in `.gitignore` (the owner added that line during the first session), so the brief stays local and is not committed.
 - List and tag palette values and the six accents were chosen to pass the contrast test (3:1 against surfaces for palette colours, 4.5:1 for text on and of each accent).
+
+## M1
+
+- Domain classes (`Task`, `TaskList`, `Section`, `Folder`, `Tag`, `Reminder`, `Attachment`) are the Drift row classes through `@UseRowClass`, so there are no mapper layers and `domain/` still imports nothing from Drift.
+- The whole schema of §8 is created at version 1; tables for later milestones exist from the start so they need no migration.
+- The `settings` table is keyed by the setting name instead of a UUID; it carries `updatedAt` for merges.
+- Instants are stored as UTC milliseconds, dates as `YYYY-MM-DD` text, through explicit converters.
+- Search matches the normalised `searchText` column with `LIKE` per word instead of FTS5: simpler, the same on both platforms, and a full scan of 5,000 rows takes a few milliseconds.
+- Removing a reminder or a tag from a task writes a tombstone (`deletedAt`), like every other user row, so sync stays possible.
+- Subtasks nest four levels below a top-level task (five levels of rows in total).
+- A completed top-level task moves to the collapsed Completed group after 600 ms; a completed subtask stays, struck through, under its open parent.
+- Trash lists the top of each deleted subtree. Restoring brings back the subtasks deleted in the same action; a task whose parent is still deleted returns as a top-level task, and one whose list is gone returns to the Inbox.
+- On touch, a long press on a row in a hand-sorted list picks it up for reordering; a press released where it started selects the row. In lists that cannot be reordered a long press selects directly.
+- Dropping a row between a parent and its first subtask nests it under that parent; elsewhere it keeps its own depth where the neighbours allow. Rows can be dragged between sections, not between other kinds of groups.
+- Swipes use `flutter_slidable`. Start-to-end runs one action (complete by default); end-to-start reveals Schedule, Move and Delete, or runs the single action chosen in settings.
+- The row's metadata line is a row of separate widgets, not one rich text: Flutter places several inline widgets in the wrong slots inside right-to-left text.
+- A tag's colour is carried by its `#` mark; the tag name stays in muted ink so it keeps text contrast in every palette colour.
+- Notes are rendered with `flutter_markdown_plus`; images in notes are shown as their alt text and never loaded, so notes cannot trigger a network call.
+- "Won't do" reads «کنار گذاشتن» / «کنارگذاشته‌ها» in Persian and "Drop opgaven" / "Droppede" in Danish.
+- List icons come from a fixed grid of thirty emoji.
+- The quick schedule menu (Today, Tomorrow, This weekend, Next week, No date) is the menu alternative to rescheduling by drag and the action behind the Date button; the full date picker joins it in M2.
+- The seeder is an alternative entry point, `tool/seed_main.dart`, so demo data never ships in a normal start. Golden images and widget tests reuse it on an in-memory database.
+- Widget tests dispose the provider container before closing the database on both the passing and the failing path; otherwise one failing test hangs the tests after it.

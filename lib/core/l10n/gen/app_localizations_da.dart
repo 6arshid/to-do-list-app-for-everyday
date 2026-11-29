@@ -306,4 +306,521 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get linkCopiedInstead =>
       'Ingen app kunne åbne adressen, så den er kopieret.';
+
+  @override
+  String get taskAdded => 'Opgave tilføjet';
+
+  @override
+  String tasksAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opgaver tilføjet',
+      one: '$count opgave tilføjet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opgaver fuldført',
+      one: '$count opgave fuldført',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksMarkedWontDo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opgaver droppet',
+      one: 'Opgave droppet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksReopened(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opgaver genåbnet',
+      one: 'Opgave genåbnet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksDeleted(int count) {
+    return '$count opgaver slettet. Du kan gendanne dem fra papirkurven i 30 dage.';
+  }
+
+  @override
+  String tasksRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opgaver gendannet',
+      one: 'Opgave gendannet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get priorityChanged => 'Prioritet ændret';
+
+  @override
+  String get dateChanged => 'Dato ændret';
+
+  @override
+  String get dateCleared => 'Dato fjernet';
+
+  @override
+  String get taskPinned => 'Fastgjort øverst';
+
+  @override
+  String get taskUnpinned => 'Frigjort';
+
+  @override
+  String get taskChanged => 'Opgave ændret';
+
+  @override
+  String get tagsChanged => 'Mærker ændret';
+
+  @override
+  String movedToList(String list) {
+    return 'Flyttet til $list';
+  }
+
+  @override
+  String get taskMoved => 'Opgave flyttet';
+
+  @override
+  String get nothingToUndo => 'Der er intet at fortryde.';
+
+  @override
+  String get actionAdd => 'Tilføj';
+
+  @override
+  String get actionSave => 'Gem';
+
+  @override
+  String get actionDelete => 'Slet';
+
+  @override
+  String get actionRestore => 'Gendan';
+
+  @override
+  String get actionDeleteForever => 'Slet permanent';
+
+  @override
+  String get actionEmptyTrash => 'Tøm papirkurven';
+
+  @override
+  String get actionComplete => 'Fuldfør';
+
+  @override
+  String get actionReopen => 'Genåbn';
+
+  @override
+  String get actionWontDo => 'Drop opgaven';
+
+  @override
+  String get actionRename => 'Omdøb';
+
+  @override
+  String get actionEdit => 'Rediger';
+
+  @override
+  String get actionDuplicate => 'Dupliker';
+
+  @override
+  String get actionArchive => 'Arkivér';
+
+  @override
+  String get actionUnarchive => 'Hent fra arkiv';
+
+  @override
+  String get actionMove => 'Flyt';
+
+  @override
+  String get actionMoveTo => 'Flyt til';
+
+  @override
+  String get actionMoveUp => 'Flyt op';
+
+  @override
+  String get actionMoveDown => 'Flyt ned';
+
+  @override
+  String get actionIndent => 'Gør til delopgave';
+
+  @override
+  String get actionOutdent => 'Ryk et niveau ud';
+
+  @override
+  String get actionPin => 'Fastgør øverst';
+
+  @override
+  String get actionUnpin => 'Frigør';
+
+  @override
+  String get actionSelect => 'Vælg';
+
+  @override
+  String get actionSelectAll => 'Vælg alle';
+
+  @override
+  String get actionOpen => 'Åbn';
+
+  @override
+  String get actionCollapse => 'Fold sammen';
+
+  @override
+  String get actionExpand => 'Fold ud';
+
+  @override
+  String selectedCount(int count) {
+    return '$count valgt';
+  }
+
+  @override
+  String get priorityLabel => 'Prioritet';
+
+  @override
+  String get priorityHigh => 'Høj';
+
+  @override
+  String get priorityMedium => 'Mellem';
+
+  @override
+  String get priorityLow => 'Lav';
+
+  @override
+  String get priorityNone => 'Ingen';
+
+  @override
+  String a11yPriority(String priority) {
+    String _temp0 = intl.Intl.selectLogic(priority, {
+      'high': 'høj prioritet',
+      'medium': 'mellem prioritet',
+      'low': 'lav prioritet',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String a11yStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'done': 'fuldført',
+      'wontDo': 'droppet',
+      'other': 'ikke fuldført',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String a11ySubtasks(int done, int total) {
+    return '$done af $total delopgaver fuldført';
+  }
+
+  @override
+  String get a11yPinned => 'fastgjort';
+
+  @override
+  String get a11yRepeats => 'gentages';
+
+  @override
+  String get a11yHasReminder => 'har en påmindelse';
+
+  @override
+  String get a11yHasNotes => 'har noter';
+
+  @override
+  String get a11yOverdue => 'forfalden';
+
+  @override
+  String get a11yNote => 'note';
+
+  @override
+  String get taskTitleHint => 'Opgavens navn';
+
+  @override
+  String get notesLabel => 'Noter';
+
+  @override
+  String get notesHint => 'Tilføj noter';
+
+  @override
+  String get subtasksLabel => 'Delopgaver';
+
+  @override
+  String get addSubtaskHint => 'Tilføj en delopgave';
+
+  @override
+  String get fieldList => 'Liste';
+
+  @override
+  String get fieldDate => 'Dato';
+
+  @override
+  String get fieldTags => 'Mærker';
+
+  @override
+  String get fieldSection => 'Sektion';
+
+  @override
+  String get noDate => 'Ingen dato';
+
+  @override
+  String get noSection => 'Ingen sektion';
+
+  @override
+  String get noTags => 'Ingen mærker';
+
+  @override
+  String get taskNotFound => 'Opgaven findes ikke længere.';
+
+  @override
+  String get maxDepthReached =>
+      'Delopgaver kan højst ligge fire niveauer dybt.';
+
+  @override
+  String createdOn(String date) {
+    return 'Oprettet $date';
+  }
+
+  @override
+  String completedOn(String date) {
+    return 'Fuldført $date';
+  }
+
+  @override
+  String deletedOn(String date) {
+    return 'Slettet $date';
+  }
+
+  @override
+  String get convertToNote => 'Lav om til note';
+
+  @override
+  String get convertToTask => 'Lav om til opgave';
+
+  @override
+  String get completeSubtasksTitle => 'Fuldfør også de åbne delopgaver?';
+
+  @override
+  String completeSubtasksBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count delopgaver er stadig åbne.',
+      one: '$count delopgave er stadig åben.',
+    );
+    return '$_temp0 Dit svar huskes, og du kan ændre det i Indstillinger.';
+  }
+
+  @override
+  String get completeSubtasksAll => 'Fuldfør alle';
+
+  @override
+  String get completeSubtasksOnlyThis => 'Kun denne opgave';
+
+  @override
+  String get groupCompleted => 'Fuldførte';
+
+  @override
+  String get groupNextDays => 'Næste 7 dage';
+
+  @override
+  String get groupLater => 'Senere';
+
+  @override
+  String get smartAll => 'Alle';
+
+  @override
+  String get smartWontDo => 'Droppede';
+
+  @override
+  String get smartTrash => 'Papirkurv';
+
+  @override
+  String get sortBy => 'Sortér efter';
+
+  @override
+  String get sortManual => 'Min rækkefølge';
+
+  @override
+  String get sortDueDate => 'Dato';
+
+  @override
+  String get sortPriority => 'Prioritet';
+
+  @override
+  String get sortTitle => 'Navn';
+
+  @override
+  String get sortCreated => 'Tilføjet';
+
+  @override
+  String get groupBy => 'Gruppér efter';
+
+  @override
+  String get groupNone => 'Ingenting';
+
+  @override
+  String get groupSection => 'Sektion';
+
+  @override
+  String get groupTag => 'Mærke';
+
+  @override
+  String get groupList => 'Liste';
+
+  @override
+  String get showCompleted => 'Vis fuldførte';
+
+  @override
+  String get viewOptions => 'Visningsindstillinger';
+
+  @override
+  String get newList => 'Ny liste';
+
+  @override
+  String get editList => 'Rediger liste';
+
+  @override
+  String get listNameHint => 'Listens navn';
+
+  @override
+  String get newFolder => 'Ny mappe';
+
+  @override
+  String get folderNameHint => 'Mappens navn';
+
+  @override
+  String get fieldFolder => 'Mappe';
+
+  @override
+  String get noFolder => 'Ingen mappe';
+
+  @override
+  String get newSection => 'Tilføj sektion';
+
+  @override
+  String get sectionNameHint => 'Sektionens navn';
+
+  @override
+  String get newTag => 'Nyt mærke';
+
+  @override
+  String get editTag => 'Rediger mærke';
+
+  @override
+  String get tagNameHint => 'Mærkets navn';
+
+  @override
+  String get fieldColor => 'Farve';
+
+  @override
+  String get fieldIcon => 'Ikon';
+
+  @override
+  String get noIcon => 'Intet ikon';
+
+  @override
+  String get archivedLists => 'Arkiverede';
+
+  @override
+  String copyOfName(String name) {
+    return '$name (kopi)';
+  }
+
+  @override
+  String deleteListTitle(String name) {
+    return 'Slet $name?';
+  }
+
+  @override
+  String get deleteListBody =>
+      'Opgaverne flyttes til papirkurven og bliver der i 30 dage.';
+
+  @override
+  String get listDeleted => 'Liste slettet';
+
+  @override
+  String get deleteFolderBody => 'Listerne bliver, de forlader bare mappen.';
+
+  @override
+  String get deleteSectionBody => 'Opgaverne bliver i listen uden sektion.';
+
+  @override
+  String get deleteTagBody =>
+      'Mærket fjernes fra alle opgaver. Opgaverne bliver.';
+
+  @override
+  String get emptyTrashTitle => 'Tøm papirkurven?';
+
+  @override
+  String emptyTrashBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opgaver slettes permanent.',
+      one: '$count opgave slettes permanent.',
+    );
+    return '$_temp0 Det kan ikke fortrydes.';
+  }
+
+  @override
+  String get deleteForeverBody => 'Det kan ikke fortrydes.';
+
+  @override
+  String get trashInfo => 'Slettede opgaver bliver her i 30 dage.';
+
+  @override
+  String get emptyList => 'Ingen opgaver her endnu.';
+
+  @override
+  String get emptyTrash => 'Papirkurven er tom.';
+
+  @override
+  String get emptyCompleted => 'Intet fuldført endnu.';
+
+  @override
+  String get emptyWontDo => 'Her er ingenting.';
+
+  @override
+  String get emptyTag => 'Ingen opgaver med dette mærke.';
+
+  @override
+  String get emptyAll => 'Ingen åbne opgaver.';
+
+  @override
+  String get emptyNoLists => 'Lav en liste til det, du vil holde samlet.';
+
+  @override
+  String get emptyNoTags => 'Skriv # i en opgave for at mærke den.';
+
+  @override
+  String get quickThisWeekend => 'I weekenden';
+
+  @override
+  String get quickNextWeek => 'Næste uge';
+
+  @override
+  String get pickDate => 'Vælg dato';
+
+  @override
+  String createTagNamed(String name) {
+    return 'Opret mærket “$name”';
+  }
+
+  @override
+  String get listNotFound => 'Listen findes ikke længere.';
 }

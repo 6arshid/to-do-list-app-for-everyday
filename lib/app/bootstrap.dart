@@ -3,14 +3,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:uuid/uuid.dart';
 
+import '../core/database/open_database.dart';
 import '../core/platform/window_service.dart';
 import '../core/platform/windows/desktop_window_service.dart';
+import '../core/time/clock.dart';
 import '../features/about/presentation/about_screen.dart';
+import '../features/lists/data/drift_list_repository.dart';
 import '../features/settings/application/settings_controller.dart';
-import '../features/settings/domain/settings_repository.dart';
+import '../features/settings/data/drift_settings_repository.dart';
+import '../features/tasks/data/drift_task_repository.dart';
 import 'app.dart';
 import 'app_info.dart';
+import 'wiring.dart';
+
+/// Deleted tasks stay in the Trash this long before they are purged.
+const trashRetention = Duration(days: 30);
 
 /// Start-up wiring: the only place that picks platform implementations.
 Future<void> bootstrap() async {
@@ -18,11 +27,22 @@ Future<void> bootstrap() async {
   _registerFontLicences();
 
   final isWindows = defaultTargetPlatform == TargetPlatform.windows;
+  const clock = SystemClock();
+  const uuid = Uuid();
+  String newId() => uuid.v4();
 
   final packageInfo = await PackageInfo.fromPlatform();
 
-  final SettingsRepository settingsRepository = MemorySettingsRepository();
-  final initialSettings = await settingsRepository.loadAll();
+  final database = openAppDatabase();
+  final initialSettings =
+      await DriftSettingsRepository(database, clock).loadAll();
+
+  // The Inbox always exists. Its stored name is never shown; the interface
+  // uses the localised label.
+  await DriftListRepository(database, clock, newId).ensureInbox('Inbox');
+  // Trash keeps tasks for 30 days; older ones are purged at app start.
+  await DriftTaskRepository(database, clock, newId)
+      .purgeDeletedBefore(clock.nowUtc().subtract(trashRetention));
 
   final WindowService windowService =
       isWindows ? DesktopWindowService() : const NoopWindowService();
@@ -38,7 +58,7 @@ Future<void> bootstrap() async {
   runApp(
     ProviderScope(
       overrides: [
-        settingsRepositoryProvider.overrideWithValue(settingsRepository),
+        ...repositoryOverrides(database: database, clock: clock, newId: newId),
         initialSettingsProvider.overrideWithValue(initialSettings),
         windowServiceProvider.overrideWithValue(windowService),
         appVersionProvider.overrideWithValue(packageInfo.version),

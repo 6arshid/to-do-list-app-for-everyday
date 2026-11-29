@@ -4,7 +4,12 @@ import 'package:go_router/go_router.dart';
 
 import '../core/l10n/gen/app_localizations.dart';
 import '../features/about/presentation/about_screen.dart';
+import '../features/lists/domain/task_list.dart';
+import '../features/lists/presentation/list_screen.dart';
+import '../features/lists/presentation/lists_hub_screen.dart';
+import '../features/lists/presentation/smart_list_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/tags/presentation/tag_screen.dart';
 import 'placeholder_screen.dart';
 import 'shell/app_shell.dart';
 import 'shell/destinations.dart';
@@ -52,13 +57,32 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.lists,
-              builder: (context, state) => PlaceholderScreen(
-                  title: AppLocalizations.of(context).navLists),
+              builder: (context, state) => const ListsHubScreen(),
               routes: [
                 GoRoute(
                   path: 'list/:id',
-                  builder: (context, state) => PlaceholderScreen(
-                      title: AppLocalizations.of(context).navInbox),
+                  builder: (context, state) => ListScreen(
+                    key: ValueKey('list-${state.pathParameters['id']}'),
+                    listId: state.pathParameters['id']!,
+                  ),
+                ),
+                GoRoute(
+                  path: 'tag/:id',
+                  builder: (context, state) => TagScreen(
+                    key: ValueKey('tag-${state.pathParameters['id']}'),
+                    tagId: state.pathParameters['id']!,
+                  ),
+                ),
+                GoRoute(
+                  path: 'smart/:kind',
+                  redirect: (context, state) =>
+                      SmartList.parse(state.pathParameters['kind']) == null
+                          ? Routes.lists
+                          : null,
+                  builder: (context, state) => SmartListScreen(
+                    key: ValueKey('smart-${state.pathParameters['kind']}'),
+                    kind: SmartList.parse(state.pathParameters['kind'])!,
+                  ),
                 ),
                 GoRoute(
                   path: 'calendar',

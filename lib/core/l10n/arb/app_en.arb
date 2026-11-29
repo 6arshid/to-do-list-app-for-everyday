@@ -1,209 +1,1063 @@
 {
   "@@locale": "en",
-
   "navToday": "Today",
-  "@navToday": {"description": "Navigation label and title of the home screen that shows today's tasks."},
+  "@navToday": {
+    "description": "Navigation label and title of the home screen that shows today's tasks."
+  },
   "navUpcoming": "Upcoming",
-  "@navUpcoming": {"description": "Navigation label for the agenda of coming days."},
+  "@navUpcoming": {
+    "description": "Navigation label for the agenda of coming days."
+  },
   "navInbox": "Inbox",
-  "@navInbox": {"description": "Name of the built-in list where new tasks land."},
+  "@navInbox": {
+    "description": "Name of the built-in list where new tasks land."
+  },
   "navLists": "Lists",
-  "@navLists": {"description": "Navigation label and section header for the user's lists."},
+  "@navLists": {
+    "description": "Navigation label and section header for the user's lists."
+  },
   "navCalendar": "Calendar",
-  "@navCalendar": {"description": "Navigation label for the calendar view."},
+  "@navCalendar": {
+    "description": "Navigation label for the calendar view."
+  },
   "navHabits": "Habits",
-  "@navHabits": {"description": "Navigation label for the habit tracker."},
+  "@navHabits": {
+    "description": "Navigation label for the habit tracker."
+  },
   "navFocus": "Focus",
-  "@navFocus": {"description": "Navigation label for the focus timer."},
+  "@navFocus": {
+    "description": "Navigation label for the focus timer."
+  },
   "navStatistics": "Statistics",
-  "@navStatistics": {"description": "Navigation label for the statistics screen."},
+  "@navStatistics": {
+    "description": "Navigation label for the statistics screen."
+  },
   "navCountdowns": "Countdowns",
-  "@navCountdowns": {"description": "Navigation label for the countdowns screen (birthdays, deadlines)."},
+  "@navCountdowns": {
+    "description": "Navigation label for the countdowns screen (birthdays, deadlines)."
+  },
   "navMatrix": "Matrix",
-  "@navMatrix": {"description": "Navigation label for the Eisenhower matrix view (urgent/important)."},
+  "@navMatrix": {
+    "description": "Navigation label for the Eisenhower matrix view (urgent/important)."
+  },
   "navSearch": "Search",
-  "@navSearch": {"description": "Navigation label, tooltip and field hint for global search."},
+  "@navSearch": {
+    "description": "Navigation label, tooltip and field hint for global search."
+  },
   "navTags": "Tags",
-  "@navTags": {"description": "Section header for tags in the navigation."},
+  "@navTags": {
+    "description": "Section header for tags in the navigation."
+  },
   "navFilters": "Filters",
-  "@navFilters": {"description": "Section header for saved filters in the navigation."},
+  "@navFilters": {
+    "description": "Section header for saved filters in the navigation."
+  },
   "settings": "Settings",
-  "@settings": {"description": "Navigation label and title of the settings screen."},
-
+  "@settings": {
+    "description": "Navigation label and title of the settings screen."
+  },
   "addTaskHint": "Add a task",
-  "@addTaskHint": {"description": "Placeholder in the quick-add field and label of the add button."},
+  "@addTaskHint": {
+    "description": "Placeholder in the quick-add field and label of the add button."
+  },
   "overdue": "Overdue",
-  "@overdue": {"description": "Group header for tasks whose planned date has passed."},
+  "@overdue": {
+    "description": "Group header for tasks whose planned date has passed."
+  },
   "planMyDay": "Plan my day",
-  "@planMyDay": {"description": "Button that starts the daily planning ritual."},
+  "@planMyDay": {
+    "description": "Button that starts the daily planning ritual."
+  },
   "taskCompleted": "Task completed",
-  "@taskCompleted": {"description": "Snackbar shown after completing a task."},
+  "@taskCompleted": {
+    "description": "Snackbar shown after completing a task."
+  },
   "undo": "Undo",
-  "@undo": {"description": "Action that reverts the last change."},
+  "@undo": {
+    "description": "Action that reverts the last change."
+  },
   "emptyToday": "Nothing left for today.",
-  "@emptyToday": {"description": "Shown on Today when there are no open tasks."},
+  "@emptyToday": {
+    "description": "Shown on Today when there are no open tasks."
+  },
   "emptyInbox": "Your inbox is empty. Write down whatever is on your mind.",
-  "@emptyInbox": {"description": "Shown in the Inbox when it has no tasks."},
+  "@emptyInbox": {
+    "description": "Shown in the Inbox when it has no tasks."
+  },
   "deletedInfo": "Deleted. You can restore it from Trash for 30 days.",
-  "@deletedInfo": {"description": "Snackbar after deleting a task."},
-
+  "@deletedInfo": {
+    "description": "Snackbar after deleting a task."
+  },
   "actionCancel": "Cancel",
-  "@actionCancel": {"description": "Button that dismisses a dialog without changing anything."},
+  "@actionCancel": {
+    "description": "Button that dismisses a dialog without changing anything."
+  },
   "actionClose": "Close",
-  "@actionClose": {"description": "Button or tooltip that closes a pane, sheet or dialog."},
+  "@actionClose": {
+    "description": "Button or tooltip that closes a pane, sheet or dialog."
+  },
   "actionBack": "Back",
-  "@actionBack": {"description": "Tooltip of the back button."},
+  "@actionBack": {
+    "description": "Tooltip of the back button."
+  },
   "actionMore": "More",
-  "@actionMore": {"description": "Tooltip of an overflow menu button."},
+  "@actionMore": {
+    "description": "Tooltip of an overflow menu button."
+  },
   "actionDone": "Done",
-  "@actionDone": {"description": "Button that confirms and closes a picker or dialog."},
+  "@actionDone": {
+    "description": "Button that confirms and closes a picker or dialog."
+  },
   "actionSkip": "Skip",
-  "@actionSkip": {"description": "Button that skips onboarding or a step."},
+  "@actionSkip": {
+    "description": "Button that skips onboarding or a step."
+  },
   "actionNext": "Next",
-  "@actionNext": {"description": "Button that moves to the next step."},
-
+  "@actionNext": {
+    "description": "Button that moves to the next step."
+  },
   "jalaliMonth": "{month, select, m1{Farvardin} m2{Ordibehesht} m3{Khordad} m4{Tir} m5{Mordad} m6{Shahrivar} m7{Mehr} m8{Aban} m9{Azar} m10{Dey} m11{Bahman} m12{Esfand} other{}}",
   "@jalaliMonth": {
     "description": "Name of a month of the Persian (Jalali) calendar. The month is passed as m1 to m12.",
-    "placeholders": {"month": {"type": "String"}}
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
   },
   "dayToday": "Today",
-  "@dayToday": {"description": "Relative date label for the current day."},
+  "@dayToday": {
+    "description": "Relative date label for the current day."
+  },
   "dayTomorrow": "Tomorrow",
-  "@dayTomorrow": {"description": "Relative date label for the next day."},
+  "@dayTomorrow": {
+    "description": "Relative date label for the next day."
+  },
   "dayYesterday": "Yesterday",
-  "@dayYesterday": {"description": "Relative date label for the previous day."},
+  "@dayYesterday": {
+    "description": "Relative date label for the previous day."
+  },
   "weekNumber": "Week {week}",
   "@weekNumber": {
     "description": "ISO week number label, for example in the calendar.",
-    "placeholders": {"week": {"type": "int"}}
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
   },
   "durationMinutes": "{minutes} min",
   "@durationMinutes": {
     "description": "A short duration in minutes.",
-    "placeholders": {"minutes": {"type": "int"}}
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "durationHours": "{hours} h",
   "@durationHours": {
     "description": "A short duration in whole hours.",
-    "placeholders": {"hours": {"type": "int"}}
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
   },
   "durationHoursMinutes": "{hours} h {minutes} min",
   "@durationHoursMinutes": {
     "description": "A short duration in hours and minutes.",
-    "placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
-
   "settingsGeneral": "General",
-  "@settingsGeneral": {"description": "Settings section: language, calendar, defaults."},
+  "@settingsGeneral": {
+    "description": "Settings section: language, calendar, defaults."
+  },
   "settingsAppearance": "Appearance",
-  "@settingsAppearance": {"description": "Settings section: theme, colours, text size."},
+  "@settingsAppearance": {
+    "description": "Settings section: theme, colours, text size."
+  },
   "settingsAbout": "About",
-  "@settingsAbout": {"description": "Settings entry and title of the About screen."},
+  "@settingsAbout": {
+    "description": "Settings entry and title of the About screen."
+  },
   "settingsLanguage": "Language",
-  "@settingsLanguage": {"description": "Setting: interface language."},
+  "@settingsLanguage": {
+    "description": "Setting: interface language."
+  },
   "languageSystem": "Same as device",
-  "@languageSystem": {"description": "Language option: follow the device language."},
+  "@languageSystem": {
+    "description": "Language option: follow the device language."
+  },
   "languageEnglish": "English",
-  "@languageEnglish": {"description": "Name of the English language, always written in English."},
+  "@languageEnglish": {
+    "description": "Name of the English language, always written in English."
+  },
   "languagePersian": "فارسی",
-  "@languagePersian": {"description": "Name of the Persian language, always written in Persian. Do not translate."},
+  "@languagePersian": {
+    "description": "Name of the Persian language, always written in Persian. Do not translate."
+  },
   "languageDanish": "Dansk",
-  "@languageDanish": {"description": "Name of the Danish language, always written in Danish. Do not translate."},
+  "@languageDanish": {
+    "description": "Name of the Danish language, always written in Danish. Do not translate."
+  },
   "settingsTheme": "Theme",
-  "@settingsTheme": {"description": "Setting: light or dark appearance."},
+  "@settingsTheme": {
+    "description": "Setting: light or dark appearance."
+  },
   "themeSystem": "Same as device",
-  "@themeSystem": {"description": "Theme option: follow the device setting."},
+  "@themeSystem": {
+    "description": "Theme option: follow the device setting."
+  },
   "themeLight": "Light",
-  "@themeLight": {"description": "Theme option: light."},
+  "@themeLight": {
+    "description": "Theme option: light."
+  },
   "themeDark": "Dark",
-  "@themeDark": {"description": "Theme option: dark."},
+  "@themeDark": {
+    "description": "Theme option: dark."
+  },
   "settingsTrueBlack": "True black in dark theme",
-  "@settingsTrueBlack": {"description": "Switch: use a pure black background in the dark theme."},
+  "@settingsTrueBlack": {
+    "description": "Switch: use a pure black background in the dark theme."
+  },
   "settingsAccent": "Accent colour",
-  "@settingsAccent": {"description": "Setting: the accent colour of the interface."},
+  "@settingsAccent": {
+    "description": "Setting: the accent colour of the interface."
+  },
   "colorFiroozeh": "Turquoise",
-  "@colorFiroozeh": {"description": "Colour name: Persian turquoise (firoozeh), the default accent."},
+  "@colorFiroozeh": {
+    "description": "Colour name: Persian turquoise (firoozeh), the default accent."
+  },
   "colorLapis": "Lapis",
-  "@colorLapis": {"description": "Colour name: lapis lazuli blue."},
+  "@colorLapis": {
+    "description": "Colour name: lapis lazuli blue."
+  },
   "colorPomegranate": "Pomegranate",
-  "@colorPomegranate": {"description": "Colour name: pomegranate red."},
+  "@colorPomegranate": {
+    "description": "Colour name: pomegranate red."
+  },
   "colorSaffron": "Saffron",
-  "@colorSaffron": {"description": "Colour name: saffron yellow."},
+  "@colorSaffron": {
+    "description": "Colour name: saffron yellow."
+  },
   "colorPistachio": "Pistachio",
-  "@colorPistachio": {"description": "Colour name: pistachio green."},
+  "@colorPistachio": {
+    "description": "Colour name: pistachio green."
+  },
   "colorPlum": "Plum",
-  "@colorPlum": {"description": "Colour name: plum purple."},
+  "@colorPlum": {
+    "description": "Colour name: plum purple."
+  },
   "colorRose": "Rose",
-  "@colorRose": {"description": "Colour name: rose pink."},
+  "@colorRose": {
+    "description": "Colour name: rose pink."
+  },
   "colorSumac": "Sumac",
-  "@colorSumac": {"description": "Colour name: sumac, a deep red-brown."},
+  "@colorSumac": {
+    "description": "Colour name: sumac, a deep red-brown."
+  },
   "colorSky": "Sky",
-  "@colorSky": {"description": "Colour name: sky blue."},
+  "@colorSky": {
+    "description": "Colour name: sky blue."
+  },
   "colorOlive": "Olive",
-  "@colorOlive": {"description": "Colour name: olive green."},
+  "@colorOlive": {
+    "description": "Colour name: olive green."
+  },
   "colorSlate": "Slate",
-  "@colorSlate": {"description": "Colour name: slate grey."},
+  "@colorSlate": {
+    "description": "Colour name: slate grey."
+  },
   "colorInk": "Ink",
-  "@colorInk": {"description": "Colour name: ink, near black."},
+  "@colorInk": {
+    "description": "Colour name: ink, near black."
+  },
   "settingsTextSize": "Text size",
-  "@settingsTextSize": {"description": "Setting: in-app text scale on top of the system text size."},
+  "@settingsTextSize": {
+    "description": "Setting: in-app text scale on top of the system text size."
+  },
   "settingsDensity": "Density",
-  "@settingsDensity": {"description": "Desktop setting: how tightly rows are packed."},
+  "@settingsDensity": {
+    "description": "Desktop setting: how tightly rows are packed."
+  },
   "densityComfortable": "Comfortable",
-  "@densityComfortable": {"description": "Density option with taller rows."},
+  "@densityComfortable": {
+    "description": "Density option with taller rows."
+  },
   "densityCompact": "Compact",
-  "@densityCompact": {"description": "Density option with shorter rows."},
+  "@densityCompact": {
+    "description": "Density option with shorter rows."
+  },
   "settingsPrimaryCalendar": "Calendar",
-  "@settingsPrimaryCalendar": {"description": "Setting: which calendar dates are shown in."},
+  "@settingsPrimaryCalendar": {
+    "description": "Setting: which calendar dates are shown in."
+  },
   "calendarGregorian": "Gregorian",
-  "@calendarGregorian": {"description": "Name of the Gregorian calendar."},
+  "@calendarGregorian": {
+    "description": "Name of the Gregorian calendar."
+  },
   "calendarJalali": "Persian (Jalali)",
-  "@calendarJalali": {"description": "Name of the Persian solar (Jalali) calendar."},
+  "@calendarJalali": {
+    "description": "Name of the Persian solar (Jalali) calendar."
+  },
   "settingsSecondaryCalendar": "Show the other calendar's date",
-  "@settingsSecondaryCalendar": {"description": "Switch: show the date in the second calendar in small type."},
+  "@settingsSecondaryCalendar": {
+    "description": "Switch: show the date in the second calendar in small type."
+  },
   "settingsFirstDay": "Week starts on",
-  "@settingsFirstDay": {"description": "Setting: first day of the week."},
+  "@settingsFirstDay": {
+    "description": "Setting: first day of the week."
+  },
   "optionAutomatic": "Automatic",
-  "@optionAutomatic": {"description": "Option that lets the app decide from the language and region."},
+  "@optionAutomatic": {
+    "description": "Option that lets the app decide from the language and region."
+  },
   "settingsTimeFormat": "Time format",
-  "@settingsTimeFormat": {"description": "Setting: 12-hour or 24-hour clock."},
+  "@settingsTimeFormat": {
+    "description": "Setting: 12-hour or 24-hour clock."
+  },
   "timeFormat12": "12-hour",
-  "@timeFormat12": {"description": "Time format option."},
+  "@timeFormat12": {
+    "description": "Time format option."
+  },
   "timeFormat24": "24-hour",
-  "@timeFormat24": {"description": "Time format option."},
+  "@timeFormat24": {
+    "description": "Time format option."
+  },
   "settingsDigits": "Digits",
-  "@settingsDigits": {"description": "Persian-only setting: which digits numbers are written with."},
+  "@settingsDigits": {
+    "description": "Persian-only setting: which digits numbers are written with."
+  },
   "digitsPersian": "Persian (۱۲۳)",
-  "@digitsPersian": {"description": "Digits option: Persian numerals."},
+  "@digitsPersian": {
+    "description": "Digits option: Persian numerals."
+  },
   "digitsLatin": "Latin (123)",
-  "@digitsLatin": {"description": "Digits option: Latin numerals."},
+  "@digitsLatin": {
+    "description": "Digits option: Latin numerals."
+  },
   "settingsWeekNumbers": "Show week numbers",
-  "@settingsWeekNumbers": {"description": "Switch: show ISO week numbers in calendars."},
-
+  "@settingsWeekNumbers": {
+    "description": "Switch: show ISO week numbers in calendars."
+  },
   "aboutVersion": "Version {version}",
   "@aboutVersion": {
     "description": "App version line on the About screen.",
-    "placeholders": {"version": {"type": "String"}}
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "aboutMadeBy": "Made by {developer}",
   "@aboutMadeBy": {
     "description": "Credit line on the About screen. The developer name is 6arshid.",
-    "placeholders": {"developer": {"type": "String"}}
+    "placeholders": {
+      "developer": {
+        "type": "String"
+      }
+    }
   },
   "aboutPrivacy": "Everything you write stays on this device.",
-  "@aboutPrivacy": {"description": "One-sentence privacy statement on the About screen."},
+  "@aboutPrivacy": {
+    "description": "One-sentence privacy statement on the About screen."
+  },
   "aboutLicences": "Open-source licences",
-  "@aboutLicences": {"description": "Entry that opens the list of open-source and font licences."},
+  "@aboutLicences": {
+    "description": "Entry that opens the list of open-source and font licences."
+  },
   "aboutCopyright": "© {year} {developer}. All rights reserved.",
   "@aboutCopyright": {
     "description": "Copyright line.",
-    "placeholders": {"year": {"type": "String"}, "developer": {"type": "String"}}
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "developer": {
+        "type": "String"
+      }
+    }
   },
   "aboutSendEmail": "Send an email",
-  "@aboutSendEmail": {"description": "Tooltip for the developer's email address."},
+  "@aboutSendEmail": {
+    "description": "Tooltip for the developer's email address."
+  },
   "aboutOpenWebsite": "Open the website",
-  "@aboutOpenWebsite": {"description": "Tooltip for the developer's website."},
+  "@aboutOpenWebsite": {
+    "description": "Tooltip for the developer's website."
+  },
   "linkCopiedInstead": "No app could open this, so the address was copied.",
-  "@linkCopiedInstead": {"description": "Snackbar when an email or web link cannot be opened; the address is put on the clipboard."}
+  "@linkCopiedInstead": {
+    "description": "Snackbar when an email or web link cannot be opened; the address is put on the clipboard."
+  },
+  "taskAdded": "Task added",
+  "@taskAdded": {
+    "description": "Undo history label after adding one task."
+  },
+  "tasksAdded": "{count, plural, one{{count} task added} other{{count} tasks added}}",
+  "@tasksAdded": {
+    "description": "Snackbar after adding several tasks at once.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksCompleted": "{count, plural, one{{count} task completed} other{{count} tasks completed}}",
+  "@tasksCompleted": {
+    "description": "Snackbar after completing several tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksMarkedWontDo": "{count, plural, one{Marked as won't do} other{{count} tasks marked as won't do}}",
+  "@tasksMarkedWontDo": {
+    "description": "Snackbar after marking tasks as 'won't do' (dropped without completing).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksReopened": "{count, plural, one{Task reopened} other{{count} tasks reopened}}",
+  "@tasksReopened": {
+    "description": "Snackbar after reopening completed tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksDeleted": "{count} tasks deleted. You can restore them from Trash for 30 days.",
+  "@tasksDeleted": {
+    "description": "Snackbar after deleting several tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksRestored": "{count, plural, one{Task restored} other{{count} tasks restored}}",
+  "@tasksRestored": {
+    "description": "Snackbar after restoring tasks from Trash.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priorityChanged": "Priority changed",
+  "@priorityChanged": {
+    "description": "Snackbar after changing the priority of tasks."
+  },
+  "dateChanged": "Date changed",
+  "@dateChanged": {
+    "description": "Snackbar after changing the planned date of tasks."
+  },
+  "dateCleared": "Date removed",
+  "@dateCleared": {
+    "description": "Snackbar after removing the planned date of tasks."
+  },
+  "taskPinned": "Pinned to top",
+  "@taskPinned": {
+    "description": "Undo history label after pinning a task to the top."
+  },
+  "taskUnpinned": "Unpinned",
+  "@taskUnpinned": {
+    "description": "Undo history label after unpinning a task."
+  },
+  "taskChanged": "Task changed",
+  "@taskChanged": {
+    "description": "Generic undo history label for an edit to a task."
+  },
+  "tagsChanged": "Tags changed",
+  "@tagsChanged": {
+    "description": "Snackbar after changing the tags of tasks."
+  },
+  "movedToList": "Moved to {list}",
+  "@movedToList": {
+    "description": "Snackbar after moving tasks to another list.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "taskMoved": "Task moved",
+  "@taskMoved": {
+    "description": "Undo history label after reordering or re-nesting a task."
+  },
+  "nothingToUndo": "Nothing to undo.",
+  "@nothingToUndo": {
+    "description": "Snackbar when Undo is pressed and there is nothing to undo."
+  },
+  "actionAdd": "Add",
+  "@actionAdd": {
+    "description": "Button that adds or creates the thing being edited."
+  },
+  "actionSave": "Save",
+  "@actionSave": {
+    "description": "Button that saves a dialog's changes."
+  },
+  "actionDelete": "Delete",
+  "@actionDelete": {
+    "description": "Action that deletes the selected thing. The confirmation uses 'Deleted'."
+  },
+  "actionRestore": "Restore",
+  "@actionRestore": {
+    "description": "Action that brings a deleted task back from Trash."
+  },
+  "actionDeleteForever": "Delete forever",
+  "@actionDeleteForever": {
+    "description": "Action that removes a task from Trash permanently."
+  },
+  "actionEmptyTrash": "Empty Trash",
+  "@actionEmptyTrash": {
+    "description": "Button that permanently deletes everything in Trash."
+  },
+  "actionComplete": "Complete",
+  "@actionComplete": {
+    "description": "Action that marks a task as completed."
+  },
+  "actionReopen": "Reopen",
+  "@actionReopen": {
+    "description": "Action that makes a completed task open again."
+  },
+  "actionWontDo": "Won't do",
+  "@actionWontDo": {
+    "description": "Action that closes a task without completing it."
+  },
+  "actionRename": "Rename",
+  "@actionRename": {
+    "description": "Action that renames a list, folder, section or tag."
+  },
+  "actionEdit": "Edit",
+  "@actionEdit": {
+    "description": "Action that opens something for editing."
+  },
+  "actionDuplicate": "Duplicate",
+  "@actionDuplicate": {
+    "description": "Action that makes a copy of a list or task."
+  },
+  "actionArchive": "Archive",
+  "@actionArchive": {
+    "description": "Action that hides a list without deleting it."
+  },
+  "actionUnarchive": "Unarchive",
+  "@actionUnarchive": {
+    "description": "Action that brings an archived list back."
+  },
+  "actionMove": "Move",
+  "@actionMove": {
+    "description": "Action that moves tasks to another list."
+  },
+  "actionMoveTo": "Move to",
+  "@actionMoveTo": {
+    "description": "Title of the list picker when moving tasks."
+  },
+  "actionMoveUp": "Move up",
+  "@actionMoveUp": {
+    "description": "Menu alternative to dragging: move the task one place up."
+  },
+  "actionMoveDown": "Move down",
+  "@actionMoveDown": {
+    "description": "Menu alternative to dragging: move the task one place down."
+  },
+  "actionIndent": "Make subtask",
+  "@actionIndent": {
+    "description": "Action that makes a task a subtask of the one above it."
+  },
+  "actionOutdent": "Move out one level",
+  "@actionOutdent": {
+    "description": "Action that moves a subtask one level up."
+  },
+  "actionPin": "Pin to top",
+  "@actionPin": {
+    "description": "Action that keeps a task or list at the top."
+  },
+  "actionUnpin": "Unpin",
+  "@actionUnpin": {
+    "description": "Action that stops keeping a task or list at the top."
+  },
+  "actionSelect": "Select",
+  "@actionSelect": {
+    "description": "Action that starts selecting several tasks."
+  },
+  "actionSelectAll": "Select all",
+  "@actionSelectAll": {
+    "description": "Action that selects every task shown."
+  },
+  "actionOpen": "Open",
+  "@actionOpen": {
+    "description": "Action that opens a task's details."
+  },
+  "actionCollapse": "Collapse",
+  "@actionCollapse": {
+    "description": "Tooltip: hide the items under a header or parent task."
+  },
+  "actionExpand": "Expand",
+  "@actionExpand": {
+    "description": "Tooltip: show the items under a header or parent task."
+  },
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "description": "Title of the bulk action bar.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priorityLabel": "Priority",
+  "@priorityLabel": {
+    "description": "Field label and menu title for a task's priority."
+  },
+  "priorityHigh": "High",
+  "@priorityHigh": {
+    "description": "Priority level."
+  },
+  "priorityMedium": "Medium",
+  "@priorityMedium": {
+    "description": "Priority level."
+  },
+  "priorityLow": "Low",
+  "@priorityLow": {
+    "description": "Priority level."
+  },
+  "priorityNone": "None",
+  "@priorityNone": {
+    "description": "Priority level: no priority set."
+  },
+  "a11yPriority": "{priority, select, high{high priority} medium{medium priority} low{low priority} other{}}",
+  "@a11yPriority": {
+    "description": "Screen reader phrase for a task's priority, inside a sentence describing the task.",
+    "placeholders": {
+      "priority": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yStatus": "{status, select, done{completed} wontDo{won't do} other{not completed}}",
+  "@a11yStatus": {
+    "description": "Screen reader phrase for a task's state, inside a sentence describing the task.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "a11ySubtasks": "{done} of {total} subtasks completed",
+  "@a11ySubtasks": {
+    "description": "Screen reader phrase for subtask progress.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "a11yPinned": "pinned",
+  "@a11yPinned": {
+    "description": "Screen reader word for a pinned task."
+  },
+  "a11yRepeats": "repeats",
+  "@a11yRepeats": {
+    "description": "Screen reader word for a repeating task."
+  },
+  "a11yHasReminder": "has a reminder",
+  "@a11yHasReminder": {
+    "description": "Screen reader phrase for a task with a reminder."
+  },
+  "a11yHasNotes": "has notes",
+  "@a11yHasNotes": {
+    "description": "Screen reader phrase for a task with notes."
+  },
+  "a11yOverdue": "overdue",
+  "@a11yOverdue": {
+    "description": "Screen reader word for an overdue task."
+  },
+  "a11yNote": "note",
+  "@a11yNote": {
+    "description": "Screen reader word for a note item (a row without a checkbox)."
+  },
+  "taskTitleHint": "Task name",
+  "@taskTitleHint": {
+    "description": "Placeholder of a task's title field."
+  },
+  "notesLabel": "Notes",
+  "@notesLabel": {
+    "description": "Section title for a task's notes."
+  },
+  "notesHint": "Add notes",
+  "@notesHint": {
+    "description": "Placeholder of the notes field."
+  },
+  "subtasksLabel": "Subtasks",
+  "@subtasksLabel": {
+    "description": "Section title for a task's subtasks."
+  },
+  "addSubtaskHint": "Add a subtask",
+  "@addSubtaskHint": {
+    "description": "Placeholder of the field that adds a subtask."
+  },
+  "fieldList": "List",
+  "@fieldList": {
+    "description": "Field label: the list a task belongs to."
+  },
+  "fieldDate": "Date",
+  "@fieldDate": {
+    "description": "Field label: a task's planned date."
+  },
+  "fieldTags": "Tags",
+  "@fieldTags": {
+    "description": "Field label: a task's tags."
+  },
+  "fieldSection": "Section",
+  "@fieldSection": {
+    "description": "Field label: the section of a list."
+  },
+  "noDate": "No date",
+  "@noDate": {
+    "description": "Value shown when a task has no planned date; also a date picker choice and a group header."
+  },
+  "noSection": "No section",
+  "@noSection": {
+    "description": "Choice for tasks that are in no section of a list."
+  },
+  "noTags": "No tags",
+  "@noTags": {
+    "description": "Value shown when a task has no tags; also a group header."
+  },
+  "taskNotFound": "This task is no longer here.",
+  "@taskNotFound": {
+    "description": "Shown in the detail pane when the task no longer exists."
+  },
+  "maxDepthReached": "Subtasks can nest four levels deep, no further.",
+  "@maxDepthReached": {
+    "description": "Snackbar when a task cannot be nested deeper."
+  },
+  "createdOn": "Created {date}",
+  "@createdOn": {
+    "description": "Small line in task details with the creation date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "completedOn": "Completed {date}",
+  "@completedOn": {
+    "description": "Small line in task details with the completion date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedOn": "Deleted {date}",
+  "@deletedOn": {
+    "description": "Small line on a task in Trash with its deletion date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "convertToNote": "Turn into a note",
+  "@convertToNote": {
+    "description": "Action that turns a task into a note item without a checkbox."
+  },
+  "convertToTask": "Turn into a task",
+  "@convertToTask": {
+    "description": "Action that turns a note item back into a task."
+  },
+  "completeSubtasksTitle": "Complete the open subtasks too?",
+  "@completeSubtasksTitle": {
+    "description": "Dialog title when completing a task that still has open subtasks."
+  },
+  "completeSubtasksBody": "{count, plural, one{{count} subtask is still open.} other{{count} subtasks are still open.}} Your answer is remembered; you can change it in Settings.",
+  "@completeSubtasksBody": {
+    "description": "Dialog text. The answer is remembered and can be changed in settings.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "completeSubtasksAll": "Complete all",
+  "@completeSubtasksAll": {
+    "description": "Dialog button: complete the task and its subtasks."
+  },
+  "completeSubtasksOnlyThis": "Only this task",
+  "@completeSubtasksOnlyThis": {
+    "description": "Dialog button: complete only the parent task."
+  },
+  "groupCompleted": "Completed",
+  "@groupCompleted": {
+    "description": "Header of the collapsed group of completed tasks; also a smart list name."
+  },
+  "groupNextDays": "Next 7 days",
+  "@groupNextDays": {
+    "description": "Group header and smart list: the coming seven days."
+  },
+  "groupLater": "Later",
+  "@groupLater": {
+    "description": "Group header for tasks planned more than a week ahead."
+  },
+  "smartAll": "All",
+  "@smartAll": {
+    "description": "Smart list with every open task."
+  },
+  "smartWontDo": "Won't do",
+  "@smartWontDo": {
+    "description": "Smart list of tasks closed without completing them."
+  },
+  "smartTrash": "Trash",
+  "@smartTrash": {
+    "description": "Smart list of deleted tasks."
+  },
+  "sortBy": "Sort by",
+  "@sortBy": {
+    "description": "Menu title for choosing the sort order."
+  },
+  "sortManual": "My order",
+  "@sortManual": {
+    "description": "Sort option: the order the user dragged tasks into."
+  },
+  "sortDueDate": "Date",
+  "@sortDueDate": {
+    "description": "Sort option: by planned date."
+  },
+  "sortPriority": "Priority",
+  "@sortPriority": {
+    "description": "Sort option: by priority."
+  },
+  "sortTitle": "Name",
+  "@sortTitle": {
+    "description": "Sort option: alphabetical by task name."
+  },
+  "sortCreated": "Date added",
+  "@sortCreated": {
+    "description": "Sort option: newest first."
+  },
+  "groupBy": "Group by",
+  "@groupBy": {
+    "description": "Menu title for choosing how tasks are grouped."
+  },
+  "groupNone": "Nothing",
+  "@groupNone": {
+    "description": "Group option: no grouping."
+  },
+  "groupSection": "Section",
+  "@groupSection": {
+    "description": "Group option: by section."
+  },
+  "groupTag": "Tag",
+  "@groupTag": {
+    "description": "Group option: by tag."
+  },
+  "groupList": "List",
+  "@groupList": {
+    "description": "Group option: by list."
+  },
+  "showCompleted": "Show completed",
+  "@showCompleted": {
+    "description": "Menu switch: show completed tasks in this view."
+  },
+  "viewOptions": "View options",
+  "@viewOptions": {
+    "description": "Tooltip of the button that opens sort, group and display options."
+  },
+  "newList": "New list",
+  "@newList": {
+    "description": "Action and dialog title: create a list."
+  },
+  "editList": "Edit list",
+  "@editList": {
+    "description": "Dialog title: edit a list's name, colour and icon."
+  },
+  "listNameHint": "List name",
+  "@listNameHint": {
+    "description": "Placeholder of the list name field."
+  },
+  "newFolder": "New folder",
+  "@newFolder": {
+    "description": "Action and dialog title: create a folder for lists."
+  },
+  "folderNameHint": "Folder name",
+  "@folderNameHint": {
+    "description": "Placeholder of the folder name field."
+  },
+  "fieldFolder": "Folder",
+  "@fieldFolder": {
+    "description": "Field label: the folder a list is in."
+  },
+  "noFolder": "No folder",
+  "@noFolder": {
+    "description": "Choice for a list that is in no folder."
+  },
+  "newSection": "Add section",
+  "@newSection": {
+    "description": "Action: add a section to a list."
+  },
+  "sectionNameHint": "Section name",
+  "@sectionNameHint": {
+    "description": "Placeholder of the section name field."
+  },
+  "newTag": "New tag",
+  "@newTag": {
+    "description": "Action and dialog title: create a tag."
+  },
+  "editTag": "Edit tag",
+  "@editTag": {
+    "description": "Dialog title: edit a tag's name and colour."
+  },
+  "tagNameHint": "Tag name",
+  "@tagNameHint": {
+    "description": "Placeholder of the tag name field."
+  },
+  "fieldColor": "Colour",
+  "@fieldColor": {
+    "description": "Field label: colour of a list or tag."
+  },
+  "fieldIcon": "Icon",
+  "@fieldIcon": {
+    "description": "Field label: emoji icon of a list."
+  },
+  "noIcon": "No icon",
+  "@noIcon": {
+    "description": "Choice: the list has no emoji icon."
+  },
+  "archivedLists": "Archived",
+  "@archivedLists": {
+    "description": "Header for the lists that were archived."
+  },
+  "copyOfName": "{name} (copy)",
+  "@copyOfName": {
+    "description": "Name given to a duplicated list.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteListTitle": "Delete {name}?",
+  "@deleteListTitle": {
+    "description": "Confirmation title before deleting a list.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteListBody": "Its tasks move to Trash, where they stay for 30 days.",
+  "@deleteListBody": {
+    "description": "Confirmation text before deleting a list."
+  },
+  "listDeleted": "List deleted",
+  "@listDeleted": {
+    "description": "Snackbar after deleting a list."
+  },
+  "deleteFolderBody": "The lists inside stay; they just leave the folder.",
+  "@deleteFolderBody": {
+    "description": "Confirmation text before deleting a folder."
+  },
+  "deleteSectionBody": "Its tasks stay in the list without a section.",
+  "@deleteSectionBody": {
+    "description": "Confirmation text before deleting a section."
+  },
+  "deleteTagBody": "The tag is removed from every task. The tasks stay.",
+  "@deleteTagBody": {
+    "description": "Confirmation text before deleting a tag."
+  },
+  "emptyTrashTitle": "Empty the Trash?",
+  "@emptyTrashTitle": {
+    "description": "Confirmation title before emptying the Trash."
+  },
+  "emptyTrashBody": "{count, plural, one{{count} task is deleted for good.} other{{count} tasks are deleted for good.}} This cannot be undone.",
+  "@emptyTrashBody": {
+    "description": "Confirmation text before emptying the Trash.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteForeverBody": "This cannot be undone.",
+  "@deleteForeverBody": {
+    "description": "Confirmation text before permanently deleting tasks."
+  },
+  "trashInfo": "Deleted tasks stay here for 30 days.",
+  "@trashInfo": {
+    "description": "Line at the top of the Trash."
+  },
+  "emptyList": "No tasks here yet.",
+  "@emptyList": {
+    "description": "Shown in a list that has no tasks."
+  },
+  "emptyTrash": "Trash is empty.",
+  "@emptyTrash": {
+    "description": "Shown when the Trash has nothing in it."
+  },
+  "emptyCompleted": "Nothing completed yet.",
+  "@emptyCompleted": {
+    "description": "Shown when there are no completed tasks."
+  },
+  "emptyWontDo": "Nothing here.",
+  "@emptyWontDo": {
+    "description": "Shown when no task was marked as won't do."
+  },
+  "emptyTag": "No tasks with this tag.",
+  "@emptyTag": {
+    "description": "Shown on a tag page with no tasks."
+  },
+  "emptyAll": "No open tasks.",
+  "@emptyAll": {
+    "description": "Shown in the All smart list when there are no open tasks."
+  },
+  "emptyNoLists": "Make a list for anything you want to keep together.",
+  "@emptyNoLists": {
+    "description": "Shown under Lists when the user has made none."
+  },
+  "emptyNoTags": "Type # in a task to tag it.",
+  "@emptyNoTags": {
+    "description": "Shown under Tags when there are none."
+  },
+  "quickThisWeekend": "This weekend",
+  "@quickThisWeekend": {
+    "description": "Quick date choice: the coming weekend."
+  },
+  "quickNextWeek": "Next week",
+  "@quickNextWeek": {
+    "description": "Quick date choice: the first day of next week."
+  },
+  "pickDate": "Pick a date",
+  "@pickDate": {
+    "description": "Menu entry that opens the full date picker."
+  },
+  "createTagNamed": "Create tag “{name}”",
+  "@createTagNamed": {
+    "description": "Entry in the tag picker that creates a tag from the typed text.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listNotFound": "This list is no longer here.",
+  "@listNotFound": {
+    "description": "Shown when a list page is opened for a list that was deleted."
+  }
 }

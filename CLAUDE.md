@@ -19,15 +19,19 @@ Flutter app for Android and Windows in English, Persian (RTL, Jalali) and Danish
 - Layout uses directional APIs only (`EdgeInsetsDirectional`, `AlignmentDirectional`, start/end). Use `AppIcon` for icons: Phosphor mirrors every glyph in RTL unless told otherwise.
 - Colours come from tokens (`context.colors`), text styles from `context.type`. No ad-hoc hex values or font sizes in screens.
 - No network calls, analytics, ads or crash reporting. The Android release manifest must not contain `INTERNET`.
+- Every change to tasks goes through `TaskActions` (`lib/features/tasks/application/task_actions.dart`), which records an undo entry. Screens never call repositories to write.
+- Rows in a list keep a fixed widget shape (`_RowMotion` in `task_list_view.dart`). Do not wrap or unwrap a row conditionally: it rebuilds the row and drops gestures in flight.
+- Add strings by editing the three ARB files (or `python tool/l10n_merge.py batch.json`), then `flutter gen-l10n`.
+- Demo data: `flutter run -d windows -t tool/seed_main.dart --dart-define=SEED=demo` (or `SEED=bulk` for 5,000 tasks).
 
 ## Commands
 
 ```
 flutter gen-l10n
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 flutter analyze
 flutter test
-flutter test --update-goldens test/goldens     # then open the PNGs and look at them
+flutter test --update-goldens test/golden      # images land in test/goldens/; open them and look
 flutter build windows
 flutter build apk --debug
 ```

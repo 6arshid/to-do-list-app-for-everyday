@@ -4,6 +4,13 @@ library;
 
 enum TextFlow { ltr, rtl }
 
+/// Wraps [text] in a first-strong isolate (FSI ... PDI). Inside a sentence
+/// of the other direction, the isolated piece keeps its own direction and
+/// takes its place as one unit, so a Latin name inside Persian text (or the
+/// reverse) cannot disturb the punctuation around it.
+String isolate(String text) =>
+    '${String.fromCharCode(0x2068)}$text${String.fromCharCode(0x2069)}';
+
 /// The direction of the first strongly directional character in [text], or
 /// null when there is none (digits, punctuation, emoji only).
 TextFlow? firstStrongDirection(String text) {

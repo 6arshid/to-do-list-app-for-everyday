@@ -362,6 +362,16 @@ ThemeData buildAppTheme({
               ? Colors.transparent
               : palette.inkFaint),
     ),
+    checkboxTheme: CheckboxThemeData(
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(6))),
+      side: BorderSide(color: palette.inkFaint, width: 2),
+      fillColor: WidgetStateProperty.resolveWith((states) =>
+          states.contains(WidgetState.selected)
+              ? tones.primary
+              : Colors.transparent),
+      checkColor: WidgetStatePropertyAll(tones.onPrimary),
+    ),
     radioTheme: RadioThemeData(
       fillColor: WidgetStateProperty.resolveWith((states) =>
           states.contains(WidgetState.selected)
