@@ -11,6 +11,9 @@ import '../../../core/l10n/calendar/calendar_system.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/l10n/locale_profile.dart';
 import '../../../core/providers.dart';
+import '../../dates/presentation/time_of_day_picker.dart';
+import '../../reminders/presentation/reminder_editor.dart';
+import '../../tasks/domain/task.dart';
 import '../application/settings_controller.dart';
 import '../domain/app_settings.dart';
 import 'settings_widgets.dart';
@@ -176,6 +179,75 @@ class SettingsScreen extends ConsumerWidget {
                     ChoiceOption(DensitySetting.compact, l10n.densityCompact),
                   ],
                 ),
+            ],
+          ),
+          SettingsSection(
+            title: l10n.settingsNotifications,
+            children: [
+              SettingsChoice<int>(
+                title: l10n.settingsDefaultReminder,
+                value: settings.defaultReminderOffset ?? -1,
+                onChanged: (v) => controller.set(
+                    SettingKeys.defaultReminderOffset, v < 0 ? 'none' : '$v'),
+                options: [
+                  ChoiceOption(-1, l10n.reminderNone),
+                  for (final offset in timedReminderPresets)
+                    ChoiceOption(
+                      offset,
+                      reminderLabel(ReminderSpec.relative(offset),
+                          fmt: fmt,
+                          l10n: l10n,
+                          today: ref.watch(todayProvider),
+                          allDay: false,
+                          allDayMinutes: settings.allDayReminderMinutes),
+                    ),
+                ],
+              ),
+              SettingsLink(
+                title: l10n.settingsAllDayReminderTime,
+                value: fmt.time(settings.allDayReminderMinutes),
+                onTap: () async {
+                  final minutes = await pickTimeOfDay(
+                      context, ref, settings.allDayReminderMinutes);
+                  if (minutes != null) {
+                    await controller.setInt(
+                        SettingKeys.allDayReminderMinutes, minutes);
+                  }
+                },
+              ),
+              SettingsChoice<int>(
+                title: l10n.settingsSnoozeLength,
+                value: settings.snoozeMinutes,
+                onChanged: (v) => controller.setInt(SettingKeys.snoozeMinutes, v),
+                options: [
+                  for (final minutes in const [5, 10, 15, 30, 60])
+                    ChoiceOption(minutes, fmt.duration(minutes)),
+                ],
+              ),
+              SettingsSwitch(
+                title: l10n.settingsDailySummary,
+                value: settings.dailySummaryEnabled,
+                onChanged: (v) =>
+                    controller.setBool(SettingKeys.dailySummaryEnabled, v),
+              ),
+              if (settings.dailySummaryEnabled)
+                SettingsLink(
+                  title: l10n.settingsDailySummaryTime,
+                  value: fmt.time(settings.dailySummaryMinutes),
+                  onTap: () async {
+                    final minutes = await pickTimeOfDay(
+                        context, ref, settings.dailySummaryMinutes);
+                    if (minutes != null) {
+                      await controller.setInt(
+                          SettingKeys.dailySummaryMinutes, minutes);
+                    }
+                  },
+                ),
+              SettingsLink(
+                title: l10n.settingsRemindersTrouble,
+                onTap: () => context.push(
+                    inShell ? Routes.remindersHelpInShell : Routes.remindersHelp),
+              ),
             ],
           ),
           SettingsSection(

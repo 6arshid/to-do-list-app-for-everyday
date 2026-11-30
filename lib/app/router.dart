@@ -8,6 +8,7 @@ import '../features/lists/domain/task_list.dart';
 import '../features/lists/presentation/list_screen.dart';
 import '../features/lists/presentation/lists_hub_screen.dart';
 import '../features/lists/presentation/smart_list_screen.dart';
+import '../features/reminders/presentation/reminders_help_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/tags/presentation/tag_screen.dart';
 import '../features/today/presentation/today_screen.dart';
@@ -33,6 +34,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'about',
             parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) => const AboutScreen(),
+          ),
+          GoRoute(
+            path: 'reminders',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) => const RemindersHelpScreen(),
           ),
         ],
       ),
@@ -112,6 +118,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                     GoRoute(
                       path: 'about',
                       builder: (context, state) => const AboutScreen(),
+                    ),
+                    GoRoute(
+                      path: 'reminders',
+                      builder: (context, state) => const RemindersHelpScreen(),
                     ),
                   ],
                 ),

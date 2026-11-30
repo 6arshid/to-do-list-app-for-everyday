@@ -838,9 +838,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get fieldRepeat => 'تکرار';
 
   @override
-  String get fieldReminders => 'یادآورها';
-
-  @override
   String get fieldReminder => 'یادآور';
 
   @override
@@ -1044,4 +1041,154 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nextWeek => 'هفتهٔ بعد';
+
+  @override
+  String get notificationChannelReminders => 'یادآوری‌ها';
+
+  @override
+  String get notificationChannelSummary => 'خلاصهٔ روزانه';
+
+  @override
+  String get actionSnooze => 'تعویق';
+
+  @override
+  String reminderWhen(String day, String clock) {
+    return '$day، $clock';
+  }
+
+  @override
+  String get summaryTitle => 'برنامهٔ امروز';
+
+  @override
+  String summaryToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کار برای امروز',
+      zero: 'برای امروز کاری نیست',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryOverdue(int count) {
+    return '$count عقب‌افتاده';
+  }
+
+  @override
+  String get testNotificationTitle => 'اعلان آزمایشی';
+
+  @override
+  String get testNotificationBody => 'یادآوری‌ها این‌طور نشان داده می‌شوند.';
+
+  @override
+  String get fieldReminders => 'یادآوری‌ها';
+
+  @override
+  String get reminderNone => 'هیچ';
+
+  @override
+  String get reminderAtTime => 'سر وقت';
+
+  @override
+  String reminderBefore(String length) {
+    return '$length قبل';
+  }
+
+  @override
+  String reminderDaysBefore(int count) {
+    return '$count روز قبل';
+  }
+
+  @override
+  String get reminderSpecificTime => 'در زمانی مشخص…';
+
+  @override
+  String get reminderLimit => 'حداکثر پنج یادآوری.';
+
+  @override
+  String get notificationPermissionTitle => 'اجازهٔ نمایش اعلان؟';
+
+  @override
+  String get notificationPermissionBody =>
+      'یادآوری‌ها به‌صورت اعلان به شما می‌رسند و چیز دیگری فرستاده نمی‌شود.';
+
+  @override
+  String get actionAllow => 'اجازه می‌دهم';
+
+  @override
+  String get actionNotNow => 'حالا نه';
+
+  @override
+  String get snoozeTitle => 'دوباره یادآوری کن';
+
+  @override
+  String snoozeIn(String length) {
+    return '$length دیگر';
+  }
+
+  @override
+  String get snoozeThisEvening => 'امروز عصر';
+
+  @override
+  String get snoozeTomorrowMorning => 'فردا صبح';
+
+  @override
+  String get snoozePickTime => 'انتخاب زمان…';
+
+  @override
+  String snoozedUntil(String when) {
+    return 'تا $when به تعویق افتاد.';
+  }
+
+  @override
+  String get settingsNotifications => 'اعلان‌ها';
+
+  @override
+  String get settingsDefaultReminder => 'یادآوری پیش‌فرض';
+
+  @override
+  String get settingsDailySummary => 'خلاصهٔ روزانه';
+
+  @override
+  String get settingsDailySummaryTime => 'ساعت خلاصه';
+
+  @override
+  String get settingsAllDayReminderTime => 'ساعت یادآوری کارهای بدون ساعت';
+
+  @override
+  String get settingsSnoozeLength => 'مدت تعویق';
+
+  @override
+  String get settingsRemindersTrouble => 'یادآوری‌ها نمی‌رسند؟';
+
+  @override
+  String get troubleSendTest => 'فرستادن اعلان آزمایشی';
+
+  @override
+  String get troubleAllowed => 'مجاز';
+
+  @override
+  String get troubleBlocked => 'مسدود';
+
+  @override
+  String get troubleExactAlarms => 'زنگ دقیق';
+
+  @override
+  String get troubleExactDenied =>
+      'مجاز نیست؛ ممکن است یادآوری‌ها چند دقیقه دیرتر برسند.';
+
+  @override
+  String get troubleAllowExact => 'اجازهٔ زنگ دقیق';
+
+  @override
+  String get troubleBattery =>
+      'بعضی گوشی‌ها برای صرفه‌جویی در باتری، برنامه‌ها را در پس‌زمینه متوقف می‌کنند. اگر یادآوری‌ها دیر می‌رسند یا نمی‌رسند، در تنظیمات سیستم مصرف باتری این برنامه را روی «بدون محدودیت» بگذارید.';
+
+  @override
+  String get troubleOpenSystem => 'باز کردن تنظیمات اعلان سیستم';
+
+  @override
+  String get troubleWindowsButtons =>
+      'یادآوری‌ها به ویندوز سپرده می‌شوند، پس حتی وقتی برنامه بسته است سر وقت نمایش داده می‌شوند. دکمه‌های «انجام شد» و «تعویق» تا وقتی برنامه در حال اجراست کار می‌کنند، حتی وقتی در سینی سیستم است.';
 }

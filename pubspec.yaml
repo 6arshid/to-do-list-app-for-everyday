@@ -29,6 +29,10 @@ dependencies:
   collection: ^1.19.1
   flutter_slidable: ^5.2.0
   flutter_markdown_plus: ^1.0.12
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  workmanager: ^0.10.10
 
 dev_dependencies:
   flutter_test:
@@ -113,6 +117,12 @@ msix_config:
   install_certificate: false
   output_path: build/release
   output_name: everyday_todo-1.0.0
+  # Lets a toast button start the app when it is not running. The clsid is
+  # the one in lib/app/notifications_wiring.dart; keep them equal.
+  toast_activator:
+    clsid: 44e5daf5-ef1c-4382-973a-4a3143fd9fe0
+    arguments: "-ToastActivated"
+    display_name: To Do List App for Everyday
 
 # Android splash: dart run flutter_native_splash:create
 flutter_native_splash:

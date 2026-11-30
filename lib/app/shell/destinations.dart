@@ -17,10 +17,12 @@ abstract final class Routes {
   static const countdowns = '/lists/countdowns';
   static const settingsInShell = '/lists/settings';
   static const aboutInShell = '/lists/settings/about';
+  static const remindersHelpInShell = '/lists/settings/reminders';
 
   /// Full-screen variants used on narrow layouts, above the bottom bar.
   static const settings = '/settings';
   static const about = '/settings/about';
+  static const remindersHelp = '/settings/reminders';
   static const search = '/search';
   static const onboarding = '/onboarding';
 

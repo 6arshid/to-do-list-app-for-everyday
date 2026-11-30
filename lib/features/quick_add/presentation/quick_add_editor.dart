@@ -18,6 +18,8 @@ import '../../../core/text/normalise.dart';
 import '../../dates/presentation/date_picker.dart';
 import '../../lists/domain/task_list.dart';
 import '../../lists/presentation/list_badge.dart';
+import '../../reminders/presentation/notification_permission.dart';
+import '../../reminders/presentation/reminder_editor.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../tags/domain/tag.dart';
 import '../../tasks/application/task_providers.dart';
@@ -366,6 +368,7 @@ class _QuickAddEditorState extends ConsumerState<QuickAddEditor> {
     } finally {
       _busy = false;
     }
+    if (mounted) await askForNotificationsIfNeeded(context, ref);
   }
 
   Future<void> _onPastedLines(List<String> lines, TextEditingValue before) async {
@@ -422,6 +425,14 @@ class _QuickAddEditorState extends ConsumerState<QuickAddEditor> {
     if (chosen == null || !mounted) return;
     _ignore(_spansOf(_scheduleKinds));
     setState(() => _picks = _picks.copyWith(schedule: chosen));
+    _focus.requestFocus();
+  }
+
+  Future<void> _pickReminders(QuickAddPreview preview) async {
+    final chosen = await pickReminders(context,
+        current: _picks.reminders ?? const [], schedule: preview.schedule);
+    if (chosen == null || !mounted) return;
+    setState(() => _picks = _picks.copyWith(reminders: chosen));
     _focus.requestFocus();
   }
 
@@ -633,6 +644,7 @@ class _QuickAddEditorState extends ConsumerState<QuickAddEditor> {
       preview: preview,
       picks: _picks,
       onDate: () => _pickDate(preview),
+      onReminders: () => _pickReminders(preview),
       onPriority: (anchor) => _pickPriority(anchor, preview),
       onList: () => _pickList(preview),
       onTags: () => _pickTags(preview),
@@ -872,6 +884,7 @@ class _ChipRow extends ConsumerWidget {
     required this.preview,
     required this.picks,
     required this.onDate,
+    required this.onReminders,
     required this.onPriority,
     required this.onList,
     required this.onTags,
@@ -882,6 +895,7 @@ class _ChipRow extends ConsumerWidget {
   final QuickAddPreview preview;
   final ComposerPicks picks;
   final VoidCallback onDate;
+  final VoidCallback onReminders;
   final ValueChanged<Offset> onPriority;
   final VoidCallback onList;
   final VoidCallback onTags;
@@ -921,6 +935,23 @@ class _ChipRow extends ConsumerWidget {
             recognised({SpanKind.date, SpanKind.time, SpanKind.duration}),
         onTap: onDate,
       ),
+      if (picks.reminders != null || schedule.date != null)
+        FieldChip(
+          key: const ValueKey('quick-add-reminders'),
+          dense: true,
+          icon: Ph.bellSimple,
+          label: picks.reminders == null
+              ? l10n.fieldReminders
+              : remindersSummary(picks.reminders!,
+                  fmt: fmt,
+                  l10n: l10n,
+                  today: today,
+                  allDay: schedule.minutes == null,
+                  allDayMinutes: ref.watch(settingsProvider
+                      .select((s) => s.allDayReminderMinutes))),
+          active: picks.reminders?.isNotEmpty ?? false,
+          onTap: onReminders,
+        ),
       if (schedule.repeats)
         Builder(
           builder: (context) => FieldChip(

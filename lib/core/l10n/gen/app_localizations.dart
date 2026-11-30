@@ -1504,12 +1504,6 @@ abstract class AppLocalizations {
   /// **'Repeat'**
   String get fieldRepeat;
 
-  /// Field label: a task's reminders.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders'**
-  String get fieldReminders;
-
   /// Chip label in quick add for setting a reminder.
   ///
   /// In en, this message translates to:
@@ -1767,6 +1761,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next week'**
   String get nextWeek;
+
+  /// Android notification channel for task reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notificationChannelReminders;
+
+  /// Android notification channel for the daily summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily summary'**
+  String get notificationChannelSummary;
+
+  /// Notification button and menu action: remind again later.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze'**
+  String get actionSnooze;
+
+  /// A day and a time together, e.g. 'Tomorrow, 09:00'.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {clock}'**
+  String reminderWhen(String day, String clock);
+
+  /// Title of the daily summary notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day'**
+  String get summaryTitle;
+
+  /// Daily summary: tasks planned for today.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing planned today} =1{1 task today} other{{count} tasks today}}'**
+  String summaryToday(int count);
+
+  /// Daily summary: tasks overdue, after the count for today.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String summaryOverdue(int count);
+
+  /// Title of the test notification in troubleshooting.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification'**
+  String get testNotificationTitle;
+
+  /// Body of the test notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders will look like this.'**
+  String get testNotificationBody;
+
+  /// Row in the date picker and label for a task's reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get fieldReminders;
+
+  /// No reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get reminderNone;
+
+  /// Reminder at the planned time.
+  ///
+  /// In en, this message translates to:
+  /// **'At the time'**
+  String get reminderAtTime;
+
+  /// Reminder some time before the planned time, e.g. '30 min before'.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} before'**
+  String reminderBefore(String length);
+
+  /// Reminder whole days before the planned time.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day before} other{{count} days before}}'**
+  String reminderDaysBefore(int count);
+
+  /// Menu action: add a reminder at a chosen date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'At a specific time…'**
+  String get reminderSpecificTime;
+
+  /// Shown when a task already has the most reminders allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to five reminders.'**
+  String get reminderLimit;
+
+  /// Title of the dialog before asking for notification permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications?'**
+  String get notificationPermissionTitle;
+
+  /// One sentence explaining why notifications are needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders reach you as notifications, and nothing else is sent.'**
+  String get notificationPermissionBody;
+
+  /// Button: grant a permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get actionAllow;
+
+  /// Button: decline for now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get actionNotNow;
+
+  /// Title of the snooze choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me again'**
+  String get snoozeTitle;
+
+  /// Snooze choice, e.g. 'In 1 h'.
+  ///
+  /// In en, this message translates to:
+  /// **'In {length}'**
+  String snoozeIn(String length);
+
+  /// Snooze choice: this evening at 18:00.
+  ///
+  /// In en, this message translates to:
+  /// **'This evening'**
+  String get snoozeThisEvening;
+
+  /// Snooze choice: tomorrow morning at the all-day reminder time.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow morning'**
+  String get snoozeTomorrowMorning;
+
+  /// Snooze choice: pick a time.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time…'**
+  String get snoozePickTime;
+
+  /// Snackbar after snoozing.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed until {when}.'**
+  String snoozedUntil(String when);
+
+  /// Settings section.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// Setting: reminder added to a task when it gets a time.
+  ///
+  /// In en, this message translates to:
+  /// **'Default reminder'**
+  String get settingsDefaultReminder;
+
+  /// Setting: daily summary notification on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily summary'**
+  String get settingsDailySummary;
+
+  /// Setting: time of the daily summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary time'**
+  String get settingsDailySummaryTime;
+
+  /// Setting: when tasks without a time are reminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time for all-day tasks'**
+  String get settingsAllDayReminderTime;
+
+  /// Setting: how long the Snooze button postpones.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze length'**
+  String get settingsSnoozeLength;
+
+  /// Link to the reminders troubleshooting screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders not arriving?'**
+  String get settingsRemindersTrouble;
+
+  /// Button: show a test notification now.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test notification'**
+  String get troubleSendTest;
+
+  /// A permission state.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get troubleAllowed;
+
+  /// A permission state.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get troubleBlocked;
+
+  /// Android permission to fire alarms at the exact minute.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms'**
+  String get troubleExactAlarms;
+
+  /// Exact alarms are not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed: reminders may arrive a few minutes late.'**
+  String get troubleExactDenied;
+
+  /// Button: open the system screen to allow exact alarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow exact alarms'**
+  String get troubleAllowExact;
+
+  /// Battery optimisation guidance on Android.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones stop apps in the background to save battery. If reminders arrive late or not at all, set this app\'s battery use to Unrestricted in the system settings.'**
+  String get troubleBattery;
+
+  /// Button: open the system's notification settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open system notification settings'**
+  String get troubleOpenSystem;
+
+  /// Help screen note on Windows when the app is not installed from a package.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are handed to Windows, so they appear on time even when the app is closed. Their Complete and Snooze buttons work while the app is running, also from the tray.'**
+  String get troubleWindowsButtons;
 }
 
 class _AppLocalizationsDelegate

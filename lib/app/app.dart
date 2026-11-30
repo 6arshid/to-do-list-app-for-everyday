@@ -9,6 +9,9 @@ import '../core/l10n/fmt.dart';
 import '../core/l10n/gen/app_localizations.dart';
 import '../core/l10n/locale_profile.dart';
 import '../core/providers.dart';
+import '../features/reminders/application/reminder_responses.dart';
+import '../features/reminders/application/reminder_scheduler.dart';
+import '../features/reminders/data/device_zone.dart';
 import '../features/settings/application/settings_controller.dart';
 import '../features/settings/domain/app_settings.dart';
 import 'app_info.dart';
@@ -44,11 +47,24 @@ class _EverydayAppState extends ConsumerState<EverydayApp>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       ref.read(todayProvider.notifier).refresh();
+      _replanOnResume();
+    }
+  }
+
+  /// Extends the reminder window, and follows a change of time zone.
+  Future<void> _replanOnResume() async {
+    final zone = ref.read(wallClockZoneProvider);
+    final scheduler = ref.read(reminderSchedulerProvider);
+    if (zone is DeviceZone && await zone.refresh()) {
+      await scheduler.resync();
+    } else {
+      await scheduler.sync();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(reminderBootProvider);
     final settings = ref.watch(settingsProvider);
     final profile = ref.watch(localeProfileProvider);
     final router = ref.watch(routerProvider);

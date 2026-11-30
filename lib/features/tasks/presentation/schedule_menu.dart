@@ -8,8 +8,11 @@ import '../../../core/providers.dart';
 import '../../../core/time/date_shortcuts.dart';
 import '../../../core/time/day.dart';
 import '../../dates/presentation/date_picker.dart';
+import '../../reminders/presentation/notification_permission.dart';
 import '../application/task_actions.dart';
+import '../application/task_providers.dart';
 import '../domain/schedule.dart';
+import '../domain/task.dart';
 import 'task_commands.dart';
 
 /// Opens the full date picker for [taskIds], starting from the schedule of
@@ -19,9 +22,26 @@ Future<void> scheduleWithPicker(
   if (taskIds.isEmpty) return;
   final first = await ref.taskById(taskIds.first);
   if (first == null || !context.mounted) return;
-  final chosen = await pickSchedule(context, initial: Schedule.of(first));
+  final actions = ref.read(taskActionsProvider);
+  if (taskIds.length > 1) {
+    final chosen = await pickSchedule(context, initial: Schedule.of(first));
+    if (chosen == null) return;
+    await actions.setSchedule(taskIds, chosen);
+    return;
+  }
+  final reminders = [
+    for (final r in await ref.read(taskRepositoryProvider).remindersFor([first.id]))
+      if (r.kind != ReminderKind.snooze) r.spec,
+  ];
+  if (!context.mounted) return;
+  final chosen = await pickScheduleAndReminders(context,
+      initial: Schedule.of(first), reminders: reminders);
   if (chosen == null) return;
-  await ref.read(taskActionsProvider).setSchedule(taskIds, chosen);
+  await actions.setSchedule(taskIds, chosen.schedule);
+  if (chosen.reminders != null) {
+    await actions.setReminders(first.id, chosen.reminders!);
+  }
+  if (context.mounted) await askForNotificationsIfNeeded(context, ref);
 }
 
 enum _Quick { today, tomorrow, weekend, nextWeek, none, pick }

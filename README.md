@@ -24,7 +24,14 @@
 - **Native on both platforms.** Gestures on Android. Panes, keyboard shortcuts and multi-select on Windows.
 - **Private.** Your data stays on your device. No network access, analytics or ads.
 
-> **Status:** in development. Tasks, dates and quick add are done. Reminders, calendar views and backup are next.
+> **Status:** in development. Tasks, dates, quick add and reminders are done. Calendar views and backup are next.
+
+## Reminders
+
+Each task can have up to five reminders; a task that gets a time gets the default one (Settings → Notifications). A daily summary arrives at 08:00 when something is planned or overdue.
+
+- **Android:** reminders are exact alarms. They fire with the app swiped away and after a reboot, and Complete and Snooze work from the notification without opening the app. If exact alarms are not allowed, reminders may arrive a few minutes late; Settings → Reminders not arriving? shows the state.
+- **Windows:** reminders are handed to Windows as scheduled toasts, so they appear on time even when the app is closed or not running. Their Complete and Snooze buttons act while the app is running, also from the tray. The MSIX package registers the app as the toast handler (`toast_activator` in `pubspec.yaml`) so a button can start it; an unpackaged build cannot be started by a toast.
 
 ## Getting started
 

@@ -56,6 +56,7 @@ abstract final class SettingKeys {
   static const eveningReviewMinutes = 'eveningReviewMinutes';
   static const allDayReminderMinutes = 'allDayReminderMinutes';
   static const snoozeMinutes = 'snoozeMinutes';
+  static const notificationsAsked = 'notificationsAsked';
   static const notificationSound = 'notificationSound';
   static const notificationVibration = 'notificationVibration';
   static const hiddenSmartLists = 'hiddenSmartLists';

@@ -6,16 +6,20 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:uuid/uuid.dart';
 
 import '../core/database/open_database.dart';
+import '../core/platform/notification_gateway.dart';
 import '../core/platform/window_service.dart';
 import '../core/platform/windows/desktop_window_service.dart';
 import '../core/time/clock.dart';
 import '../features/about/presentation/about_screen.dart';
 import '../features/lists/data/drift_list_repository.dart';
+import '../features/reminders/application/reminder_scheduler.dart';
+import '../features/reminders/data/device_zone.dart';
 import '../features/settings/application/settings_controller.dart';
 import '../features/settings/data/drift_settings_repository.dart';
 import '../features/tasks/data/drift_task_repository.dart';
 import 'app.dart';
 import 'app_info.dart';
+import 'notifications_wiring.dart';
 import 'wiring.dart';
 
 /// Deleted tasks stay in the Trash this long before they are purged.
@@ -51,6 +55,11 @@ Future<void> bootstrap() async {
     minimumSize: const Size(420, 600),
   );
 
+  final zone = await DeviceZone.load();
+  final notifications = createNotificationGateway();
+  // Not awaited: a slow job scheduler must not hold up the first frame.
+  registerDailyReminderJob().ignore();
+
   if (!isWindows) {
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   }
@@ -62,6 +71,8 @@ Future<void> bootstrap() async {
         initialSettingsProvider.overrideWithValue(initialSettings),
         windowServiceProvider.overrideWithValue(windowService),
         appVersionProvider.overrideWithValue(packageInfo.version),
+        notificationGatewayProvider.overrideWithValue(notifications),
+        wallClockZoneProvider.overrideWithValue(zone),
       ],
       child: const EverydayApp(),
     ),

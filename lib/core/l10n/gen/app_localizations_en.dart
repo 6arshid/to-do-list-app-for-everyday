@@ -843,9 +843,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldRepeat => 'Repeat';
 
   @override
-  String get fieldReminders => 'Reminders';
-
-  @override
   String get fieldReminder => 'Reminder';
 
   @override
@@ -1051,4 +1048,161 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextWeek => 'Next week';
+
+  @override
+  String get notificationChannelReminders => 'Reminders';
+
+  @override
+  String get notificationChannelSummary => 'Daily summary';
+
+  @override
+  String get actionSnooze => 'Snooze';
+
+  @override
+  String reminderWhen(String day, String clock) {
+    return '$day, $clock';
+  }
+
+  @override
+  String get summaryTitle => 'Your day';
+
+  @override
+  String summaryToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks today',
+      one: '1 task today',
+      zero: 'Nothing planned today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryOverdue(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String get testNotificationTitle => 'Test notification';
+
+  @override
+  String get testNotificationBody => 'Reminders will look like this.';
+
+  @override
+  String get fieldReminders => 'Reminders';
+
+  @override
+  String get reminderNone => 'None';
+
+  @override
+  String get reminderAtTime => 'At the time';
+
+  @override
+  String reminderBefore(String length) {
+    return '$length before';
+  }
+
+  @override
+  String reminderDaysBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days before',
+      one: '1 day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderSpecificTime => 'At a specific time…';
+
+  @override
+  String get reminderLimit => 'Up to five reminders.';
+
+  @override
+  String get notificationPermissionTitle => 'Allow notifications?';
+
+  @override
+  String get notificationPermissionBody =>
+      'Reminders reach you as notifications, and nothing else is sent.';
+
+  @override
+  String get actionAllow => 'Allow';
+
+  @override
+  String get actionNotNow => 'Not now';
+
+  @override
+  String get snoozeTitle => 'Remind me again';
+
+  @override
+  String snoozeIn(String length) {
+    return 'In $length';
+  }
+
+  @override
+  String get snoozeThisEvening => 'This evening';
+
+  @override
+  String get snoozeTomorrowMorning => 'Tomorrow morning';
+
+  @override
+  String get snoozePickTime => 'Pick a time…';
+
+  @override
+  String snoozedUntil(String when) {
+    return 'Snoozed until $when.';
+  }
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsDefaultReminder => 'Default reminder';
+
+  @override
+  String get settingsDailySummary => 'Daily summary';
+
+  @override
+  String get settingsDailySummaryTime => 'Summary time';
+
+  @override
+  String get settingsAllDayReminderTime => 'Reminder time for all-day tasks';
+
+  @override
+  String get settingsSnoozeLength => 'Snooze length';
+
+  @override
+  String get settingsRemindersTrouble => 'Reminders not arriving?';
+
+  @override
+  String get troubleSendTest => 'Send a test notification';
+
+  @override
+  String get troubleAllowed => 'Allowed';
+
+  @override
+  String get troubleBlocked => 'Blocked';
+
+  @override
+  String get troubleExactAlarms => 'Exact alarms';
+
+  @override
+  String get troubleExactDenied =>
+      'Not allowed: reminders may arrive a few minutes late.';
+
+  @override
+  String get troubleAllowExact => 'Allow exact alarms';
+
+  @override
+  String get troubleBattery =>
+      'Some phones stop apps in the background to save battery. If reminders arrive late or not at all, set this app\'s battery use to Unrestricted in the system settings.';
+
+  @override
+  String get troubleOpenSystem => 'Open system notification settings';
+
+  @override
+  String get troubleWindowsButtons =>
+      'Reminders are handed to Windows, so they appear on time even when the app is closed. Their Complete and Snooze buttons work while the app is running, also from the tray.';
 }

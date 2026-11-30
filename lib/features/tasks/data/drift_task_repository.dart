@@ -399,6 +399,23 @@ class DriftTaskRepository implements TaskRepository {
     return result;
   }
 
+  @override
+  Future<List<Task>> reminderCandidates() => (_db.select(_db.tasks)
+        ..where((t) =>
+            t.deletedAt.isNull() &
+            t.status.equalsValue(TaskStatus.open) &
+            t.kind.equalsValue(TaskKind.task) &
+            (t.dueDate.isNotNull() |
+                existsQuery(_db.selectOnly(_db.reminders)
+                  ..addColumns([_db.reminders.id])
+                  ..where(_db.reminders.taskId.equalsExp(t.id) &
+                      _db.reminders.deletedAt.isNull())))))
+      .get();
+
+  @override
+  Stream<void> watchReminderInputs() => _db.tableUpdates(
+      TableUpdateQuery.onAllTables([_db.tasks, _db.reminders]));
+
   Future<void> _insertReminder(String taskId, ReminderSpec spec, DateTime now) =>
       _db.into(_db.reminders).insert(Reminder(
             id: _newId(),

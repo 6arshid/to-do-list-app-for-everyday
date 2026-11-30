@@ -8,11 +8,15 @@ import '../../core/design/metrics.dart';
 import '../../core/design/widgets/adaptive_sheet.dart';
 import '../../core/design/widgets/app_icon.dart';
 import '../../core/l10n/gen/app_localizations.dart';
+import '../../core/platform/window_service.dart';
 import '../../core/providers.dart';
 import '../../core/undo/undo_stack.dart';
 import '../../features/quick_add/presentation/add_row_registry.dart';
+import '../../features/reminders/application/reminder_responses.dart';
+import '../../features/reminders/presentation/snooze_sheet.dart';
 import '../../features/settings/application/settings_controller.dart';
 import '../../features/settings/domain/app_settings.dart';
+import '../../features/tasks/application/task_providers.dart';
 import '../../features/tasks/application/task_ui_state.dart';
 import '../../features/tasks/presentation/task_detail.dart';
 import 'destinations.dart';
@@ -69,6 +73,19 @@ class _AppShellState extends ConsumerState<AppShell> {
     if (mounted) ref.read(openTaskProvider.notifier).close();
   }
 
+  /// A reminder was opened: bring the window forward, offer the snooze
+  /// choices, then show the task.
+  Future<void> _openReminder(String taskId) async {
+    ref.read(openedReminderProvider.notifier).clear();
+    ref.read(windowServiceProvider)
+      ..show()
+      ..focus();
+    final task = await ref.read(taskRepositoryProvider).get(taskId);
+    if (task == null || task.isDeleted || !mounted) return;
+    if (task.isOpen) await showSnoozeChoices(context, ref, taskId);
+    if (mounted) ref.read(openTaskProvider.notifier).open(taskId);
+  }
+
   void _announce(UndoEntry entry) {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context);
@@ -115,6 +132,9 @@ class _AppShellState extends ConsumerState<AppShell> {
 
     ref.listen(undoStackProvider, (previous, next) {
       if (next != null && !next.silent) _announce(next);
+    });
+    ref.listen(openedReminderProvider, (previous, next) {
+      if (next != null) _openReminder(next);
     });
 
     if (size.isCompact && openTask != null && !_sheetShowing) {

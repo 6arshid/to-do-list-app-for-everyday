@@ -7,6 +7,7 @@ import '../../../core/text/positions.dart';
 import '../../../core/time/day.dart';
 import '../../../core/undo/undo_stack.dart';
 import '../../lists/domain/task_list.dart';
+import '../../settings/application/settings_controller.dart';
 import '../../tags/domain/tag.dart';
 import '../domain/recurrence.dart';
 import '../domain/schedule.dart';
@@ -55,6 +56,7 @@ class TaskActions {
 
   Future<Task> add(TaskDraft draft) async {
     final task = await _tasks.create(draft);
+    if (draft.reminders.isEmpty) await _addDefaultReminders([task]);
     _undo.push(UndoEntry(
       message: _l10n.taskAdded,
       silent: true,
@@ -67,7 +69,9 @@ class TaskActions {
   Future<List<Task>> addAll(List<TaskDraft> drafts) async {
     final created = <Task>[];
     for (final draft in drafts) {
-      created.add(await _tasks.create(draft));
+      final task = await _tasks.create(draft);
+      created.add(task);
+      if (draft.reminders.isEmpty) await _addDefaultReminders([task]);
     }
     if (created.isNotEmpty) {
       final ids = [for (final task in created) task.id];
@@ -317,10 +321,13 @@ class TaskActions {
                 seriesAnchor: Opt(null),
               )
             : TaskPatch(dueDate: Opt(date), dueMinutes: minutes));
+    final added = await _addDefaultReminders(await _tasks.getMany(ids),
+        before: before);
     _pushUndo(
       message ?? (date == null ? _l10n.dateCleared : _l10n.dateChanged),
       before,
       silent: message == null && ids.length == 1,
+      also: () => _clearReminders(added),
     );
   }
 
@@ -355,10 +362,13 @@ class TaskActions {
             ));
       }
     });
+    final added = await _addDefaultReminders(await _tasks.getMany(ids),
+        before: before);
     _pushUndo(
       wanted.date == null ? _l10n.dateCleared : _l10n.dateChanged,
       before,
       silent: ids.length == 1,
+      also: () => _clearReminders(added),
     );
   }
 
@@ -379,6 +389,71 @@ class TaskActions {
     final before = await _tasks.getMany([id]);
     await _tasks.update(id, patch);
     _pushUndo(message ?? _l10n.taskChanged, before, silent: message == null);
+  }
+
+  // ------------------------------------------------------------ reminders
+
+  /// Replaces the reminders a person set on a task (at most five).
+  Future<void> setReminders(String id, List<ReminderSpec> reminders) async {
+    final before = [
+      for (final r in await _tasks.remindersFor([id]))
+        if (r.kind != ReminderKind.snooze && r.deletedAt == null) r.spec,
+    ];
+    await _tasks.setReminders(id, reminders);
+    _undo.push(UndoEntry(
+      message: _l10n.taskChanged,
+      silent: true,
+      undo: () => _tasks.setReminders(id, before),
+    ));
+  }
+
+  /// Reminds again at [day] [minutes], replacing an earlier snooze.
+  /// [message] announces it with an undo; without one it is silent.
+  Future<void> snooze(String id, Day day, int minutes, {String? message}) async {
+    final before = [
+      for (final r in await _tasks.remindersFor([id]))
+        if (r.kind == ReminderKind.snooze) r.spec,
+    ];
+    await _tasks.setSnooze(id, ReminderSpec.snooze(day, minutes));
+    _undo.push(UndoEntry(
+      message: message ?? _l10n.taskChanged,
+      silent: message == null,
+      undo: () => _tasks.setSnooze(id, before.isEmpty ? null : before.first),
+    ));
+  }
+
+  /// Gives tasks that have just got a time, and have no reminders, the
+  /// default reminder from Settings. Returns the ids it changed.
+  Future<List<String>> _addDefaultReminders(List<Task> tasks,
+      {List<Task> before = const []}) async {
+    final offset = _ref.read(settingsProvider).defaultReminderOffset;
+    if (offset == null) return const [];
+    final hadTime = {
+      for (final t in before)
+        if (t.dueMinutes != null) t.id,
+    };
+    final candidates = [
+      for (final t in tasks)
+        if (t.hasTime && t.isOpen && !t.isNote && !hadTime.contains(t.id)) t.id,
+    ];
+    if (candidates.isEmpty) return const [];
+    final existing = {
+      for (final r in await _tasks.remindersFor(candidates))
+        if (r.kind != ReminderKind.snooze && r.deletedAt == null) r.taskId,
+    };
+    final added = <String>[];
+    for (final id in candidates) {
+      if (existing.contains(id)) continue;
+      await _tasks.setReminders(id, [ReminderSpec.relative(offset)]);
+      added.add(id);
+    }
+    return added;
+  }
+
+  Future<void> _clearReminders(List<String> ids) async {
+    for (final id in ids) {
+      await _tasks.setReminders(id, const []);
+    }
   }
 
   // ----------------------------------------------------------------- tags

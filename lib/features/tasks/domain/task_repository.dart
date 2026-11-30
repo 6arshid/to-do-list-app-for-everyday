@@ -200,4 +200,11 @@ abstract class TaskRepository {
 
   /// Sets or clears the task's single snooze.
   Future<void> setSnooze(String taskId, ReminderSpec? snooze);
+
+  /// Open, live tasks that could ring: those with a date and those with a
+  /// reminder of their own.
+  Future<List<Task>> reminderCandidates();
+
+  /// Fires after any write to tasks or reminders.
+  Stream<void> watchReminderInputs();
 }

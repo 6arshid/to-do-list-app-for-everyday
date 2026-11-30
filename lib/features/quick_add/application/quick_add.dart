@@ -17,7 +17,8 @@ final quickAddProvider = Provider<QuickAdd>(QuickAdd.new);
 
 /// What the composer's chips set by hand. Each one wins over what was typed.
 class ComposerPicks {
-  const ComposerPicks({this.schedule, this.priority, this.listId, this.tagIds});
+  const ComposerPicks(
+      {this.schedule, this.priority, this.listId, this.tagIds, this.reminders});
 
   static const none = ComposerPicks();
 
@@ -28,20 +29,29 @@ class ComposerPicks {
   /// Tags picked by hand, on top of the recognised ones.
   final List<String>? tagIds;
 
+  /// Reminders picked by hand. Null leaves the default reminder to apply.
+  final List<ReminderSpec>? reminders;
+
   bool get isEmpty =>
-      schedule == null && priority == null && listId == null && tagIds == null;
+      schedule == null &&
+      priority == null &&
+      listId == null &&
+      tagIds == null &&
+      reminders == null;
 
   ComposerPicks copyWith({
     Schedule? schedule,
     Priority? priority,
     String? listId,
     List<String>? tagIds,
+    List<ReminderSpec>? reminders,
   }) =>
       ComposerPicks(
         schedule: schedule ?? this.schedule,
         priority: priority ?? this.priority,
         listId: listId ?? this.listId,
         tagIds: tagIds ?? this.tagIds,
+        reminders: reminders ?? this.reminders,
       );
 }
 
@@ -58,6 +68,7 @@ class QuickAddPreview {
     required this.parentId,
     required this.tagIds,
     required this.newTagNames,
+    this.reminders,
     this.parsed,
   });
 
@@ -76,6 +87,9 @@ class QuickAddPreview {
 
   /// Tags typed with `#` that do not exist yet; created on save.
   final List<String> newTagNames;
+
+  /// Picked in the composer; null for the default.
+  final List<ReminderSpec>? reminders;
 
   /// Null when smart recognition is off.
   final ParsedTask? parsed;
@@ -239,6 +253,7 @@ class QuickAdd {
       parentId: sameList ? base.parentId : null,
       tagIds: tagIds,
       newTagNames: newTagNames,
+      reminders: picks.reminders,
       parsed: parsed,
     );
   }
@@ -264,7 +279,19 @@ class QuickAdd {
       repeatBase: schedule.repeats ? schedule.base : null,
       repeatCalendar: schedule.repeats ? schedule.calendar : null,
       tagIds: tagIds,
+      reminders: _remindersFor(preview.reminders, schedule),
     );
+  }
+
+  /// Relative reminders need a date to count from.
+  static List<ReminderSpec> _remindersFor(
+      List<ReminderSpec>? picked, Schedule schedule) {
+    if (picked == null) return const [];
+    if (schedule.date != null) return picked;
+    return [
+      for (final r in picked)
+        if (r.kind != ReminderKind.relative) r,
+    ];
   }
 
   /// Saves [preview] as a new task. Returns null when it is blank.

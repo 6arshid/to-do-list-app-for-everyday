@@ -19,6 +19,9 @@ import '../../../core/providers.dart';
 import '../../../core/time/day.dart';
 import '../../dates/presentation/date_picker.dart';
 import '../../lists/presentation/list_badge.dart';
+import '../../reminders/presentation/notification_permission.dart';
+import '../../reminders/presentation/reminder_editor.dart';
+import '../../settings/application/settings_controller.dart';
 import '../application/task_actions.dart';
 import '../application/task_providers.dart';
 import '../application/task_ui_state.dart';
@@ -258,6 +261,7 @@ class _TaskDetailState extends ConsumerState<TaskDetail> {
                   ? null
                   : () => scheduleWithPicker(context, ref, [task.id]),
             ),
+            if (!trashed && !task.isNote) _RemindersChip(task: task),
             if (task.isRecurring)
               FieldChip(
                 icon: Ph.repeat,
@@ -651,6 +655,47 @@ class _Subtasks extends ConsumerWidget {
             ],
           ),
       ],
+    );
+  }
+}
+
+/// The task's reminders in words; opens the reminder editor.
+class _RemindersChip extends ConsumerWidget {
+  const _RemindersChip({required this.task});
+
+  final Task task;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final fmt = ref.watch(fmtProvider);
+    final today = ref.watch(todayProvider);
+    final allDayMinutes =
+        ref.watch(settingsProvider.select((s) => s.allDayReminderMinutes));
+    final all = ref.watch(remindersProvider(task.id)).value ?? const [];
+    final specs = [
+      for (final r in all)
+        if (r.kind != ReminderKind.snooze) r.spec,
+    ];
+    return FieldChip(
+      key: const ValueKey('detail-reminders'),
+      icon: specs.isEmpty ? Ph.bellSimple : Ph.bellSimpleRinging,
+      label: specs.isEmpty
+          ? l10n.fieldReminders
+          : remindersSummary(specs,
+              fmt: fmt,
+              l10n: l10n,
+              today: today,
+              allDay: task.dueMinutes == null,
+              allDayMinutes: allDayMinutes),
+      active: specs.isNotEmpty,
+      onTap: () async {
+        final picked = await pickReminders(context,
+            current: specs, schedule: Schedule.of(task));
+        if (picked == null) return;
+        await ref.read(taskActionsProvider).setReminders(task.id, picked);
+        if (context.mounted) await askForNotificationsIfNeeded(context, ref);
+      },
     );
   }
 }

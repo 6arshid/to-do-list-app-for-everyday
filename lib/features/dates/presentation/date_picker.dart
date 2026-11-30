@@ -17,6 +17,8 @@ import '../../../core/l10n/locale_profile.dart';
 import '../../../core/providers.dart';
 import '../../../core/time/date_shortcuts.dart';
 import '../../../core/time/day.dart';
+import '../../reminders/presentation/reminder_editor.dart';
+import '../../settings/application/settings_controller.dart';
 import '../../tasks/domain/recurrence.dart';
 import '../../tasks/domain/schedule.dart';
 import '../../tasks/domain/task.dart';
@@ -29,13 +31,39 @@ Future<Schedule?> pickSchedule(
   BuildContext context, {
   required Schedule initial,
   bool showRepeat = true,
-}) {
-  return showAdaptiveSheet<Schedule>(
+}) async {
+  final choice = await showAdaptiveSheet<ScheduleChoice>(
     context,
     maxWidth: 400,
     maxHeightFactor: 0.92,
     builder: (context) =>
         SchedulePicker(initial: initial, showRepeat: showRepeat),
+  );
+  return choice?.schedule;
+}
+
+/// What the picker returns when it also edits reminders.
+class ScheduleChoice {
+  const ScheduleChoice(this.schedule, this.reminders);
+
+  final Schedule schedule;
+
+  /// Null when the picker did not show reminders.
+  final List<ReminderSpec>? reminders;
+}
+
+/// The picker with its Reminders row, for one task.
+Future<ScheduleChoice?> pickScheduleAndReminders(
+  BuildContext context, {
+  required Schedule initial,
+  required List<ReminderSpec> reminders,
+}) {
+  return showAdaptiveSheet<ScheduleChoice>(
+    context,
+    maxWidth: 400,
+    maxHeightFactor: 0.92,
+    builder: (context) =>
+        SchedulePicker(initial: initial, reminders: reminders),
   );
 }
 
@@ -106,10 +134,14 @@ class SchedulePicker extends ConsumerStatefulWidget {
     super.key,
     required this.initial,
     this.showRepeat = true,
+    this.reminders,
   });
 
   final Schedule initial;
   final bool showRepeat;
+
+  /// Shows the Reminders row when given.
+  final List<ReminderSpec>? reminders;
 
   @override
   ConsumerState<SchedulePicker> createState() => _SchedulePickerState();
@@ -117,6 +149,8 @@ class SchedulePicker extends ConsumerStatefulWidget {
 
 class _SchedulePickerState extends ConsumerState<SchedulePicker> {
   late Schedule _schedule = widget.initial;
+  late List<ReminderSpec>? _reminders = widget.reminders;
+  bool _remindersTouched = false;
   late CalendarKind _calendar = ref.read(localeProfileProvider).calendar;
   late MonthLayout _layout = _layoutAround(_schedule.date ?? _today);
 
@@ -250,7 +284,35 @@ class _SchedulePickerState extends ConsumerState<SchedulePicker> {
     });
   }
 
-  void _done() => Navigator.of(context).pop(_schedule.normalised);
+  Future<void> _pickReminders() async {
+    final picked = await pickReminders(
+      context,
+      current: _reminders ?? const [],
+      schedule: _dated,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _reminders = picked;
+      _remindersTouched = true;
+    });
+  }
+
+  /// Relative reminders need a date; without one only absolute ones stay.
+  List<ReminderSpec>? get _finalReminders {
+    final reminders = _reminders;
+    if (reminders == null) return null;
+    if (_schedule.date != null) return reminders;
+    return [
+      for (final r in reminders)
+        if (r.kind != ReminderKind.relative) r,
+    ];
+  }
+
+  void _done() => Navigator.of(context).pop(ScheduleChoice(
+        _schedule.normalised,
+        // Untouched reminders are left for the default-reminder rule.
+        _remindersTouched || _schedule.date == null ? _finalReminders : null,
+      ));
 
   @override
   Widget build(BuildContext context) {
@@ -424,6 +486,28 @@ class _SchedulePickerState extends ConsumerState<SchedulePicker> {
                           rule: const Opt(null),
                         ),
                       ),
+              ),
+            if (_reminders != null)
+              _PickerRow(
+                icon: Ph.bell,
+                label: l10n.fieldReminders,
+                value: remindersSummary(
+                  _reminders!,
+                  fmt: fmt,
+                  l10n: l10n,
+                  today: today,
+                  allDay: _schedule.minutes == null,
+                  allDayMinutes: ref.watch(settingsProvider
+                      .select((s) => s.allDayReminderMinutes)),
+                ),
+                active: _reminders!.isNotEmpty,
+                onTap: (_) => _pickReminders(),
+                onClear: _reminders!.isEmpty
+                    ? null
+                    : () => setState(() {
+                          _reminders = const [];
+                          _remindersTouched = true;
+                        }),
               ),
           ],
         ),

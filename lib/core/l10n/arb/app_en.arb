@@ -1080,10 +1080,6 @@
   "@fieldRepeat": {
     "description": "Field label: how a task repeats."
   },
-  "fieldReminders": "Reminders",
-  "@fieldReminders": {
-    "description": "Field label: a task's reminders."
-  },
   "fieldReminder": "Reminder",
   "@fieldReminder": {
     "description": "Chip label in quick add for setting a reminder."
@@ -1395,5 +1391,211 @@
   "nextWeek": "Next week",
   "@nextWeek": {
     "description": "Tooltip of the button that shows the next week in Upcoming's week strip."
+  },
+  "notificationChannelReminders": "Reminders",
+  "@notificationChannelReminders": {
+    "description": "Android notification channel for task reminders."
+  },
+  "notificationChannelSummary": "Daily summary",
+  "@notificationChannelSummary": {
+    "description": "Android notification channel for the daily summary."
+  },
+  "actionSnooze": "Snooze",
+  "@actionSnooze": {
+    "description": "Notification button and menu action: remind again later."
+  },
+  "reminderWhen": "{day}, {clock}",
+  "@reminderWhen": {
+    "description": "A day and a time together, e.g. 'Tomorrow, 09:00'.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTitle": "Your day",
+  "@summaryTitle": {
+    "description": "Title of the daily summary notification."
+  },
+  "summaryToday": "{count, plural, =0{Nothing planned today} =1{1 task today} other{{count} tasks today}}",
+  "@summaryToday": {
+    "description": "Daily summary: tasks planned for today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryOverdue": "{count} overdue",
+  "@summaryOverdue": {
+    "description": "Daily summary: tasks overdue, after the count for today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "testNotificationTitle": "Test notification",
+  "@testNotificationTitle": {
+    "description": "Title of the test notification in troubleshooting."
+  },
+  "testNotificationBody": "Reminders will look like this.",
+  "@testNotificationBody": {
+    "description": "Body of the test notification."
+  },
+  "fieldReminders": "Reminders",
+  "@fieldReminders": {
+    "description": "Row in the date picker and label for a task's reminders."
+  },
+  "reminderNone": "None",
+  "@reminderNone": {
+    "description": "No reminder."
+  },
+  "reminderAtTime": "At the time",
+  "@reminderAtTime": {
+    "description": "Reminder at the planned time."
+  },
+  "reminderBefore": "{length} before",
+  "@reminderBefore": {
+    "description": "Reminder some time before the planned time, e.g. '30 min before'.",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderDaysBefore": "{count, plural, =1{1 day before} other{{count} days before}}",
+  "@reminderDaysBefore": {
+    "description": "Reminder whole days before the planned time.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderSpecificTime": "At a specific time…",
+  "@reminderSpecificTime": {
+    "description": "Menu action: add a reminder at a chosen date and time."
+  },
+  "reminderLimit": "Up to five reminders.",
+  "@reminderLimit": {
+    "description": "Shown when a task already has the most reminders allowed."
+  },
+  "notificationPermissionTitle": "Allow notifications?",
+  "@notificationPermissionTitle": {
+    "description": "Title of the dialog before asking for notification permission."
+  },
+  "notificationPermissionBody": "Reminders reach you as notifications, and nothing else is sent.",
+  "@notificationPermissionBody": {
+    "description": "One sentence explaining why notifications are needed."
+  },
+  "actionAllow": "Allow",
+  "@actionAllow": {
+    "description": "Button: grant a permission."
+  },
+  "actionNotNow": "Not now",
+  "@actionNotNow": {
+    "description": "Button: decline for now."
+  },
+  "snoozeTitle": "Remind me again",
+  "@snoozeTitle": {
+    "description": "Title of the snooze choices."
+  },
+  "snoozeIn": "In {length}",
+  "@snoozeIn": {
+    "description": "Snooze choice, e.g. 'In 1 h'.",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "snoozeThisEvening": "This evening",
+  "@snoozeThisEvening": {
+    "description": "Snooze choice: this evening at 18:00."
+  },
+  "snoozeTomorrowMorning": "Tomorrow morning",
+  "@snoozeTomorrowMorning": {
+    "description": "Snooze choice: tomorrow morning at the all-day reminder time."
+  },
+  "snoozePickTime": "Pick a time…",
+  "@snoozePickTime": {
+    "description": "Snooze choice: pick a time."
+  },
+  "snoozedUntil": "Snoozed until {when}.",
+  "@snoozedUntil": {
+    "description": "Snackbar after snoozing.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsNotifications": "Notifications",
+  "@settingsNotifications": {
+    "description": "Settings section."
+  },
+  "settingsDefaultReminder": "Default reminder",
+  "@settingsDefaultReminder": {
+    "description": "Setting: reminder added to a task when it gets a time."
+  },
+  "settingsDailySummary": "Daily summary",
+  "@settingsDailySummary": {
+    "description": "Setting: daily summary notification on or off."
+  },
+  "settingsDailySummaryTime": "Summary time",
+  "@settingsDailySummaryTime": {
+    "description": "Setting: time of the daily summary."
+  },
+  "settingsAllDayReminderTime": "Reminder time for all-day tasks",
+  "@settingsAllDayReminderTime": {
+    "description": "Setting: when tasks without a time are reminded."
+  },
+  "settingsSnoozeLength": "Snooze length",
+  "@settingsSnoozeLength": {
+    "description": "Setting: how long the Snooze button postpones."
+  },
+  "settingsRemindersTrouble": "Reminders not arriving?",
+  "@settingsRemindersTrouble": {
+    "description": "Link to the reminders troubleshooting screen."
+  },
+  "troubleSendTest": "Send a test notification",
+  "@troubleSendTest": {
+    "description": "Button: show a test notification now."
+  },
+  "troubleAllowed": "Allowed",
+  "@troubleAllowed": {
+    "description": "A permission state."
+  },
+  "troubleBlocked": "Blocked",
+  "@troubleBlocked": {
+    "description": "A permission state."
+  },
+  "troubleExactAlarms": "Exact alarms",
+  "@troubleExactAlarms": {
+    "description": "Android permission to fire alarms at the exact minute."
+  },
+  "troubleExactDenied": "Not allowed: reminders may arrive a few minutes late.",
+  "@troubleExactDenied": {
+    "description": "Exact alarms are not allowed."
+  },
+  "troubleAllowExact": "Allow exact alarms",
+  "@troubleAllowExact": {
+    "description": "Button: open the system screen to allow exact alarms."
+  },
+  "troubleBattery": "Some phones stop apps in the background to save battery. If reminders arrive late or not at all, set this app's battery use to Unrestricted in the system settings.",
+  "@troubleBattery": {
+    "description": "Battery optimisation guidance on Android."
+  },
+  "troubleOpenSystem": "Open system notification settings",
+  "@troubleOpenSystem": {
+    "description": "Button: open the system's notification settings."
+  },
+  "troubleWindowsButtons": "Reminders are handed to Windows, so they appear on time even when the app is closed. Their Complete and Snooze buttons work while the app is running, also from the tray.",
+  "@troubleWindowsButtons": {
+    "description": "Help screen note on Windows when the app is not installed from a package."
   }
 }

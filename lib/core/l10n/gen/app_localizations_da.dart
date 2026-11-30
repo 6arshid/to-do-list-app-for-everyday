@@ -840,9 +840,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get fieldRepeat => 'Gentag';
 
   @override
-  String get fieldReminders => 'Påmindelser';
-
-  @override
   String get fieldReminder => 'Påmindelse';
 
   @override
@@ -1048,4 +1045,167 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get nextWeek => 'Næste uge';
+
+  @override
+  String get notificationChannelReminders => 'Påmindelser';
+
+  @override
+  String get notificationChannelSummary => 'Daglig oversigt';
+
+  @override
+  String get actionSnooze => 'Udsæt';
+
+  @override
+  String reminderWhen(String day, String clock) {
+    return '$day kl. $clock';
+  }
+
+  @override
+  String get summaryTitle => 'Din dag';
+
+  @override
+  String summaryToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opgaver i dag',
+      one: '1 opgave i dag',
+      zero: 'Intet planlagt i dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count forsinkede',
+      one: '1 forsinket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get testNotificationTitle => 'Testnotifikation';
+
+  @override
+  String get testNotificationBody => 'Sådan ser påmindelser ud.';
+
+  @override
+  String get fieldReminders => 'Påmindelser';
+
+  @override
+  String get reminderNone => 'Ingen';
+
+  @override
+  String get reminderAtTime => 'På tidspunktet';
+
+  @override
+  String reminderBefore(String length) {
+    return '$length før';
+  }
+
+  @override
+  String reminderDaysBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dage før',
+      one: '1 dag før',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderSpecificTime => 'På et bestemt tidspunkt…';
+
+  @override
+  String get reminderLimit => 'Højst fem påmindelser.';
+
+  @override
+  String get notificationPermissionTitle => 'Tillad notifikationer?';
+
+  @override
+  String get notificationPermissionBody =>
+      'Påmindelser kommer som notifikationer, og intet andet bliver sendt.';
+
+  @override
+  String get actionAllow => 'Tillad';
+
+  @override
+  String get actionNotNow => 'Ikke nu';
+
+  @override
+  String get snoozeTitle => 'Mind mig igen';
+
+  @override
+  String snoozeIn(String length) {
+    return 'Om $length';
+  }
+
+  @override
+  String get snoozeThisEvening => 'I aften';
+
+  @override
+  String get snoozeTomorrowMorning => 'I morgen tidlig';
+
+  @override
+  String get snoozePickTime => 'Vælg et tidspunkt…';
+
+  @override
+  String snoozedUntil(String when) {
+    return 'Udsat til $when.';
+  }
+
+  @override
+  String get settingsNotifications => 'Notifikationer';
+
+  @override
+  String get settingsDefaultReminder => 'Standardpåmindelse';
+
+  @override
+  String get settingsDailySummary => 'Daglig oversigt';
+
+  @override
+  String get settingsDailySummaryTime => 'Tidspunkt for oversigten';
+
+  @override
+  String get settingsAllDayReminderTime => 'Påmindelse for heldagsopgaver';
+
+  @override
+  String get settingsSnoozeLength => 'Udsæt i';
+
+  @override
+  String get settingsRemindersTrouble => 'Kommer påmindelserne ikke?';
+
+  @override
+  String get troubleSendTest => 'Send en testnotifikation';
+
+  @override
+  String get troubleAllowed => 'Tilladt';
+
+  @override
+  String get troubleBlocked => 'Blokeret';
+
+  @override
+  String get troubleExactAlarms => 'Præcise alarmer';
+
+  @override
+  String get troubleExactDenied =>
+      'Ikke tilladt: påmindelser kan komme nogle minutter for sent.';
+
+  @override
+  String get troubleAllowExact => 'Tillad præcise alarmer';
+
+  @override
+  String get troubleBattery =>
+      'Nogle telefoner stopper apps i baggrunden for at spare strøm. Kommer påmindelserne for sent eller slet ikke, så sæt appens batteriforbrug til Ubegrænset i systemindstillingerne.';
+
+  @override
+  String get troubleOpenSystem => 'Åbn systemets notifikationsindstillinger';
+
+  @override
+  String get troubleWindowsButtons =>
+      'Påmindelser overlades til Windows, så de vises til tiden, også når appen er lukket. Knapperne Fuldfør og Udsæt virker, mens appen kører, også fra meddelelsesområdet.';
 }
