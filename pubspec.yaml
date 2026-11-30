@@ -3,7 +3,7 @@ description: "To Do List App for Everyday. A personal, offline to-do list built 
 homepage: https://www.6arshid.com
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.13.3
@@ -110,13 +110,13 @@ msix_config:
   publisher_display_name: 6arshid
   identity_name: 6arshid.ToDoListAppforEveryday
   publisher: CN=44315FA5-4878-44FB-9167-723357EE983C
-  msix_version: 1.0.0.0
+  msix_version: 1.1.0.0
   logo_path: assets/branding/app_icon.png
   languages: en-us, fa-ir, da-dk
   architecture: x64
   install_certificate: false
   output_path: build/release
-  output_name: everyday_todo-1.0.0
+  output_name: everyday_todo-1.1.0
   # Lets a toast button start the app when it is not running. The clsid is
   # the one in lib/app/notifications_wiring.dart; keep them equal.
   toast_activator:
