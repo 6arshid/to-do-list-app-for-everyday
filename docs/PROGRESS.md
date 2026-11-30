@@ -2,14 +2,14 @@
 
 The specification is `PROMPT.md`. Decisions are in `docs/DECISIONS.md`. Branch: `build/v1`.
 
-To resume in a new session: "Read PROMPT.md, CLAUDE.md, docs/PROGRESS.md and docs/DECISIONS.md, then continue with M3."
+To resume in a new session: "Read PROMPT.md, CLAUDE.md, docs/PROGRESS.md and docs/DECISIONS.md, then continue with the M3 leftovers and the owner's requests below."
 
 ## Milestones
 
 - [x] **M0 Foundation** — committed (`M0: Foundation`).
 - [x] **M1 Tasks** — committed (`M1: Tasks`).
 - [x] **M2 Dates and capture** — committed (`M2: Dates and capture`).
-- [ ] **M3 Reminders and recurrence** — next, see "M3: plan".
+- [~] **M3 Reminders and recurrence** — reminders committed (`M3: Reminders`); recurrence leftovers (plan item 6) still open.
 - [ ] M4 Views and data safety
 - [ ] M5 Platform depth
 - [ ] M6 Rhythm
@@ -42,7 +42,18 @@ State at the M2 commit: `flutter analyze` clean, 688 tests pass (goldens include
 - **Upcoming** (`lib/features/upcoming/`): agenda from today, growing as it scrolls, week strip that follows and jumps, thin empty days with add, drag to another day to reschedule.
 - Goldens added: `today`, `upcoming`, `quick_add`, `date_picker` (12 variants each). Reviewed: mirroring in Persian, Jalali grid, Danish week numbers, both themes.
 
-## M3: plan
+## What M3 delivered (reminders)
+
+- Planner `lib/features/reminders/domain/reminder_planner.dart` (pure, 21 table tests incl. Copenhagen DST and Tehran); `TzWallClockZone`/`DeviceZone` in `reminders/data/`.
+- Scheduler `reminders/application/reminder_scheduler.dart`: diffs content-hashed ids with `NotificationGateway` (`core/platform/`), debounced on task/reminder/setting changes, resync on language/clock/zone change, sync on resume. `reminderBootProvider` starts it from `EverydayApp`.
+- Buttons: `runReminderAction` (main isolate and Android background isolate, `lib/app/notifications_wiring.dart`); daily workmanager job on Android.
+- `TaskActions.setReminders`, `snooze`, default reminder on gaining a time. Repository: `reminderCandidates`, `watchReminderInputs`.
+- UI: Reminders row in the date picker (`pickScheduleAndReminders`), bell chip in task detail, Reminders chip in the composer, `ReminderEditor` sheet, snooze choices when a notification is opened (`snooze_sheet.dart`, shell listens to `openedReminderProvider`), permission prompt, Settings → Notifications, "Reminders not arriving?" screen (`/settings/reminders`).
+- Verified on the qm6 emulator (Android 16) with `tool/reminder_probe_main.dart`: fires with the app gone, Complete and Snooze from the notification, survives a reboot. Windows: `tool/notification_probe.dart` showed a scheduled toast is delivered with the process gone.
+- Probe note: the plugin saves its schedule (used after reboot) asynchronously; a process that exits right after scheduling leaves a stale copy. The probe waits 3 s before exiting.
+- Not verified: pressing a toast button on Windows (needs a click), and the MSIX toast activator.
+
+## M3: plan (original)
 
 The recurrence engine and recurring completion are done; M3 is mostly reminders.
 
@@ -53,6 +64,11 @@ The recurrence engine and recurring completion are done; M3 is mostly reminders.
 5. **UI**: Reminders row in the date picker and Reminder chip in the composer; default reminder for timed tasks (setting `defaultReminderOffset`); permission request on the first reminder with one sentence; "Reminders not arriving?" screen; snooze choices when a notification opens the task.
 6. **Recurrence leftovers**: custom repeat editor (interval, weekdays, nth weekday, last day, end by date or count, from completion) behind "Custom…" in the repeat menus; projected occurrences (lighter, read-only rows) in Upcoming (and Calendar in M4) — `TaskRowModel.projected` exists and `TaskRow` already renders it read-only.
 7. Acceptance needs a real Android device or emulator: reminder 2 minutes ahead fires with the app swiped away and after a reboot; Complete from the notification updates the task.
+
+## After M3 (owner's requests, 2026-11-30)
+
+- **Device calendar sync** (see DECISIONS): Android writes timed tasks to a chosen device calendar, so Google Calendar picks them up; Windows exports `.ics`. No `INTERNET` permission.
+- **Windows mini window**: frameless, optionally always-on-top window with today's tasks, checkboxes and add.
 
 ## Notes that save time
 
